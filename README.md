@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://shotdata.theacharya.co"><img src="https://github.com/TheAcharya/ReEntryPro-Website/blob/main/docs/static/logo.png?raw=true" height="200">
+  <a href="https://reentrypro.theacharya.co"><img src="https://github.com/TheAcharya/ReEntryPro-Website/blob/main/docs/static/logo.png?raw=true" height="200">
   <h1 align="center">ReEntry Pro Website</h1>
 </p>
 
