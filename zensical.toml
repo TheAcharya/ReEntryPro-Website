@@ -2,7 +2,7 @@
 # Content lives in docs/. Local preview/build: ./scripts/local-zensical.sh
 
 [project]
-site_name = "Shot Data"
+site_name = "ReEntry Pro"
 site_url = "http://reentrypro.theacharya.co"
 site_description = "Shot Data creates a Shot List Notion Database from Final Cut Pro still-image timelines."
 site_author = "The Acharya"
