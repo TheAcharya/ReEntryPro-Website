@@ -56,7 +56,7 @@ Create Notion Profile
 Upload Threads
 ///
 
-Press `Upload Threads` in the Databases toolbar to set how many Notion rows upload in parallel. Choices are `5`, `10`, and `15`. By **(Default)** the value is `5`.
+Press `Upload Threads` in the Databases toolbar to set how many Notion rows upload in parallel. Choices are `5`, `10`, and `15`. By <span class="md-badge">Default</span> the value is `5`.
 
 !!! info "Info"
     Upload Threads is app-wide. It applies to every Database Profile and to both extract-time upload and [Notion Queue](/user-guide/notion-queue). It is not stored on individual profiles.

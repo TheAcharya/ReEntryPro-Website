@@ -29,7 +29,7 @@ If no folder has been chosen, **Shot Data** will display `Please select!`. If th
 Select your desired Folder Format.
 
 - **Short**
-- **Medium** **(Default)**
+- **Medium** <span class="md-badge">Default</span>
 - **Long**
 
 Each extraction is saved within a uniquely named subfolder inside your chosen export destination. The folder name includes timeline details and a timestamp so earlier shot lists are not overwritten.
@@ -43,7 +43,7 @@ Each extraction is saved within a uniquely named subfolder inside your chosen ex
 
 Select your desired Extraction Format.
 
-- **Notion (No Upload)** **(Default)** — writes a local Notion JSON manifest and PNGs
+- **Notion (No Upload)** <span class="md-badge">Default</span> — writes a local Notion JSON manifest and PNGs
 - **CSV** — writes a local CSV manifest and PNGs
 - **Database Profiles** — extract and upload to a [Notion database profile](/user-guide/databases) you have created
 
@@ -56,7 +56,7 @@ Select your desired Extraction Format.
 
 Enter the Scene Number used when naming shots. Shot IDs follow the form `{Scene Number}-{NNN}` — for example `1-001` or `50A-001`.
 
-By **(Default)**, Scene Number is `1`.
+By <span class="md-badge">Default</span>, Scene Number is `1`.
 
 !!! info "Info"
     Scene Number must not be empty. Alphanumeric values are allowed. You can also edit Scene Number from the ruby badge on [Extract](/user-guide/extract).
@@ -70,13 +70,13 @@ Emoji Picker
 
 Choose the emoji written into the Notion manifest as `Icon Image` (used as the Notion page icon on upload).
 
-By **(Default)**, the icon is `🎬`.
+By <span class="md-badge">Default</span>, the icon is `🎬`.
 
 ### Ask for Upload Confirmation
 
 Checking `Ask for Upload Confirmation` pauses extract-and-upload after planning, so you can confirm before Notion is written.
 
-By **(Default)**, confirmation is off. This option only applies when Extraction Format is a database profile that uploads.
+By <span class="md-badge">Default</span>, confirmation is off. This option only applies when Extraction Format is a database profile that uploads.
 
 ![Upload Confirmation](/assets/sd-general-settings-upload-confirmation.png)
 /// caption
@@ -99,7 +99,7 @@ Notification Settings
 Select your desired Notification Frequency.
 
 - **Never**
-- **When Export Finishes** **(Default)**
+- **When Export Finishes** <span class="md-badge">Default</span>
 - **Each Report Step**
 
 !!! info "Info"
@@ -107,7 +107,7 @@ Select your desired Notification Frequency.
 
 ### Show Progress on Dock Icon
 
-By **(Default)**, a progress indicator is shown on **Shot Data**'s Dock icon while work is in progress.
+By <span class="md-badge">Default</span>, a progress indicator is shown on **Shot Data**'s Dock icon while work is in progress.
 
 ### Open macOS Notification Settings
 
