@@ -1,5 +1,6 @@
 ---
-layout: page
+title: "Disclaimers"
+icon: octicons/law-24
 ---
 # Disclaimers
 

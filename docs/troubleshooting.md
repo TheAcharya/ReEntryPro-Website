@@ -1,7 +1,6 @@
 ---
-label: Troubleshooting
-icon: tools
-order: -94
+title: "Troubleshooting"
+icon: octicons/tools-24
 ---
 # Troubleshooting
 
@@ -15,19 +14,20 @@ To access the logs for **Shot Data**, navigate to the `Help` menu and select `Op
 
 This opens the Logs folder in Finder and writes a current snapshot of application activity to `shotdata_log.txt`. During parse and extraction, **Shot Data** also writes `openfcpxmlkit_log.txt` in the same folder.
 
-!!!info Info
-Both files live under Application Support for **Shot Data**. Share them only if you are comfortable doing so when requesting support — they may include project and file names from your machine. Notion upload messages appear in `shotdata_log.txt` (there is no separate Notion upload log file).
-!!!
+!!! info "Info"
+    Both files live under Application Support for **Shot Data**. Share them only if you are comfortable doing so when requesting support — they may include project and file names from your machine. Notion upload messages appear in `shotdata_log.txt` (there is no separate Notion upload log file).
 
 ## Failed to extract completely — please select a valid export folder
 
 ![Failed to extract completely](/assets/sd-troubleshooting_01.png)
+/// caption
+Failed to extract completely
+///
 
 **Shot Data** cannot write shot PNGs or a manifest until you choose an export destination.
 
-!!!info Info
-It is important to create your first [Configuration](/user-guide/configurations) with a valid `Export Folder` before exporting. Select a destination under `General` Settings, then press `⌘` `S` to `Update Active Configuration`.
-!!!
+!!! info "Info"
+    It is important to create your first [Configuration](/user-guide/configurations) with a valid `Export Folder` before exporting. Select a destination under `General` Settings, then press `⌘` `S` to `Update Active Configuration`.
 
 You will see this when:
 
@@ -37,9 +37,8 @@ You will see this when:
 
 On [Extract](/user-guide/extract), click the folder control in the footer, or open [General Settings](/user-guide/general) → `File` and choose a destination under `Export Destination`. Select a folder you can write to (for example on your Mac, an external drive, or a mounted network volume). Confirm the footer no longer shows `Please select!` — it should display the folder name — then provide your timeline again.
 
-!!!info Info
-The export folder is remembered with a security-scoped bookmark. **Shot Data** does not store a plain file path as the source of truth. If the volume is disconnected later, see [Missing Folder!](#export-folder-shows-missing-folder).
-!!!
+!!! info "Info"
+    The export folder is remembered with a security-scoped bookmark. **Shot Data** does not store a plain file path as the source of truth. If the volume is disconnected later, see [Missing Folder!](#export-folder-shows-missing-folder).
 
 ## Export Folder shows “Missing Folder!”
 
@@ -87,15 +86,17 @@ If the first choice does not unlock every still, **Shot Data** shows the same `C
 - Press `Choose Another Folder` to pick again
 - Press `Cancel Extract`, or close the panel, to stop the extraction cleanly (it is not treated as a hard failure)
 
-!!!info Info
-The [Export Folder](/user-guide/general/#export-folder) bookmark does not automatically cover source media. A media-folder grant is session-only for that extract and is not saved as a setting. **Shot Data** will not skip unreadable stills.
-!!!
+!!! info "Info"
+    The [Export Folder](/user-guide/general/#export-folder) bookmark does not automatically cover source media. A media-folder grant is session-only for that extract and is not saved as a setting. **Shot Data** will not skip unreadable stills.
 
 See also [Choose Media Folder](/user-guide/extract#choose-media-folder) on Extract, and [Shot Data does not appear under Files and Folders privacy](#shot-data-does-not-appear-under-files-and-folders-privacy).
 
 ## Extraction fails on video, Motion templates, titles, or other non-stills
 
 ![Failed to extract completely](/assets/sd-troubleshooting_02.png)
+/// caption
+Failed to extract completely
+///
 
 **Shot Data** only extracts the FCPXML **primary timeline** (primary spine). Connected clips and secondary lanes are ignored.
 
@@ -137,7 +138,7 @@ Also check:
 
 `Test Connection` only reads from Notion. It does not create pages, upload images, or change columns. Editing the token or Database URL clears the previous status — run the test again after you fix the issue.
 
-See also [Databases](/user-guide/databases) and [Notion upload fails / Shot ID errors](#notion-upload-fails--shot-id-errors).
+See also [Databases](/user-guide/databases) and [Notion upload fails / Shot ID errors](#notion-upload-fails-shot-id-errors).
 
 ## Notion upload fails / Shot ID errors
 
@@ -215,9 +216,8 @@ Use Clean Cache if staging files have accumulated after many Final Cut Pro drags
 
 Clean Cache is disabled while an extraction is in progress. Wait until the run finishes, then clean.
 
-!!!info Info
-Cache files may be named like `FCP Drop-…`. Export folders and shot-list names still use the timeline name from the project — not the Cache staging name.
-!!!
+!!! info "Info"
+    Cache files may be named like `FCP Drop-…`. Export folders and shot-list names still use the timeline name from the project — not the Cache staging name.
 
 ## Open Notion Database does not appear
 
@@ -235,7 +235,7 @@ Option-click `Open Notion Database` on the [Extract](/user-guide/extract) comple
 
 ## Drag and drop from Final Cut Pro does not start an extraction
 
-Set a valid [Export Folder](#failed-to-extract-completely--please-select-a-valid-export-folder) and a non-empty [Scene Number](#scene-number-must-not-be-empty) first. Drop onto Extract (or the Dock icon), or use `Choose File` / `File → Open…`. Finder text clippings are accepted only when they contain FCPXML content, and only one timeline is processed per action.
+Set a valid [Export Folder](#failed-to-extract-completely-please-select-a-valid-export-folder) and a non-empty [Scene Number](#scene-number-must-not-be-empty) first. Drop onto Extract (or the Dock icon), or use `Choose File` / `File → Open…`. Finder text clippings are accepted only when they contain FCPXML content, and only one timeline is processed per action.
 
 If nothing happens, try File → Export XML from Final Cut Pro and open the `.fcpxml` / `.fcpxmld` file instead.
 

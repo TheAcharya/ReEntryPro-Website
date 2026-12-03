@@ -1,15 +1,23 @@
 ---
-label: Extract a Shot List
-icon: video
-order: -1
+title: "Extract a Shot List"
+icon: octicons/video-24
+social:
+  cards_layout: branded-image
+  cards_layout_options:
+    background_image: docs/assets/content-banner-notion.png
 ---
 # Extract a Shot List
 
 ![](/assets/content-banner-notion.png)
+/// caption
+///
 
 ## Configuration Setup
 
 ![Create Configuration for Shot List](/assets/sd-extract-a-shot-list-01.gif)
+/// caption
+Create Configuration for Shot List
+///
 
 1. [Create Your Configuration](/user-guide/configurations/#add-configuration).
 2. Select your desired Export Destination by clicking on the [Folder Icon](/user-guide/general/#export-folder).
@@ -18,13 +26,12 @@ order: -1
 5. Set [Scene Number](/user-guide/general/#scene-number) and [Folder Format](/user-guide/general/#folder-format) under [File](/user-guide/general).
 6. Return to Configurations to [Update Active Configuration](/user-guide/configurations/#update-active-configuration).
 
-!!!info Info
-This walkthrough extracts and uploads in one run. The app default is `Notion (No Upload)`, which writes a local Notion JSON manifest and PNGs only. `CSV` extracts are local only and do not appear in [Notion Queue](/user-guide/notion-queue). To extract first and upload later, see [Notion Queue](/in-action/notion-queue). Extraction begins as soon as a valid timeline is received.
-!!!
+!!! info "Info"
+    This walkthrough extracts and uploads in one run. The app default is `Notion (No Upload)`, which writes a local Notion JSON manifest and PNGs only. `CSV` extracts are local only and do not appear in [Notion Queue](/user-guide/notion-queue). To extract first and upload later, see [Notion Queue](/in-action/notion-queue). Extraction begins as soon as a valid timeline is received.
 
 ## Final Cut Pro to Shot List
 
-<video controls width="1920">
+<video controls playsinline preload="metadata" poster="/assets/sd-extract-a-shot-list-01.gif" width="1920">
   <source src="/assets/sd-extract-a-shot-list-02.mp4" type="video/mp4">
 Your browser does not support the video tag.
 </video>
@@ -37,13 +44,12 @@ Your browser does not support the video tag.
 4. **Shot Data** will write one PNG per shot and a Notion manifest into a uniquely named folder in your Export Destination, then upload that shot list to Notion.
 5. When the run finishes, press `Open Notion Database` to view the uploaded shot list, and `Show in Finder` to review the PNGs and manifest.
 
-!!!info Info
-`Open Notion Database` appears after extract-and-upload. It is not shown for `Notion (No Upload)` or CSV. Option-click to open the database in your web browser.
-!!!
+!!! info "Info"
+    `Open Notion Database` appears after extract-and-upload. It is not shown for `Notion (No Upload)` or CSV. Option-click to open the database in your web browser.
 
 ## Notion Template
 
-<video controls width="1920">
+<video controls playsinline preload="metadata" poster="/assets/sd-notion-template-demo.gif" width="1920">
   <source src="/assets/sd-notion-template-demo.mp4" type="video/mp4">
 Your browser does not support the video tag.
 </video>

@@ -1,7 +1,6 @@
 ---
-label: Overview
-icon: info
-order: -1
+title: "Overview"
+icon: octicons/info-24
 ---
 # Overview
 
@@ -14,6 +13,9 @@ That said, this website is ready when you need it: answers to common questions, 
 ## Install
 
 ![Shot Data's Mac App Store Page](/assets/sd-install.png)
+/// caption
+Shot Data's Mac App Store Page
+///
 
 1. Download **Shot Data** from the [Mac App Store](https://apps.apple.com/app/shot-data/id6746703981).
 2. Launch **Shot Data**.
@@ -24,15 +26,17 @@ That said, this website is ready when you need it: answers to common questions, 
 7. Press `⌘` `S` on your keyboard to `Update Active Configuration`.
 8. Start using **Shot Data** and have fun!
 
-!!!info Info
-Whenever you change settings on an active [Configuration](/user-guide/configurations), press `⌘` `S` to `Update Active Configuration`. Press `⌘` `Z` to `Discard Changes` and revert to the last saved preset.
-!!!
+!!! info "Info"
+    Whenever you change settings on an active [Configuration](/user-guide/configurations), press `⌘` `S` to `Update Active Configuration`. Press `⌘` `Z` to `Discard Changes` and revert to the last saved preset.
 
 ## Onboarding
 
 It is imperative to review Shot Data’s Onboarding information and instructions to familiarise yourself with its key features and perform necessary initial steps before using the application.
 
 ![Shot Data's Onboarding Screen](/assets/sd-onboarding.gif)
+/// caption
+Shot Data's Onboarding Screen
+///
 
 ## Uninstall
 

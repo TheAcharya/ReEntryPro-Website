@@ -1,7 +1,6 @@
 ---
-label: Database Platform
-icon: database
-order: -1
+title: "Database Platform"
+icon: octicons/database-24
 ---
 # Database Platform
 
@@ -9,7 +8,9 @@ order: -1
 
 ## What is Notion?
 
-[!embed](https://www.youtube.com/watch?v=gp2yhkVw0z4)
+<div class="video-wrapper" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+  <iframe src="https://www.youtube.com/embed/gp2yhkVw0z4" title="YouTube video" frameborder="0" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+</div>
 
 [Notion](https://www.notion.com/) is a single space where you can think, write, and plan. Capture thoughts, manage projects, or even run an entire company — and do it exactly the way you want. Notion provides the building blocks and you can create your own layouts and toolkit to get work done at an affordable cost.
 
@@ -19,7 +20,9 @@ If you are familiar with Final Cut Pro’s [Smart Collections](https://support.a
 
 ### Notion’s Databases
 
-[!embed](https://www.youtube.com/watch?v=npaNKlAO7g8)
+<div class="video-wrapper" style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
+  <iframe src="https://www.youtube.com/embed/npaNKlAO7g8" title="YouTube video" frameborder="0" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;"></iframe>
+</div>
 
 One feature that sets Notion apart from other databases (for example Airtable) is that every entry or record is its own editable page. The record you enter into your database can be opened as its own Notion page, where you can layer or add in any information or [blocks](https://www.youtube.com/watch?v=BZnR2Ml17sc) you want.
 

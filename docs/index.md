@@ -1,16 +1,16 @@
 ---
-label: Welcome
-description: Shot Data creates a Shot List Notion Database from Final Cut Pro still-image timelines.
-icon: home
-order: -1
-image: /static/shot-data-social-card.png
+title: "Welcome"
+icon: octicons/home-24
+description: "Shot Data creates a Shot List Notion Database from Final Cut Pro still-image timelines."
 ---
 
 # Shot Data
 
-> [:icon-desktop-download: Available on the Mac App Store for USD $59.99.](https://apps.apple.com/app/shot-data/id6746703981)
+> [:octicons-desktop-download-24: Available on the Mac App Store for USD $59.99.](https://apps.apple.com/app/shot-data/id6746703981)
 
 ![](/static/shot-data-social-card.png)
+/// caption
+///
 
 The shot list database creation application crafted for [Final Cut Pro](https://www.apple.com/final-cut-pro/). It serves as a native macOS frontend for storytellers who pre-cut a project as a stills timeline, turning that intention into ordered PNG stills and a shot list designed for [Notion](https://www.notion.com) Database before cameras roll, powered by [OpenFCPXMLKit](https://github.com/TheAcharya/OpenFCPXMLKit), a free and open-source, experimental FCPXML parsing engine.
 
@@ -34,35 +34,52 @@ The shot list database creation application crafted for [Final Cut Pro](https://
 
 ## Demo
 
-==- Extract a Shot List
+??? video "Extract a Shot List"
 
-<video controls width="1920">
-  <source src="/assets/sd-extract-a-shot-list-02.mp4" type="video/mp4">
-Your browser does not support the video tag.
-</video>
+    <video controls playsinline preload="metadata" poster="/assets/sd-extract-a-shot-list-01.gif" width="1920">
+      <source src="/assets/sd-extract-a-shot-list-02.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+    </video>
 
-==- Notion Queue
+??? video "Notion Queue"
 
-<video controls width="1920">
-  <source src="/assets/sd-notion-queue-in-action-02.mp4" type="video/mp4">
-Your browser does not support the video tag.
-</video>
+    <video controls playsinline preload="metadata" poster="/assets/sd-notion-queue-in-action-01.gif" width="1920">
+      <source src="/assets/sd-notion-queue-in-action-02.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+    </video>
 
-===
 
 ## Screenshot
 
 ![Main Extract Window](/assets/sd-main.png)
+/// caption
+Main Extract Window
+///
 
 ![Notion Queue Window](/assets/sd-notion-queue.png)
+/// caption
+Notion Queue Window
+///
 
 ![General Settings](/assets/sd-general-settings.png)
+/// caption
+General Settings
+///
 
 ![Configuration Settings](/assets/sd-configuration-settings.png)
+/// caption
+Configuration Settings
+///
 
 ![Database Settings](/assets/sd-database-settings.png)
+/// caption
+Database Settings
+///
 
 ![Notion Template Demo](/assets/sd-notion-template-demo.gif)
+/// caption
+Notion Template Demo
+///
 
 ## System Requirements
 

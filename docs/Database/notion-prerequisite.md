@@ -1,7 +1,6 @@
 ---
-icon: key
-expanded: true
-order: -2
+title: "Notion Prerequisite"
+icon: octicons/key-24
 ---
 # Notion Prerequisite
 
@@ -14,12 +13,14 @@ order: -2
 5. You'll now be able to see your **integration** it in your Notion workspace, in the `Settings` menu → `Connections`.
 6. Click the `•••` next to the internal integration to retrieve the internal integration token.
 
-!!!info Info
-Internal integrations are workspace-specific, so to change the associated workspace, you'll have to create a new integration.
-!!!
+!!! info "Info"
+    Internal integrations are workspace-specific, so to change the associated workspace, you'll have to create a new integration.
 
 ## Obtain your Database URL
 
 1. Go to your Notion Database, and right-click on the view and click **Copy link to view**.
 
 ![Copy Notion URL](/assets/notion_url.png)
+/// caption
+Copy Notion URL
+///

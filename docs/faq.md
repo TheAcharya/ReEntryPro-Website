@@ -1,7 +1,6 @@
 ---
-label: FAQ
-icon: question
-order: -93
+title: "FAQ"
+icon: octicons/question-24
 ---
 # Frequently Asked Questions
 

@@ -1,13 +1,15 @@
 ---
-label: Prologue
-icon: goal
-order: -3
+title: "Prologue"
+icon: octicons/goal-24
 ---
 # Prologue
 
 ## You're not shooting the bullet. You're catching it.
 
 ![In Tenet, the bullet is caught because the event has already happened. <br>Likewise, a Shot List Database presents the scene as already decided, and Shot Data turns a locked stills timeline in Final Cut Pro into that ordered list.](assets/tenet_01.gif)
+/// caption
+In Tenet, the bullet is caught because the event has already happened. Likewise, a Shot List Database presents the scene as already decided, and Shot Data turns a locked stills timeline in Final Cut Pro into that ordered list.
+///
 
 Some directors follow a distinctive workflow: they pre-cut the movie or project in Final Cut Pro as a stills timeline, locking the shooting sequence before a single frame is captured on set. It is a practice close to what we call Sound Lock: the sequence is edited and locked in pre-production, often against a locked track, long before principal photography begins. From that timeline, each still can become a PNG so a Shot List Database visualises the scene even before cameras roll, reviewed, shared, and optionally uploaded into Notion with clarity, without wrestling with the Terminal or the intricacies of raw FCPXML.
 

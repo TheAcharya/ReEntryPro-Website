@@ -1,7 +1,6 @@
 ---
-label: Credits
-icon: people
-order: -100
+title: "Credits"
+icon: octicons/people-24
 ---
 # Credits
 

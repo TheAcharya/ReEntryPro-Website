@@ -1,6 +1,6 @@
 ---
-label: License
-layout: page
+title: "License"
+icon: octicons/law-24
 ---
 # Shot Data End User License Agreement
 
