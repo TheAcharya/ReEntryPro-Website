@@ -72,4 +72,4 @@ Drag and Drop to Queue Window
 !!! info "Info"
     Right-click the table and choose `Clear` to empty the Queue list. **Shot Data** uploads the Notion manifest beside each scanned folder, so a copied or moved shot-list folder still uploads even if the original export path has changed.
 
-[:octicons-paper-airplane-24: Notion Queue](/in-action/notion-queue/){ .md-button .md-button--primary }
+!!! guide "[Notion Queue](/in-action/notion-queue/)"

@@ -91,4 +91,4 @@ Select `Open Database Profiles in Finder` to reveal the folder that stores your 
 /// caption
 ///
 
-[:octicons-paper-airplane-24: Extract a Shot List](/in-action/extract-a-shot-list/){ .md-button .md-button--primary }
+!!! guide "[Extract a Shot List](/in-action/extract-a-shot-list/)"
