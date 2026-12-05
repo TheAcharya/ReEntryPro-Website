@@ -31,7 +31,7 @@ Create Configuration for Shot List
 
 ## Final Cut Pro to Shot List
 
-<video class="re-videojs" controls playsinline preload="auto" width="1920">
+<video class="docs-videojs" controls playsinline preload="auto" width="1920">
   <source src="/assets/sd-extract-a-shot-list-02.mp4" type="video/mp4">
 Your browser does not support the video tag.
 </video>
@@ -49,7 +49,7 @@ Your browser does not support the video tag.
 
 ## Notion Template
 
-<video class="re-videojs" controls playsinline preload="auto" width="1920">
+<video class="docs-videojs" controls playsinline preload="auto" width="1920">
   <source src="/assets/sd-notion-template-demo.mp4" type="video/mp4">
 Your browser does not support the video tag.
 </video>
