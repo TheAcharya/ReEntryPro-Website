@@ -6,7 +6,7 @@ description: "Shot Data creates a Shot List Notion Database from Final Cut Pro s
 
 # Shot Data
 
-> [:octicons-desktop-download-24: Available on the Mac App Store for USD $59.99.](https://apps.apple.com/app/shot-data/id6746703981)
+!!! download "[Available on the Mac App Store for USD $59.99.](https://apps.apple.com/app/shot-data/id6746703981)"
 
 ![](/static/shot-data-social-card.png)
 /// caption
