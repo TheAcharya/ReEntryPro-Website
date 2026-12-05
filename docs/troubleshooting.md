@@ -27,7 +27,7 @@ Failed to extract completely
 **Shot Data** cannot write shot PNGs or a manifest until you choose an export destination.
 
 !!! info "Info"
-    It is important to create your first [Configuration](/user-guide/configurations) with a valid `Export Folder` before exporting. Select a destination under `General` Settings, then press `⌘` `S` to `Update Active Configuration`.
+    It is important to create your first [Configuration](/user-guide/configurations) with a valid `Export Folder` before exporting. Select a destination under `General` Settings, then press ++cmd+s++ to `Update Active Configuration`.
 
 You will see this when:
 
@@ -188,8 +188,8 @@ See [Configurations](/user-guide/configurations).
 
 The orange `Changed` badge means the active non-default configuration has unsaved edits compared with its saved preset.
 
-- Press `Update Active Configuration` (`⌘` `S`) to save, **or**
-- Discard changes from the Configurations panel or menu (`⌘` `Z`)
+- Press `Update Active Configuration` (++cmd+s++) to save, **or**
+- Discard changes from the Configurations panel or menu (++cmd+z++)
 
 Extractions still use your current in-memory settings even when `Changed` is visible — the badge is a reminder to save the preset if you want those settings kept for next time.
 
@@ -210,7 +210,7 @@ Enable `Show Progress on Dock Icon` under General → Notifications. Progress ap
 
 ## Clean Cache — when should I use it?
 
-`File` → `Show Cache` reveals the temporary FCPXML staging folder. `File` → `Clean Cache` (`⌘` `K`) empties that folder only.
+`File` → `Show Cache` reveals the temporary FCPXML staging folder. `File` → `Clean Cache` (++cmd+k++) empties that folder only.
 
 Use Clean Cache if staging files have accumulated after many Final Cut Pro drags or text clippings. It does **not** delete preferences, Configurations, Database Profiles, Logs, or your export folder.
 

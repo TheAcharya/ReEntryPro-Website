@@ -36,7 +36,7 @@ Extract Window
 
 Drag and drop an `.fcpxml` or `.fcpxmld` file onto Extract, or drag a timeline / compound clip directly from Final Cut Pro. You may also use a Finder text clipping that contains FCPXML. The drop overlay reads `Drop to Extract Timeline to Shot List`.
 
-Alternatively, click `Choose File` or press `⌘` `O` to select a file.
+Alternatively, click `Choose File` or press ++cmd+o++ to select a file.
 
 Extraction begins as soon as a valid timeline is received, provided an Export Folder is set and Scene Number is not empty.
 
