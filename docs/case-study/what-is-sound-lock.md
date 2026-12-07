@@ -13,11 +13,11 @@ A traditional hand-drawn storyboard, one of the visual forms a filmmaker might b
 
 Most people in film and television already know what Picture Lock means.
 
-:::quote
+!!! quote
+
 *Picture lock is a stage in editing a film or editing a television production. It is the stage prior to online editing when all changes to the film or television program cut have been done and approved. It is then sent to subsequent stages in the process, such as online editing and audio mixing. Any last-minute changes can force portions of subsequent work to be redone.*
 
 **Source:** [Wikipedia](https://en.wikipedia.org/wiki/Picture_lock)
-:::
 
 Sound Lock works on the same principle, but at the opposite end of production. Rather than a stage that closes off picture before sound and online work begin, Sound Lock is a stage that happens before principal photography even starts, in pre-production or development. It could just as easily be called "Pre-Editing". The filmmaker builds a timeline out of concept images long before a camera rolls.
 
