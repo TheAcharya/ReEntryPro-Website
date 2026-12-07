@@ -2,13 +2,13 @@
 title: "License"
 icon: octicons/law-24
 ---
-# Shot Data End User License Agreement
+# ReEntry Pro End User License Agreement
 
-Copyright (c) 2026 The Acharya
+Copyright (c) 2027 The Acharya
 
-## Shot Data
+## ReEntry Pro
 
-This licence agreement is between you ("You") and The Acharya ("We" or "Us") for the use of Shot Data (the "App"). By downloading or using the App, You agree to these terms. If You do not agree, do not use the App.
+This licence agreement is between you ("You") and The Acharya ("We" or "Us") for the use of ReEntry Pro (the "App"). By downloading or using the App, You agree to these terms. If You do not agree, do not use the App.
 
 ## Apple Is Not a Party
 
@@ -65,4 +65,4 @@ Feel free to reach out if you have any questions or issues with the downloaded s
 
 ---
 
-Last updated: 5th August 2026
+Last updated: 7th December 2026

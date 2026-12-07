@@ -6,7 +6,7 @@ site_name = "ReEntry Pro"
 site_url = "http://reentrypro.theacharya.co"
 site_description = "ReEntry Pro renames markers, notes, projects, clips, and captions inside Final Cut Pro XML."
 site_author = "The Acharya"
-copyright = '&copy; Copyright 2027 <a href="https://tech.theacharya.co">The Acharya</a>. All rights reserved. · <a href="license/">License</a>'
+copyright = '&copy; Copyright 2027 <a href="https://tech.theacharya.co">The Acharya</a>. All rights reserved. · <a href="/license/">License</a>'
 docs_dir = "docs"
 site_dir = "site"
 extra_css = ["stylesheets/extra.css"]
