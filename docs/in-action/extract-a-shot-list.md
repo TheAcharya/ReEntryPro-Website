@@ -14,7 +14,7 @@ social:
 
 ## Configuration Setup
 
-![Create Configuration for Shot List](/assets/sd-extract-a-shot-list-01.gif)
+![Create Configuration for Shot List](/assets/rp-extract-a-shot-list-01.gif)
 /// caption
 Create Configuration for Shot List
 ///
@@ -32,7 +32,7 @@ Create Configuration for Shot List
 ## Final Cut Pro to Shot List
 
 <video class="docs-videojs" controls playsinline preload="auto" width="1920">
-  <source src="/assets/sd-extract-a-shot-list-02.mp4" type="video/mp4">
+  <source src="/assets/rp-extract-a-shot-list-02.mp4" type="video/mp4">
 Your browser does not support the video tag.
 </video>
 
@@ -50,7 +50,7 @@ Your browser does not support the video tag.
 ## Notion Template
 
 <video class="docs-videojs" controls playsinline preload="auto" width="1920">
-  <source src="/assets/sd-notion-template-demo.mp4" type="video/mp4">
+  <source src="/assets/rp-notion-template-demo.mp4" type="video/mp4">
 Your browser does not support the video tag.
 </video>
 

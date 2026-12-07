@@ -8,7 +8,7 @@ description: "Shot Data creates a Shot List Notion Database from Final Cut Pro s
 
 !!! download "[Available on the Mac App Store for USD $59.99.](https://apps.apple.com/app/shot-data/id6746703981)"
 
-![](/static/shot-data-social-card.png)
+![](/static/reentry-pro-social-card.png)
 /// caption
 ///
 
@@ -37,46 +37,46 @@ The shot list database creation application crafted for [Final Cut Pro](https://
 ??? video "Extract a Shot List"
 
     <video class="docs-videojs" controls playsinline preload="auto" width="1920">
-      <source src="/assets/sd-extract-a-shot-list-02.mp4" type="video/mp4">
+      <source src="/assets/rp-extract-a-shot-list-02.mp4" type="video/mp4">
     Your browser does not support the video tag.
     </video>
 
 ??? video "Notion Queue"
 
     <video class="docs-videojs" controls playsinline preload="auto" width="1920">
-      <source src="/assets/sd-notion-queue-in-action-02.mp4" type="video/mp4">
+      <source src="/assets/rp-notion-queue-in-action-02.mp4" type="video/mp4">
     Your browser does not support the video tag.
     </video>
 
 
 ## Screenshot
 
-![Main Extract Window](/assets/sd-main.png)
+![Main Extract Window](/assets/rp-main.png)
 /// caption
 Main Extract Window
 ///
 
-![Notion Queue Window](/assets/sd-notion-queue.png)
+![Notion Queue Window](/assets/rp-notion-queue.png)
 /// caption
 Notion Queue Window
 ///
 
-![General Settings](/assets/sd-general-settings.png)
+![General Settings](/assets/rp-general-settings.png)
 /// caption
 General Settings
 ///
 
-![Configuration Settings](/assets/sd-configuration-settings.png)
+![Configuration Settings](/assets/rp-configuration-settings.png)
 /// caption
 Configuration Settings
 ///
 
-![Database Settings](/assets/sd-database-settings.png)
+![Database Settings](/assets/rp-database-settings.png)
 /// caption
 Database Settings
 ///
 
-![Notion Template Demo](/assets/sd-notion-template-demo.gif)
+![Notion Template Demo](/assets/rp-notion-template-demo.gif)
 /// caption
 Notion Template Demo
 ///

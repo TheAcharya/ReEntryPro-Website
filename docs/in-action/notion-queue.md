@@ -14,7 +14,7 @@ social:
 
 ## Configuration Setup
 
-![Create Notion Profile](/assets/sd-notion-queue-in-action-01.gif)
+![Create Notion Profile](/assets/rp-notion-queue-in-action-01.gif)
 /// caption
 Create Notion Profile
 ///
@@ -32,7 +32,7 @@ Create Notion Profile
 ## Extract First, Upload Later
 
 <video class="docs-videojs" controls playsinline preload="auto" width="1920">
-  <source src="/assets/sd-notion-queue-in-action-02.mp4" type="video/mp4">
+  <source src="/assets/rp-notion-queue-in-action-02.mp4" type="video/mp4">
 Your browser does not support the video tag.
 </video>
 

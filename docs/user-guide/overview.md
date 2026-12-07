@@ -4,42 +4,32 @@ icon: octicons/info-24
 ---
 # Overview
 
-**Shot Data** has been crafted with a focus on simplicity, so you can turn a Final Cut Pro still-image timeline into a shot list with minimal interaction. A central aim is fewer clicks and a smoother path from FCPXML to PNG frames and a Notion or CSV manifest.
+**ReEntry Pro** has been crafted with a focus on simplicity, so you can rename markers, notes, projects, clips, compound clips, multicam clips, synchronised clips, and captions inside Final Cut Pro XML with minimal interaction. A central aim is fewer clicks and a smoother path from an open timeline to a renamed copy you can Save or Send.
 
 The application is designed to feel intuitive — clear enough to navigate without constantly consulting documentation.
 
-That said, this website is ready when you need it: answers to common questions, and guidance for settings, Notion upload, and the rest of the workflow.
+That said, this website is ready when you need it: answers to common questions, and guidance for the main window, operations, Settings, and the rest of the workflow.
 
 ## Install
 
-![Shot Data's Mac App Store Page](/assets/sd-install.png)
+![ReEntry Pro's Mac App Store Page](/assets/rp-install.png)
 /// caption
-Shot Data's Mac App Store Page
+ReEntry Pro's Mac App Store Page
 ///
 
-1. Download **Shot Data** from the [Mac App Store](https://apps.apple.com/app/shot-data/id6746703981).
-2. Launch **Shot Data**.
-3. Read `Onboarding` information and instructions.
-4. Create your first [Configuration](/user-guide/configurations).
-5. Return to [General](/user-guide/general) Settings and select your `Export Folder`.
-6. Create a [Database Profile](/user-guide/databases).
-7. Press ++cmd+s++ on your keyboard to `Update Active Configuration`.
-8. Start using **Shot Data** and have fun!
+1. Download **ReEntry Pro** from the [Mac App Store](https://tech.theacharya.co).
+2. Launch **ReEntry Pro**.
+3. Open a Final Cut Pro XML file — File › Open XML… (++cmd+o++), or drag a `.fcpxml` / `.fcpxmld` onto the window.
+4. Build your first [operation stack](/user-guide/operations) and select the items to rename.
+5. Press ++cmd+s++ on your keyboard to `Apply`.
+6. Press ++shift+cmd+s++ to `Save`, or ++option+cmd+s++ to `Send to Final Cut Pro`.
+7. Start using **ReEntry Pro** and have fun!
 
 !!! info "Info"
-    Whenever you change settings on an active [Configuration](/user-guide/configurations), press ++cmd+s++ to `Update Active Configuration`. Press ++cmd+z++ to `Discard Changes` and revert to the last saved preset.
-
-## Onboarding
-
-It is imperative to review Shot Data’s Onboarding information and instructions to familiarise yourself with its key features and perform necessary initial steps before using the application.
-
-![Shot Data's Onboarding Screen](/assets/sd-onboarding.gif)
-/// caption
-Shot Data's Onboarding Screen
-///
+    `Apply` commits the preview in the open document. `Save` and `Send to Final Cut Pro` write a new file — the XML you opened is never modified. See [Main Window](/user-guide/main-window/#apply-save-and-send).
 
 ## Uninstall
 
-As **Shot Data** is distributed through the Mac App Store, you can uninstall it the same way as any other Mac App Store application. Simply locate **Shot Data** in your `Applications` folder, then drag its icon to the Trash, or right-click the icon and select Move to Trash.
+As **ReEntry Pro** is distributed through the Mac App Store, you can uninstall it the same way as any other Mac App Store application. Simply locate **ReEntry Pro** in your `Applications` folder, then drag its icon to the Trash, or right-click the icon and select Move to Trash.
 
-Should you wish to remove any residual application data, caches, or preference files that may remain afterwards, you may find a third-party uninstaller helpful. Two well-regarded options are [Pearcleaner](https://github.com/alienator88/Pearcleaner), a free and open-source uninstaller, and [AppCleaner](https://freemacsoft.net/appcleaner/), a free, long-established utility. Either of these can scan for and remove any leftover files associated with Shot Data beyond the standard uninstall process.
+Should you wish to remove any residual application data, caches, or preference files that may remain afterwards, you may find a third-party uninstaller helpful. Two well-regarded options are [Pearcleaner](https://github.com/alienator88/Pearcleaner), a free and open-source uninstaller, and [AppCleaner](https://freemacsoft.net/appcleaner/), a free, long-established utility. Either of these can scan for and remove any leftover files associated with ReEntry Pro beyond the standard uninstall process.

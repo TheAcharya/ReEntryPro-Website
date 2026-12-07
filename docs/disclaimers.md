@@ -4,7 +4,7 @@ icon: octicons/law-24
 ---
 # Disclaimers
 
-The author(s) have no affiliation with Apple or Notion in any capacity. All product names, logos, and brands are property of their respective owners.
+The author(s) have no affiliation with Apple in any capacity. All product names, logos, and brands are property of their respective owners.
 
 ## Fair Use Statement
 
@@ -15,7 +15,3 @@ All product names, logos, brands, and registered trademarks mentioned in this so
 Apple® is a registered trademark of Apple Inc. References to Apple in this software application are for compatibility and identification purposes only and do not imply any affiliation with or endorsement by Apple Inc.
 
 Final Cut Pro® is a registered trademark of Apple Inc. References to Final Cut Pro in this software application are for compatibility and identification purposes only and do not imply any affiliation with or endorsement by Apple Inc.
-
-### Notion
-
-Notion® is a registered trademark of Notion Labs, Inc. References to Notion in this software application are for compatibility and identification purposes only and do not imply any affiliation with or endorsement by Notion Labs, Inc.

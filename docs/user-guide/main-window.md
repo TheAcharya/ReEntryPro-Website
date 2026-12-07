@@ -1,0 +1,139 @@
+---
+title: "Main Window"
+icon: octicons/browser-24
+---
+# Main Window
+
+![Main Window](/assets/rp-main.png)
+/// caption
+Main Window
+///
+
+**ReEntry Pro** opens as a single dark window: an **operations sidebar** on the left and the **item list** on the right. The menu bar shows the app name. The toolbar stays compact — no icon and no title — with the [kind filter](#kind-filter) on the right.
+
+## Opening a document
+
+Bring a Final Cut Pro timeline or library into **ReEntry Pro** in any of these ways:
+
+- File › Open XML… (++cmd+o++)
+- Drag a `.fcpxml` or `.fcpxmld` onto the window
+- Drag a project or timeline out of Final Cut Pro
+- Double-click a Final Cut XML file that opens with **ReEntry Pro**
+
+With nothing open, the list area shows a drop zone: **Drag and Drop FCP XML**, plus a Choose File button.
+
+!!! info "Info"
+    The file or library you open is never modified. Save and Send always write a new copy. Suggested Save names add `-ReEntry Pro` to the original stem.
+
+## The item list
+
+Once a document is open, the list shows two columns:
+
+| Column | Shows |
+|--------|--------|
+| **Current Name** | The name as it stands now (after any Applies), with a kind icon and a short subtitle |
+| **New Name** | The live preview from your [operation stack](/user-guide/operations) |
+
+A pinned **Current Name / New Name** header stays visible while you scroll.
+
+- Characters an operation would remove appear in red on Current Name.
+- Characters an operation would add appear in green on New Name.
+- When a [Marker Type](/user-guide/operations/marker-type) card would change a marker, New Name also shows a green **From → To** type line.
+
+### Selection
+
+- Click a row to tick or untick it.
+- ++shift++-click selects a range among the visible rows.
+- Operation › Select All Items selects every **visible** row.
+- Operation › Deselect All Items clears the ticks.
+- Footer buttons **Select All** and **Deselect All** do the same.
+
+!!! info "Info"
+    Only **selected** rows that the [kind filter](#kind-filter) and [Search](/user-guide/search) are currently showing can be renamed by the stack. Rows that are hidden keep their selection for later, but they are not renamed until they are visible again.
+
+### Rename by hand
+
+Double-click a row (or choose **Rename…** from its context menu) to edit the New Name field directly.
+
+- ++return++ commits the name (one undo step, like a single-row Apply).
+- ++escape++ cancels.
+- Leaving the field (Tab or a click outside) commits when the name is valid, otherwise keeps the old name.
+
+!!! info "Info"
+    Hand rename works on any visible row, checked or not. It will not rename a row the filter or search is hiding, a locked caption, or a caption with several text blocks. See [Captions](#captions) below.
+
+### Duplicate names
+
+If the preview would give a project the same name as another project in its event, or a compound / multicam clip the same name as another of its kind in the document, changing rows show Final Cut's duplicate stripes behind New Name and a short **Same name as N others** note.
+
+!!! info "Info"
+    This is a warning only. Apply still works — Final Cut Pro allows duplicate names. Pre-existing duplicates already in the file are not flagged. Markers, notes, ordinary clips, and captions are not checked.
+
+## Kind filter
+
+The toolbar filter (and the Filter menu) shows **All Items** or one kind at a time: Marker Names, Marker Notes, Projects, Clips, Compound Clips, Multicam, Synchronized Clips, and Captions. Each row in the filter popover shows a count. Every launch starts on **All Items**.
+
+Filter keys (++cmd+0++ through ++cmd+8++) are listed under [Keyboard Shortcuts › Filter](/user-guide/keyboard-shortcuts/#filter).
+
+!!! info "Info"
+    A card's [Applies to](/user-guide/operations/#applies-to) field only narrows further inside that card. It never reaches rows the kind filter or search has already hidden.
+
+## Search
+
+The search field sits above the list. Press the `i` button for a quick cheat sheet of short codes. The full reference lives on [Search](/user-guide/search).
+
+## Status bar and footer
+
+Above the footer, the **status bar** always shows the running task (with progress), a short result, or a document and selection summary. A problems count opens the problems sheet for selected rows that will not rename.
+
+Footer controls:
+
+| Control | Role |
+|---------|------|
+| **Clear** | Closes every open document and empties undo |
+| **Select All / Deselect All** | Selection among visible rows |
+| **Apply** (++cmd+s++) | Commits the preview in the open document |
+| **Save** (++shift+cmd+s++) | Writes a new XML file |
+| **Send to Final Cut Pro** (++option+cmd+s++) | Writes a renamed copy and opens it in Final Cut Pro |
+| **?** | Help for Send |
+
+### Apply, Save, and Send
+
+**Apply** commits the New Name preview (and any Marker Type changes) into the open document. Nothing is written to disk yet. You can Undo / Redo those batches from the Edit menu.
+
+**Save** writes a new `.fcpxml` or `.fcpxmld`. The save panel offers a Format menu (Final Cut Pro Bundle or Final Cut Pro XML). If a newer preview is waiting after an earlier Apply, Save asks whether to apply that preview too.
+
+**Send to Final Cut Pro** writes a renamed copy and opens it in Final Cut Pro. Only documents that actually have renamed items are sent, so Final Cut Pro does not import an unchanged timeline again.
+
+!!! info "Info"
+    Apply, Save, and Send stay unavailable while a task is running. Send also needs Final Cut Pro installed on your Mac.
+
+!!! info "Info"
+    Quitting, closing the main window, or Clear asks first when you have applied names or marker types that have not yet been saved or sent.
+
+### Export Rename Report
+
+File › Export Rename Report… (++shift+cmd+e++) writes a CSV of every item you have applied since the file was opened — Document, Project, Kind, Original Name, New Name, Original Type, New Type, and Timecode. Applied changes only, so the report matches what Save and Send write.
+
+## Captions
+
+Caption rows show the on-screen text, one line per text block. Renames keep each line in place so layout and styling stay intact.
+
+!!! info "Info"
+    Captions with mixed styling, or captions **ReEntry Pro** cannot safely rewrite, stay **locked**. A rename that would change how many lines a multi-line caption has is listed as a problem and skipped. Hand rename is not offered for multi-line captions.
+
+## Hidden markers
+
+Final Cut Pro exports markers that sit outside the used part of a clip. Those markers are hidden in the timeline. **ReEntry Pro** leaves them out of the list, the kind counts, numbering, and renames unless Search includes `st:hidden`.
+
+!!! info "Info"
+    The open status mentions how many hidden markers were left out. See [Search › Status](/user-guide/search/#status-values).
+
+## Cache
+
+File › Show Cache reveals the cache folder **ReEntry Pro** uses for temporary copies and Send files.
+
+File › Clean Cache (++cmd+k++) removes cache items that are not in use by an open document. At launch, items older than one day are cleared automatically.
+
+!!! info "Info"
+    Clean Cache never deletes a file an open document still needs, and it waits if a task is running. Recent Send copies are kept briefly so Final Cut Pro can finish importing them.

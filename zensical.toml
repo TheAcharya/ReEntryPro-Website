@@ -4,7 +4,7 @@
 [project]
 site_name = "ReEntry Pro"
 site_url = "http://reentrypro.theacharya.co"
-site_description = "Shot Data creates a Shot List Notion Database from Final Cut Pro still-image timelines."
+site_description = "ReEntry Pro renames markers, notes, projects, clips, and captions inside Final Cut Pro XML."
 site_author = "The Acharya"
 copyright = '&copy; Copyright 2027 <a href="https://tech.theacharya.co">The Acharya</a>. All rights reserved. · <a href="license/">License</a>'
 docs_dir = "docs"
@@ -26,16 +26,23 @@ nav = [
   { "Prologue" = "prologue.md" },
   { "User Guide" = [
     "user-guide/overview.md",
-    "user-guide/extract.md",
-    "user-guide/notion-queue.md",
-    "user-guide/general.md",
-    "user-guide/configurations.md",
-    "user-guide/databases.md",
+    "user-guide/main-window.md",
+    "user-guide/search.md",
+    "user-guide/operations.md",
+    "user-guide/metadata-tags.md",
+    { "Operations" = [
+      "user-guide/operations/find-replace.md",
+      "user-guide/operations/regular-expression.md",
+      "user-guide/operations/trim.md",
+      "user-guide/operations/prefix.md",
+      "user-guide/operations/suffix.md",
+      "user-guide/operations/rename-to.md",
+      "user-guide/operations/change-case.md",
+      "user-guide/operations/number-sequence.md",
+      "user-guide/operations/marker-type.md",
+    ] },
+    "user-guide/settings.md",
     "user-guide/keyboard-shortcuts.md",
-  ] },
-  { "Database" = [
-    "database/database-platform.md",
-    "database/notion-prerequisite.md",
   ] },
   { "In Action" = [
     "in-action/extract-a-shot-list.md",
@@ -141,4 +148,4 @@ auto_caption = true
 # Default site card; override per page/folder via social.cards_layout_options
 [project.plugins.social]
 cards_layout = "branded-image"
-cards_layout_options.background_image = "docs/static/shot-data-social-card.png"
+cards_layout_options.background_image = "docs/static/reentry-pro-social-card.png"

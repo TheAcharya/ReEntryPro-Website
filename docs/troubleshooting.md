@@ -19,7 +19,7 @@ This opens the Logs folder in Finder and writes a current snapshot of applicatio
 
 ## Failed to extract completely — please select a valid export folder
 
-![Failed to extract completely](/assets/sd-troubleshooting_01.png)
+![Failed to extract completely](/assets/rp-troubleshooting_01.png)
 /// caption
 Failed to extract completely
 ///
@@ -93,7 +93,7 @@ See also [Choose Media Folder](/user-guide/extract#choose-media-folder) on Extra
 
 ## Extraction fails on video, Motion templates, titles, or other non-stills
 
-![Failed to extract completely](/assets/sd-troubleshooting_02.png)
+![Failed to extract completely](/assets/rp-troubleshooting_02.png)
 /// caption
 Failed to extract completely
 ///
