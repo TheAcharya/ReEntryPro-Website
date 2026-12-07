@@ -9,7 +9,7 @@ icon: octicons/browser-24
 Main Window
 ///
 
-**ReEntry Pro** opens as a single dark window: an **operations sidebar** on the left and the **item list** on the right. The menu bar shows the app name. The toolbar stays compact — no icon and no title — with the [kind filter](#kind-filter) on the right.
+**ReEntry Pro** opens as a single dark window: an **operations sidebar** on the left and the **item list** on the right. The [kind filter](#kind-filter) sits in the toolbar.
 
 ## Opening a document
 
