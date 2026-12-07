@@ -1,6 +1,6 @@
 ---
 title: "Operations"
-icon: octicons/stack-24
+icon: octicons/server-24
 ---
 # Operations
 
