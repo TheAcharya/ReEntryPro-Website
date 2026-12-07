@@ -8,243 +8,284 @@ Below, you will find a comprehensive list of common issues users may encounter, 
 
 If you are still stuck after following these steps, open the logs (`Help` → `Open Logs`) and retain the log files from the Logs folder when seeking further help.
 
-## How to access the logs in Shot Data?
+## How to access the logs in ReEntry Pro?
 
-To access the logs for **Shot Data**, navigate to the `Help` menu and select `Open Logs`.
+To access the logs for **ReEntry Pro**, navigate to the `Help` menu and select `Open Logs`.
 
-This opens the Logs folder in Finder and writes a current snapshot of application activity to `shotdata_log.txt`. During parse and extraction, **Shot Data** also writes `openfcpxmlkit_log.txt` in the same folder.
-
-!!! info "Info"
-    Both files live under Application Support for **Shot Data**. Share them only if you are comfortable doing so when requesting support — they may include project and file names from your machine. Notion upload messages appear in `shotdata_log.txt` (there is no separate Notion upload log file).
-
-## Failed to extract completely — please select a valid export folder
-
-![Failed to extract completely](/assets/rp-troubleshooting_01.png)
-/// caption
-Failed to extract completely
-///
-
-**Shot Data** cannot write shot PNGs or a manifest until you choose an export destination.
+This opens the Logs folder in Finder. Application activity is written to `reentry_log.txt`. When a document is opened or parsed, **ReEntry Pro** may also write `openfcpxmlkit_log.txt` in the same folder.
 
 !!! info "Info"
-    It is important to create your first [Configuration](/user-guide/configurations) with a valid `Export Folder` before exporting. Select a destination under `General` Settings, then press ++cmd+s++ to `Update Active Configuration`.
+    Both files live under Application Support for **ReEntry Pro**. Share them only if you are comfortable doing so when requesting support — they may include timeline and file names from your machine.
 
-You will see this when:
+See also [Open Preference Folder](/user-guide/settings/#open-preference-folder).
 
-- The Extract footer shows `Please select!` next to `Export Folder`
-- You start an extraction (drop, `Choose File`, or `File → Open…`) without a folder selected
-- The alert reads `Failed to extract completely` with the message `Please select a valid export folder.`
+## Drop a Final Cut Pro XML file or library
 
-On [Extract](/user-guide/extract), click the folder control in the footer, or open [General Settings](/user-guide/general) → `File` and choose a destination under `Export Destination`. Select a folder you can write to (for example on your Mac, an external drive, or a mounted network volume). Confirm the footer no longer shows `Please select!` — it should display the folder name — then provide your timeline again.
+**ReEntry Pro** expects a timeline or library export — a `.fcpxml` / `.fcpxmld` file, or a timeline or library dragged from Final Cut Pro.
 
-!!! info "Info"
-    The export folder is remembered with a security-scoped bookmark. **Shot Data** does not store a plain file path as the source of truth. If the volume is disconnected later, see [Missing Folder!](#export-folder-shows-missing-folder).
+You will see an alert such as `Drop a Final Cut Pro XML file or library export.` or `Drop a timeline or library from Final Cut Pro, or an .fcpxml / .fcpxmld file.` when the drop or pasteboard has nothing usable.
 
-## Export Folder shows “Missing Folder!”
+1. Export XML from Final Cut Pro, or drag a **timeline** or **library** from Final Cut Pro onto the window.
+2. Or use File › Open XML… (++cmd+o++) / **Choose File** on the drop zone.
 
-The footer (and General → File) shows `Missing Folder!` when a previously chosen destination can no longer be resolved — for example the drive was ejected, the network volume is offline, or the folder was moved or deleted.
+See also [Main Window › Opening a document](/user-guide/main-window/#opening-a-document).
 
-Reconnect the drive or volume if it was disconnected, then click the folder control and choose the destination again (or a new one). Right-click the folder control and choose `Clear Path` if you need to remove the old selection first, then pick a folder again.
+## This file could not be opened
 
-## Scene Number must not be empty
+If a file cannot be read as Final Cut Pro XML, **ReEntry Pro** shows an alert naming the file and reason. The status bar uses a failure tone.
 
-Extraction aborts if `Scene Number` is blank. The alert message reads `Scene Number must not be empty. Set one under General → File.`
-
-Set a Scene Number under [General → File](/user-guide/general/#scene-number), or use the ruby Scene Number badge at the top-right of [Extract](/user-guide/extract). Alphanumeric values are allowed (for example `50A` produces shot IDs such as `50A-001`).
-
-## The extraction fails with an alert
-
-When an extraction does not finish successfully, **Shot Data** shows `Failed to extract completely`.
-
-- Press `Show Error Details` on the alert, **or**
-- Press `Show Error Details` in the progress footer on Extract
-
-This opens the `Failed Tasks` window with the file path and the error message for each failure. Hover a truncated cell to see the full text. Use that message when searching this page or when contacting support.
-
-Press `Close` on the progress footer when you are finished reviewing the result.
-
-## Prompted to choose a media folder / stills cannot be read
-
-After planning shots, **Shot Data** may show `Choose Media Folder` when it cannot open the planned stills. That happens under App Sandbox — for example after dragging a timeline from Final Cut Pro (staged in Cache), when stills live on another volume, or when stills sit inside a Final Cut Pro library (`.fcpbundle`).
-
-The panel title is `Choose Media Folder`. The message is `Original media, a Final Cut Pro library, or an enclosing folder.` Press `Grant Access` after you select one of those.
-
-You will see this when:
-
-- The progress phase on [Extract](/user-guide/extract) reads `Choose Media Folder`
-- Stills are stored inside a Final Cut Pro library package (`.fcpbundle`)
-- The export destination is set, but the source images are on a different volume or folder
-
-What to choose:
-
-- The folder that holds your original stills
-- The Final Cut Pro library (`.fcpbundle`) itself — pick the library, not only a parent folder, when stills live inside it
-- A parent folder that contains the library or the stills
-
-If the first choice does not unlock every still, **Shot Data** shows the same `Choose Media Folder` message with `Choose Another Folder` or `Cancel Extract`.
-
-- Press `Choose Another Folder` to pick again
-- Press `Cancel Extract`, or close the panel, to stop the extraction cleanly (it is not treated as a hard failure)
+1. Re-export the timeline or library from Final Cut Pro.
+2. Confirm the file is not truncated or a non-XML document.
+3. Open the logs (`Help` → `Open Logs`) if it keeps failing.
 
 !!! info "Info"
-    The [Export Folder](/user-guide/general/#export-folder) bookmark does not automatically cover source media. A media-folder grant is session-only for that extract and is not saved as a setting. **Shot Data** will not skip unreadable stills.
+    When several files are opened together and some fail, successful documents stay open. The alert lists each failed file. The status bar may read `Opened N items · M file(s) could not be opened`.
 
-See also [Choose Media Folder](/user-guide/extract#choose-media-folder) on Extract, and [Shot Data does not appear under Files and Folders privacy](#shot-data-does-not-appear-under-files-and-folders-privacy).
+## Hidden markers are missing from the list
 
-## Extraction fails on video, Motion templates, titles, or other non-stills
+Final Cut Pro exports markers that sit outside the used part of a clip. Those markers are hidden in the timeline. **ReEntry Pro** leaves them out of the list, kind counts, numbering, and renames unless Search includes `st:hidden`.
 
-![Failed to extract completely](/assets/rp-troubleshooting_02.png)
-/// caption
-Failed to extract completely
-///
+The open status may mention how many hidden marker rows were left out.
 
-**Shot Data** only extracts the FCPXML **primary timeline** (primary spine). Connected clips and secondary lanes are ignored.
+Type `st:hidden` in Search when you need to see or rename them.
 
-Only **still images** on that primary timeline are supported. Extraction will fail (or skip unsupported items by throwing) when the primary spine includes things such as:
+See also [Search › Status](/user-guide/search/#status-values) and [Main Window › Hidden markers](/user-guide/main-window/#hidden-markers).
 
-- Video clips
-- Motion templates / titles / generators
-- Primary-spine audio
+## No matching items / nothing to show
 
-Use a stills-based shot timeline on the primary spine, then extract again. If the error text is unclear, open the logs (`Help` → `Open Logs`) and check `openfcpxmlkit_log.txt`.
+The list shows **No matching items** or the status bar says **Nothing to show** when Search or the kind filter hides every row. **No item types selected** means the filter has no kinds ticked.
 
-## Only one timeline is accepted when I drop several files
+1. Clear the search field.
+2. Press ++cmd+0++ for **All Items**, or choose the kind you need (++cmd+1++–++cmd+8++).
 
-This is intentional. **Shot Data** processes one FCPXML timeline per action. If multiple items are offered at once, only the first item is used.
+See also [Search](/user-guide/search) and [Kind filter](/user-guide/main-window/#kind-filter).
 
-Provide one timeline at a time.
+## The Final Cut XML structure could not be matched
 
-## Test Connection shows a red status
+Some documents open for browsing but cannot be saved safely. Save or Send fails with a message such as `The Final Cut XML structure could not be matched to its text, so it cannot be saved safely.`
 
-On [Databases](/user-guide/databases), after you enter an Integration Token and Database URL, click `Test Connection` before you save or extract.
+**ReEntry Pro** only writes when it can match every renamed value back to the original bytes. When that match fails, it refuses rather than risk a corrupt file.
 
-A **green** tick means **Shot Data** can reach the database and the title (key) property is named `Shot ID`. A **red** status means the profile is not ready yet — read the message beside the icon.
+1. Do not rely on Save for that document.
+2. Re-export from Final Cut Pro and open the new export.
+3. Keep the logs if the problem continues.
 
-Typical error messages:
+## Caption has mixed styling / text could not be matched
 
-| Message | What to do |
-|---------|------------|
-| `Could not parse a Notion database ID from the URL.` | Paste the full Database URL from your duplicated Notion database — see [Notion Prerequisite](/database/notion-prerequisite#obtain-your-database-url). |
-| `Notion database must have a title property named "Shot ID". Use the Shot Data Notion template, or rename the title column to "Shot ID".` | Duplicate the [Shot Data Notion Template](/user-guide/databases/#notion-template), or rename the database’s title (key) column to `Shot ID`. **Shot Data** will not create that column. |
-| `Notion database column "Shot ID" exists but is not the title (key) property. Rename the database title column to "Shot ID".` | In Notion, make sure `Shot ID` is the **Title** property — not a text, select, or other type. |
-| `Notion API 401: …` / `Notion API 403: …` (or similar) | Check the Integration Token and that the integration is connected to the database in Notion (Connections). See [Notion Prerequisite](/database/notion-prerequisite#obtain-your-integration-token). |
-| `Notion API 404: …` (or similar) | The Database URL may point at the wrong page, or the integration cannot see that database yet — reconnect Connections and copy the URL again. |
-| `Database has no data_sources — reconnect the integration and retry` | Open the database in Notion, reconnect the integration under Connections, then run `Test Connection` again. |
+Captions with mixed styling, or captions whose on-screen text **ReEntry Pro** cannot safely locate in the file, stay **locked**. They appear as problems when a card would change them.
 
-Also check:
-
-1. Outbound HTTPS is allowed for **Shot Data** (for example if you use Little Snitch).
-2. [Notion’s status](https://status.notion.so/) if Notion itself is degraded.
-
-`Test Connection` only reads from Notion. It does not create pages, upload images, or change columns. Editing the token or Database URL clears the previous status — run the test again after you fix the issue.
-
-See also [Databases](/user-guide/databases) and [Notion upload fails / Shot ID errors](#notion-upload-fails-shot-id-errors).
-
-## Notion upload fails / Shot ID errors
-
-When uploading to Notion (during extract or from [Notion Queue](/user-guide/notion-queue)), check:
-
-1. Open your [Database Profile](/user-guide/databases), confirm the Integration Token and Database URL, then click `Test Connection` — fix any red status before you extract or queue an upload. See [Notion Prerequisite](/database/notion-prerequisite) and [Test Connection shows a red status](#test-connection-shows-a-red-status).
-2. The Notion database title (key) column is named `Shot ID` and uses Notion’s **Title** property type. **Shot Data** will not create that column. Typical messages:
-   - `Could not parse a Notion database ID from the URL.`
-   - `Notion database must have a title property named "Shot ID". Use the Shot Data Notion template, or rename the title column to "Shot ID".`
-   - `Notion database column "Shot ID" exists but is not the title (key) property. Rename the database title column to "Shot ID".`
-   - `Notion API 401: …` / `Notion API 403: …` / `Notion API 404: …` (token, Connections, or wrong URL)
-   - `Database has no data_sources — reconnect the integration and retry`
-3. The integration is connected to the database in Notion (Connections).
-4. If you use a firewall such as Little Snitch, allow outbound HTTPS for **Shot Data**.
-
-Open `Help` → `Open Logs` and review recent lines in `shotdata_log.txt`. Manifest fields that are missing from the live Notion schema are skipped (logged once); they are not created automatically.
-
-See also [Databases](/user-guide/databases).
-
-## Experiencing slow uploads in Notion
-
-Notion enforces variable rate limits on its API. Upload speed also depends on your network and Notion’s servers. Check [Notion’s status](https://status.notion.so/) if uploads suddenly stall.
-
-You can lower parallel uploads under [Databases](/user-guide/databases) → `Upload Threads` (`5`, `10`, or `15`; default `5`). For large shot lists, prefer smaller batches via [Notion Queue](/user-guide/notion-queue) rather than one very large upload.
-
-For Notion’s current limits, see their [request limits documentation](https://developers.notion.com/reference/request-limits).
-
-## My CSV extract does not appear in Notion Queue
-
-Only **Notion** extracts are listed in [Notion Queue](/user-guide/notion-queue). CSV extracts are local only. Use `Notion` or `Notion (No Upload)` as the Extraction Format when you want Queue support.
-
-## Install Location Warning
-
-macOS may show `Install Location Warning` if **Shot Data** is not running from the Applications folder.
-
-Move the application into `/Applications`, then launch it again. Choose `Don't show again` only if you intentionally run it from another location and accept the risk of sandbox or bookmark quirks.
-
-## Couldn’t create or rename a configuration
-
-Named configurations must be unique. If a configuration with the same name already exists (in the list or as a file on disk), **Shot Data** refuses to overwrite it and shows an alert such as `Couldn't create configuration`.
-
-Choose a different name. The built-in `Default` configuration cannot be saved as a named file, renamed, or deleted.
-
-See [Configurations](/user-guide/configurations).
-
-## Configurations shows a “Changed” badge
-
-The orange `Changed` badge means the active non-default configuration has unsaved edits compared with its saved preset.
-
-- Press `Update Active Configuration` (++cmd+s++) to save, **or**
-- Discard changes from the Configurations panel or menu (++cmd+z++)
-
-Extractions still use your current in-memory settings even when `Changed` is visible — the badge is a reminder to save the preset if you want those settings kept for next time.
-
-## Notifications do not appear
-
-Under General → Notifications:
-
-1. Confirm `Notification Frequency` is not set to `Never`.
-2. Press `Open macOS Notification Settings` and allow notifications for **Shot Data**.
-3. Remember that **Shot Data** may only appear in Notification Settings after the first authorisation prompt.
-4. When **Shot Data** is the frontmost app, banners may be silent or less obvious — check Notification Centre.
-
-`Each Report Step` sends intermediate banners without sound; the final completion notification uses the default sound.
-
-## Dock progress ring does not show
-
-Enable `Show Progress on Dock Icon` under General → Notifications. Progress appears only while an extraction (or upload) is running.
-
-## Clean Cache — when should I use it?
-
-`File` → `Show Cache` reveals the temporary FCPXML staging folder. `File` → `Clean Cache` (++cmd+k++) empties that folder only.
-
-Use Clean Cache if staging files have accumulated after many Final Cut Pro drags or text clippings. It does **not** delete preferences, Configurations, Database Profiles, Logs, or your export folder.
-
-Clean Cache is disabled while an extraction is in progress. Wait until the run finishes, then clean.
+1. Leave those captions alone, or rebuild them as plain text in Final Cut Pro and re-export.
+2. Deselect them before Apply if the rest of the stack is ready.
 
 !!! info "Info"
-    Cache files may be named like `FCP Drop-…`. Export folders and shot-list names still use the timeline name from the project — not the Cache staging name.
+    Operations cannot flatten mixed caption styling.
 
-## Open Notion Database does not appear
+See also [Main Window › Captions](/user-guide/main-window/#captions).
 
-`Open Notion Database` is shown on the [Extract](/user-guide/extract) completion card only after an extract that used a Notion [Database Profile](/user-guide/databases), when that profile’s Database URL can be opened. It is not shown for `Notion (No Upload)` or CSV extracts, and it is not available on [Notion Queue](/user-guide/notion-queue).
+## Caption needs several lines
 
-If Notion Desktop App is not installed, the same button opens the database in your default browser. Option-click `Open Notion Database` to open the database in your default browser even when Notion Desktop App is installed.
+A multi-block caption must keep one line per text block. The problems sheet may say `Caption needs N lines, one per text block`. Hand rename is refused for those rows.
 
-## Open Notion Database does not show the uploaded database
+Use an [operation](/user-guide/operations) that keeps the same number of lines (newlines between blocks). Do not hand-edit multi-line captions.
 
-If Notion Desktop App is already running, it may come to the front without switching to the uploaded database. Option-click `Open Notion Database` on the [Extract](/user-guide/extract) completion card to open the database in your default browser.
+## Name cannot be empty / contains invalid characters
 
-## Option-click Open Notion Database still opens Notion Desktop
+If a preview would leave a name blank, or includes illegal control characters, that row is listed as a problem and skipped by Apply. Other selected rows still rename.
 
-Option-click `Open Notion Database` on the [Extract](/user-guide/extract) completion card opens the database in your default browser. If that browser is Safari, Safari may still open Notion Desktop App when it is installed. That is normal. Choose a different browser if you want the database to stay in the browser.
+Adjust the stack so names are not empty, or deselect the problem rows.
 
-## Drag and drop from Final Cut Pro does not start an extraction
+## Invalid regular expression
 
-Set a valid [Export Folder](#failed-to-extract-completely-please-select-a-valid-export-folder) and a non-empty [Scene Number](#scene-number-must-not-be-empty) first. Drop onto Extract (or the Dock icon), or use `Choose File` / `File → Open…`. Finder text clippings are accepted only when they contain FCPXML content, and only one timeline is processed per action.
+A [Regular Expression](/user-guide/operations/regular-expression) card with a bad pattern marks affected rows with `Invalid regular expression` and stops for those rows.
 
-If nothing happens, try File → Export XML from Final Cut Pro and open the `.fcpxml` / `.fcpxmld` file instead.
+Fix the pattern, turn the card off, or deselect those rows. Use [Find & Replace](/user-guide/operations/find-replace) when you do not need a regular expression.
 
-## Library folders failed to initialise
+## A Metadata Tag has no value for this row
 
-On first launch, **Shot Data** creates its Application Support folders (preferences, Configurations, Logs, Cache). If you see `Failed to initialize Library folders`, free disk space, ensure the app may write inside its sandbox container, then quit and reopen **Shot Data**.
+Under New Name you may see a grey note such as **No Project**, **No Clip Name**, or **No Timecode**. That card left the name alone rather than writing half a name.
 
-If the alert persists, contact support with a description of your macOS version and install location.
+1. Remove or change the tag, or use tags that exist for that kind of row.
+2. Or accept the pass-through — it is not a blocking problem.
 
-## Shot Data does not appear under Files and Folders privacy
+See also [Metadata Tags › Missing tags](/user-guide/metadata-tags/#missing-tags).
 
-Sandboxed open-panel grants often do **not** list the app under System Settings → Privacy & Security → Files and Folders. That is normal. Access comes from the folders you choose in **Shot Data** (export folder, media folder, or a Final Cut Pro library), not from a Full Disk Access toggle.
+## Same name as other projects or clips
+
+When the preview would give a project the same name as another project in its event, or a compound / multicam clip the same name as another of its kind, changing rows show Final Cut's duplicate stripes and a **Same name as N others** note. Search `st:duplicate` lists them.
+
+This is a **warning only**. Apply still works — Final Cut Pro allows duplicate names. Change the preview if you want unique names.
+
+See also [Main Window › Duplicate names](/user-guide/main-window/#duplicate-names).
+
+## Marker type could not be matched to the file
+
+A [Marker Type](/user-guide/operations/marker-type) card can only retarget markers Final Cut wrote as self-closing tags. Markers that cannot be matched safely stay as a problem: `Marker type could not be matched to the file`.
+
+Skip those markers, or change type only on ordinary Standard / To Do / Completed / Chapter markers.
+
+## Selected items will not be renamed
+
+The status bar problems count opens a sheet listing selected rows that will not rename (locked captions, empty names, invalid patterns, and similar).
+
+When Apply, Save, or Send would rename some rows and skip others, **ReEntry Pro** may ask **Proceed with Warnings?**
+
+- Fix or deselect the problem rows, then try again.
+- Or proceed to rename the rows that can change. The status bar reports how many were applied and how many were skipped.
+
+## Apply, Save, or Send is unavailable
+
+Buttons and menus stay disabled when:
+
+- No document is open
+- No selected, visible rows would change
+- A task is already running (status bar shows progress)
+- **Save** — more than one timeline or library is open
+- **Send** — Final Cut Pro is not installed
+- **Send** — nothing has been renamed yet
+
+Read the button tooltip for the exact reason. Wait for the status bar to finish if a task is running.
+
+See also [Apply, Save, and Send](/user-guide/main-window/#apply-save-and-send).
+
+## No Changes to Save
+
+You may see `The current operation would not change any selected names.` when Apply has nothing to do.
+
+1. Confirm the right rows are selected and visible (kind filter and [Search](/user-guide/search)).
+2. Check that cards are on, and that [Applies to](/user-guide/operations/#applies-to) includes those kinds.
+3. Adjust the stack until New Name differs from Current Name.
+
+## Saving works with one timeline or library open
+
+**Save** works with a single open document. With several open, **ReEntry Pro** asks you to clear the others first.
+
+Clear extra documents, then Save — or use **Send to Final Cut Pro**, which can send several renamed documents at once.
+
+## Apply the Preview Too?
+
+After an earlier Apply, if the preview shows further new names (for example after you cleared Search), Save or Send asks whether to apply that preview too.
+
+- **Apply and Save** / **Apply and Send** — commit the pending preview, then write
+- **Save Applied Only** / **Send Applied Only** — write only what you already applied
+- **Cancel** — stay as you are
+
+## Choose another name or folder
+
+**ReEntry Pro** never replaces the file or library you opened. Save refuses a destination that is, holds, or sits inside the opened document, with a message such as `Choose another name or folder. ReEntry Pro never replaces the file it opened.`
+
+Pick a new name (suggested names add `-ReEntry Pro`) or another folder.
+
+## Bundle save needs Final Cut XML 1.10 or newer
+
+Saving as an `.fcpxmld` bundle requires Final Cut XML **1.10** or newer. Older exports must be saved as `.fcpxml`, or re-exported from a newer Final Cut Pro.
+
+## Final Cut Pro is not installed
+
+**Send to Final Cut Pro** needs Final Cut Pro on this Mac. If it is missing, Send stays unavailable and may alert `Final Cut Pro is not installed. Save the XML and import it on a Mac that has Final Cut Pro.`
+
+Install Final Cut Pro, or **Save** the XML and import it elsewhere.
+
+!!! info "Info"
+    You can still open, rename, Apply, and Save without Final Cut Pro. Only Send stays unavailable.
+
+## Send did not import what I expected
+
+Send writes a renamed copy into the app cache and opens it in Final Cut Pro. Only documents that actually have renamed items are sent, so Final Cut Pro does not import an unchanged timeline again.
+
+1. Confirm you Applied names before Send.
+2. File › Show Cache to inspect recent Send copies.
+3. Avoid **Clean Cache** (++cmd+k++) for a short time after Send — recent Send copies are kept briefly so Final Cut Pro can finish importing.
+
+See also [Main Window › Cache](/user-guide/main-window/#cache).
+
+## Renamed items that haven’t been saved
+
+Quitting, closing the main window, or **Clear** asks first when you have applied names or marker types that have not yet been saved or sent.
+
+- Cancel, then **Save** or **Send**, if you want to keep the applied names.
+- Quit or Clear only if you are happy to discard applied names in the open document. The original file on disk is never modified.
+
+## Notifications do not appear after Send
+
+1. Open Settings › [Notifications](/user-guide/settings/#notifications) and confirm **Allow Notifications** is on.
+2. Press **Open macOS Notification Settings** and allow banners for **ReEntry Pro**.
+3. Send again.
+
+!!! info "Info"
+    The in-app [status bar](/user-guide/main-window/#status-bar-and-footer) always shows results, including failures. Notifications are only the extra banner for a successful Send.
+
+!!! info "Info"
+    **ReEntry Pro** only appears in macOS Notification Settings after the first authorisation prompt.
+
+## Cache copies and Clean Cache
+
+File › Show Cache reveals temporary copies and Send files. File › Clean Cache (++cmd+k++) removes cache items that are not in use.
+
+- Clean stays unavailable while a task is running.
+- Open documents and recent Send copies are kept.
+- At launch, items older than one day are cleared automatically.
+
+!!! info "Info"
+    Status messages may say the cache is already empty, how many items were cleaned, or how many were kept in use.
+
+## Saved operations, Load, and the preference folder
+
+- Saving a stack with a name that already exists asks before replacing.
+- Load with unsaved card changes asks before replacing the live stack.
+- Renaming in Settings refuses a name already in use.
+- Delete in Settings asks for confirmation; the live sidebar stack is unchanged.
+
+Use **Open Preference Folder** (from Load, or from Settings › Operations) to back up `operations.json` before experimenting.
+
+See also [Operations › Saved operations](/user-guide/operations/#saved-operations) and [Settings › Operations](/user-guide/settings/#operations).
+
+## Cannot rename a row by hand
+
+Hand rename (double-click or **Rename…**) fails when:
+
+- The row is hidden by the kind filter or Search
+- The caption is locked or has several text blocks
+- The typed name is empty or invalid
+
+Clear filter/search, use an operation for multi-line or locked captions, or fix the typed name.
+
+See also [Main Window › Rename by hand](/user-guide/main-window/#rename-by-hand).
+
+## Export Rename Report is unavailable
+
+File › Export Rename Report… (++shift+cmd+e++) is available only after you have applied changes. The CSV lists applied renames only — matching what Save and Send write.
+
+Apply first, then export.
+
+## An operation didn’t change this row
+
+A card leaves a row alone when:
+
+- The card is **off**
+- [Applies to](/user-guide/operations/#applies-to) excludes that kind
+- The row is not selected, or is hidden by the kind filter or Search
+- A Metadata Tag had no value (see above)
+
+Turn the card on, widen Applies to / filter / search, and check selection.
+
+## Undo does not undo what I expected
+
+Outside a text field, ++cmd+z++ / ++shift+cmd+z++ undo and redo Apply batches (up to 100 each).
+
+While a text field is focused (search, an operation field, Settings, Save Operation), those shortcuts undo and redo **typing** only — they never fall back to a rename.
+
+See also [Keyboard Shortcuts › Edit](/user-guide/keyboard-shortcuts/#edit).
+
+## Save or Send failed with a disk error
+
+If the destination cannot be written (permissions, full disk, and similar), **ReEntry Pro** shows an alert with the failure text.
+
+1. Choose another folder or free space on the volume.
+2. Confirm you are not trying to replace the opened file.
+3. Open the logs if it keeps failing.
+
+## Buttons greyed out while a task runs
+
+While Opening, Applying, or Saving, the status bar shows progress. Apply, Save, Send, Clear, and Clean Cache wait until the task finishes.
+
+Wait for the status bar to clear, then try again.

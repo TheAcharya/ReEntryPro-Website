@@ -13,11 +13,11 @@ Main Window
 
 ## Opening a document
 
-Bring a Final Cut Pro timeline or library into **ReEntry Pro** in any of these ways:
+**ReEntry Pro** opens both **timeline** and **library** Final Cut Pro XML — a single project export (`.fcpxml`) or a library package (`.fcpxmld`). Bring either into the app in any of these ways:
 
 - File › Open XML… (++cmd+o++)
 - Drag a `.fcpxml` or `.fcpxmld` onto the window
-- Drag a project or timeline out of Final Cut Pro
+- Drag a **timeline** or a **library** out of Final Cut Pro
 - Double-click a Final Cut XML file that opens with **ReEntry Pro**
 
 With nothing open, the list area shows a drop zone: **Drag and Drop FCP XML**, plus a Choose File button.

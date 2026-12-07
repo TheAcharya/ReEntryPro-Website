@@ -1,6 +1,6 @@
 ---
 title: "Number Sequence"
-icon: octicons/list-ordered-24
+icon: octicons/number-24
 ---
 # Number Sequence
 
