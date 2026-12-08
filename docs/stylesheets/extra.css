@@ -2,13 +2,13 @@
    Brand
    ============================================================================ */
 
-/* Primary + accent #f09035 */
+/* Primary + accent #FF4E00 */
 :root > * {
-  --md-primary-fg-color: #f09035;
-  --md-primary-fg-color--light: #f6b572;
-  --md-primary-fg-color--dark: #c96f1f;
-  --md-accent-fg-color: #f09035;
-  --md-accent-fg-color--transparent: #f090351a;
+  --md-primary-fg-color: #FF4E00;
+  --md-primary-fg-color--light: #FF8140;
+  --md-primary-fg-color--dark: #CC3E00;
+  --md-accent-fg-color: #FF4E00;
+  --md-accent-fg-color--transparent: #FF4E001a;
 }
 
 /* ============================================================================
