@@ -40,6 +40,7 @@ nav = [
       "user-guide/operations/change-case.md",
       "user-guide/operations/number-sequence.md",
       "user-guide/operations/marker-type.md",
+      "user-guide/operations/from-list.md",
     ] },
     "user-guide/settings.md",
     "user-guide/keyboard-shortcuts.md",

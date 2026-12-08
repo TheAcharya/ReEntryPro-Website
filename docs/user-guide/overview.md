@@ -4,7 +4,7 @@ icon: octicons/info-24
 ---
 # Overview
 
-**ReEntry Pro** has been crafted with a focus on simplicity, so you can rename markers, notes, projects, clips, compound clips, multicam clips, synchronised clips, and captions inside Final Cut Pro XML with minimal interaction. A central aim is fewer clicks and a smoother path from an open timeline to a renamed copy you can Save or Send.
+**ReEntry Pro** has been crafted with a focus on simplicity, so you can rename markers, notes, projects, clips, compound clips, multicam clips, synchronised clips, captions, and clip Info fields (Metadata) inside Final Cut Pro XML with minimal interaction. A central aim is fewer clicks and a smoother path from an open timeline to a renamed copy you can Save or Send.
 
 The application is designed to feel intuitive — clear enough to navigate without constantly consulting documentation.
 

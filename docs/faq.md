@@ -6,7 +6,7 @@ icon: octicons/question-24
 
 ## What does ReEntry Pro do?
 
-**ReEntry Pro** renames markers, notes, projects, clips, compound clips, multicam clips, synchronised clips, and captions inside Final Cut Pro XML on your Mac. Open a timeline or library export, build an [operation stack](/user-guide/operations), preview New Name, then Apply, Save, or Send.
+**ReEntry Pro** renames markers, notes, projects, clips, compound clips, multicam clips, synchronised clips, captions, and clip Info fields (Metadata) inside Final Cut Pro XML on your Mac. Open a timeline or library export, build an [operation stack](/user-guide/operations), preview New Name, then Apply, Save, or Send.
 
 See also [Overview](/user-guide/overview) and [Main Window](/user-guide/main-window).
 
@@ -37,21 +37,21 @@ No for opening, renaming, Apply, and Save. Yes for **Send to Final Cut Pro**.
 
 ## What kinds of items can be renamed?
 
-Marker Names, Marker Notes, Projects, Clips, Compound Clips, Multicam, Synchronized Clips, and Captions. Use the [kind filter](/user-guide/main-window/#kind-filter) (++cmd+0++ through ++cmd+8++) to show one kind at a time.
+Marker Names, Marker Notes, Projects, Clips, Compound Clips, Multicam, Synchronized Clips, Captions, and Metadata (Notes, Reel, Scene, Take, Camera Angle, Camera Name). Use the [kind filter](/user-guide/main-window/#kind-filter) (++cmd+0++ through ++cmd+9++) to show one kind at a time.
 
 Events, keywords, titles, gaps, angles, and assets are left alone.
 
 ## What is the operation stack?
 
-The left sidebar holds ordered rename cards that run **top to bottom**. Each card sees the name the card above produced. You can turn cards off, narrow them with Applies to, and Save / Load named stacks.
+The left sidebar holds ordered rename cards that run **top to bottom**. Each card sees the name the card above produced. You can turn cards off, narrow them with Applies to and Only when, and Save / Load named stacks.
 
-Modes include Find & Replace, Regular Expression, Trim, Prefix, Suffix, Rename To, Change Case, Number Sequence, and Marker Type.
+Modes include Find & Replace, Regular Expression, Trim, Prefix, Suffix, Rename To, Change Case, Number Sequence, Marker Type, and From List.
 
 See also [Operations](/user-guide/operations).
 
 ## What are Metadata Tags?
 
-Metadata Tags such as `[Name]`, `[Clip Name]`, and `[Project]` let you mix Final Cut metadata with ordinary text in Prefix, Suffix, Find & Replace's replacement, Number Sequence's base name, and Rename To.
+Metadata Tags such as `Name`, `Clip Name`, `Project`, and Info tags such as `Scene` or `Reel` let you mix Final Cut metadata with ordinary text in Prefix, Suffix, Find & Replace's replacement, Number Sequence's base name, and Rename To.
 
 If a tag has no value for a row, that card leaves the name unchanged rather than writing half a name.
 
@@ -59,15 +59,73 @@ See also [Metadata Tags](/user-guide/metadata-tags).
 
 ## How does Search work?
 
-The search field narrows which rows you see — and therefore which rows the stack can rename. Type free words, or short codes such as `nm:`, `kd:`, and `st:`. Press the `i` button in the field for a compact cheat sheet inside the app.
+The search field narrows which rows you see — and therefore which rows the stack can rename. Type free words, or short codes such as `nm:`, `kd:`, `sc:`, and `st:`. Use `|` for OR and `sc:*` for “has any value”. Press the `i` button in the field for a compact cheat sheet inside the app.
 
 See also [Search](/user-guide/search).
 
+## What is the difference between Search and Only when?
+
+They use the same short-code syntax, but they work at different levels.
+
+- **Search** decides which rows the **whole stack** can touch right now. Matching rows stay visible; everything else is hidden. Search is not saved with an operation.
+- **Only when** decides which of those rows **one card** touches. The list still shows every row. The condition is saved and loaded with the card.
+
+With a single card, Search `mk:chapter` and Only when `mk:chapter` rename the same rows — the difference is only whether other rows stay on screen. With several cards, Only when can give each step its own filter in one Apply (for example Prefix `CH – ` only when `mk:chapter`, and Prefix `TODO – ` only when `mk:todo`), which Search alone cannot do.
+
+**Rule of thumb:** Search means “I only want to work on these rows right now.” Only when means “this step of the recipe applies only to these rows every time the operation is loaded.”
+
+See also [Operations › Only when](/user-guide/operations/#only-when).
+
+## What does Applies to do?
+
+Every card except Marker Type has **Applies to**. By default it is **All Items**. Tick kinds (Marker Names, Clips, Captions, Metadata, and so on) to limit that card without hiding rows from the list. It only narrows — it never reaches a row Search, the kind filter, or the selection has already left out. Number Sequence and From List (In Order) count only the rows they apply to.
+
+Marker Type always targets marker name rows and has no Applies to field — use Only when or Search instead.
+
+See also [Operations › Applies to](/user-guide/operations/#applies-to).
+
+## Can I use Search, Applies to, and Only when together?
+
+Yes. A common pattern is Search `cl:A001_C002` (or `pj:Scene 13`) to narrow the workspace, Applies to Marker Names on a card, and Only when `mk:todo` so that card only changes To Do markers inside the search. Other cards in the stack can use different Only when values in the same Apply.
+
+See also [Search](/user-guide/search) and the examples under each [operation](/user-guide/operations).
+
+## Which short codes work in Only when?
+
+The same codes as [Search](/user-guide/search): `nm:`, `cn:`, `ev:`, `pj:`, `cl:`, `in:`, `nt:`, `re:`, `sc:`, `tk:`, `an:`, `cm:`, `kd:`, `mk:`, `rl:`, `lg:`, `cf:`, `st:`, and free text, with `|` for OR and `-` to exclude.
+
+Only when is tested on each row **before** the stack runs (Current Name), so it does not see New Name changes from cards above. Prefer `cn:` / `nm:` when you mean the Current Name; use Search when you want to hide rows from every card at once.
+
+Useful Only when recipes:
+
+| Goal | Only when |
+|------|-----------|
+| Chapter markers only | `mk:chapter` |
+| To Dos in one project | `mk:todo pj:Scene 13` |
+| Clips that have a Scene | `kd:clip sc:*` |
+| Clips missing a Scene | `kd:clip -sc:*` |
+| Markers on one roll | `cl:A001_C002 kd:marker` |
+| Dialogue captions | `rl:dialogue kd:caption` |
+| Empty Reel Metadata | `kd:reel st:empty` |
+| Exclude chapters | `kd:marker -mk:chapter` |
+
+## Why didn’t Number Sequence use consecutive numbers?
+
+Number Sequence only counts rows that card still reaches after Applies to, Only when, Search, the kind filter, and selection. Skipped kinds and non-matching Only when rows do not consume a number. Turn on **Restart for each project** only when you want each project to start again from Start.
+
+See also [Number Sequence](/user-guide/operations/number-sequence) and [Troubleshooting](/troubleshooting/#number-sequence-skipped-numbers--restarted-oddly).
+
 ## How are captions handled?
 
-Caption rows show the on-screen text, one line per text block. Renames keep each line in place so layout and styling stay intact. Captions with mixed styling, or captions **ReEntry Pro** cannot safely rewrite, stay locked. Hand rename is not offered for multi-line captions.
+Caption rows show the on-screen text, one line per text block. Renames keep each line in place so layout and styling stay intact. Captions with mixed styling, or captions **ReEntry Pro** cannot safely rewrite, stay locked. Hand rename a multi-line caption with one line per block (Option-Return for a new line).
 
 See also [Captions](/user-guide/main-window/#captions).
+
+## What is Metadata (⌘9)?
+
+**Metadata** lists Final Cut Pro Info fields — Notes, Reel, Scene, Take, Camera Angle, and Camera Name — so you can rename or fill them like other rows. Empty fields appear only with `st:empty` in Search.
+
+See also [Main Window › Metadata](/user-guide/main-window/#metadata).
 
 ## Why are some markers missing from the list?
 

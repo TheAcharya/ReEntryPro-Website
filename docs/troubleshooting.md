@@ -56,7 +56,7 @@ See also [Search › Status](/user-guide/search/#status-values) and [Main Window
 The list shows **No matching items** or the status bar says **Nothing to show** when Search or the kind filter hides every row. **No item types selected** means the filter has no kinds ticked.
 
 1. Clear the search field.
-2. Press ++cmd+0++ for **All Items**, or choose the kind you need (++cmd+1++–++cmd+8++).
+2. Press ++cmd+0++ for **All Items**, or choose the kind you need (++cmd+1++–++cmd+9++).
 
 See also [Search](/user-guide/search) and [Kind filter](/user-guide/main-window/#kind-filter).
 
@@ -84,9 +84,18 @@ See also [Main Window › Captions](/user-guide/main-window/#captions).
 
 ## Caption needs several lines
 
-A multi-block caption must keep one line per text block. The problems sheet may say `Caption needs N lines, one per text block`. Hand rename is refused for those rows.
+A multi-block caption must keep one line per text block. The problems sheet may say `Caption needs N lines, one per text block`.
 
-Use an [operation](/user-guide/operations) that keeps the same number of lines (newlines between blocks). Do not hand-edit multi-line captions.
+Use an [operation](/user-guide/operations) that keeps the same number of lines, or hand rename with one typed line per block (Option-Return for a new line). Empty lines are refused.
+
+## Empty Metadata fields are missing from the list
+
+Empty Info fields (Reel, Scene, Take, and so on) stay out of the list unless Search includes `st:empty`.
+
+1. Press ++cmd+9++ for **Metadata**, or use All Items.
+2. Type `st:empty` (optionally with `kd:reel`, `kd:scene`, and so on).
+
+See also [Main Window › Metadata](/user-guide/main-window/#metadata).
 
 ## Name cannot be empty / contains invalid characters
 
@@ -244,10 +253,11 @@ See also [Operations › Saved operations](/user-guide/operations/#saved-operati
 Hand rename (double-click or **Rename…**) fails when:
 
 - The row is hidden by the kind filter or Search
-- The caption is locked or has several text blocks
+- The caption is locked
+- A multi-line caption has the wrong number of lines, or an empty line
 - The typed name is empty or invalid
 
-Clear filter/search, use an operation for multi-line or locked captions, or fix the typed name.
+Clear filter/search, fix the typed lines (Option-Return between caption blocks), or use an operation for locked captions.
 
 See also [Main Window › Rename by hand](/user-guide/main-window/#rename-by-hand).
 
@@ -257,16 +267,81 @@ File › Export Rename Report… (++shift+cmd+e++) is available only after you h
 
 Apply first, then export.
 
+## From List left a row unchanged
+
+A [From List](/user-guide/operations/from-list) card leaves a row alone when:
+
+- The list has no matching entry (In Order past the end shows **No list entry**)
+- A Pairs old name does not match the name as earlier cards left it
+- An Exported Current Names line no longer matches the row's ID and current name
+- The new name is blank or the same as the current name
+
+Check the card's status line. For exported lists, edit only **New Name** in the spreadsheet — see [Export Current Names](/user-guide/main-window/#export-current-names).
+
 ## An operation didn’t change this row
 
 A card leaves a row alone when:
 
 - The card is **off**
 - [Applies to](/user-guide/operations/#applies-to) excludes that kind
+- [Only when](/user-guide/operations/#only-when) does not match the row (tested on Current Name, before the stack runs)
 - The row is not selected, or is hidden by the kind filter or Search
 - A Metadata Tag had no value (see above)
 
-Turn the card on, widen Applies to / filter / search, and check selection.
+Turn the card on, widen Applies to / Only when / filter / search, and check selection.
+
+## Search and Only when seem to do the same thing
+
+They share short codes, but they are not interchangeable.
+
+| Symptom | Likely cause |
+|---------|----------------|
+| Other rows vanished from the list | You typed the code in **Search**, not Only when |
+| Other cards also stopped renaming those rows | Search hides them from the whole stack |
+| One card skipped rows but the list still shows them | That card’s **Only when** did not match (or Applies to excluded the kind) |
+| A saved operation “forgot” the filter | Search is never saved; put the filter in **Only when** on the card |
+
+Remember: Only when is tested on the **Current Name** before the stack runs — not on the New Name preview. A Find & Replace that changes `TEMP` to `FINAL` does not make a later Only when `nm:FINAL` match that row in the same Apply.
+
+See also [Operations › Only when](/user-guide/operations/#only-when) and [FAQ › Search vs Only when](/faq/#what-is-the-difference-between-search-and-only-when).
+
+## Only when matched the wrong rows / no rows
+
+1. Confirm the query uses the same short codes as [Search](/user-guide/search) (`mk:todo`, `sc:*`, `nm:temp|tmp`, and so on).
+2. Remember Only when sees the name **before** earlier cards run — write the condition against Current Name.
+3. Empty Only when means every row the card already reaches (after Applies to, selection, and Search).
+4. Press the `i` button beside Only when for the in-app cheat sheet.
+
+## Applies to left clips alone (or markers alone)
+
+Applies to only narrows kinds for **that card**. If you ticked Marker Names, clips pass through unchanged. Marker Type has no Applies to — use Only when (`mk:chapter`) or Search / the kind filter instead.
+
+Number Sequence and From List (In Order) number or list only the rows they apply to, so a narrow Applies to also changes how many numbers are consumed.
+
+## Number Sequence skipped numbers / restarted oddly
+
+1. Check **Applies to** and **Only when** — skipped kinds and non-matching rows do not consume a number.
+2. Check Search and the kind filter — hidden rows are not numbered.
+3. With **Restart for each project** on, each project starts again from Start.
+4. File Order vs Timeline Order changes which row gets which number when play order differs from list order.
+
+See also [Number Sequence](/user-guide/operations/number-sequence).
+
+## I put mk:chapter in Search but other cards still need those rows
+
+Search hides non-matching rows from **every** card. Clear Search (or widen it), then put `mk:chapter` in **Only when** on the card that should be chapter-only. Leave Only when empty on cards that should still touch every selected row.
+
+## Only when used New Name from a card above
+
+It does not. Only when always tests the **Current Name** (and the row’s other fields) as they are before the stack runs. If Find & Replace turns `TEMP` into `FINAL`, a later Only when `nm:FINAL` still fails for that row in the same Apply. Put the condition on the original text, or Apply first, then run a second stack against the new Current Names.
+
+## Empty Metadata / hidden markers never appear for Only when
+
+`st:empty` and `st:hidden` rows stay out of the list unless Search includes those codes. Type `st:empty` or `st:hidden` in Search first so the rows exist to select, then set Only when (for example `kd:reel st:empty`) on the card.
+
+## Saved operation ignored my Search filter
+
+Search is never stored with a saved operation. Put lasting filters in each card’s **Only when** (and **Applies to**), then Save the stack again.
 
 ## Undo does not undo what I expected
 

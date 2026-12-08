@@ -1,6 +1,6 @@
 ---
 title: "Operations"
-icon: octicons/server-24
+icon: octicons/list-unordered-24
 ---
 # Operations
 
@@ -13,7 +13,7 @@ The left sidebar holds your **operation stack** — the ordered list of rename c
 | **Save** | Saves the current stack as a named operation |
 | **Load** | Opens a saved operation, or Open Preference Folder |
 | **Number shelf** | Circles down the left edge — one per card — for jumping, turning off, moving, or removing |
-| **Cards** | Mode, on/off switch, Applies to, parameters, Reset, and Help (`?`) |
+| **Cards** | Mode, on/off switch, Applies to, Only when, parameters, Reset, and Help (`?`) |
 | **Add Operation** | Appends a new card at the bottom |
 
 A new card is outlined briefly so you can see where it landed. Clicking a shelf circle scrolls that card into view and outlines it the same way.
@@ -31,6 +31,7 @@ A new card is outlined briefly so you can see where it landed. Clicking a shelf 
 | [Change Case](/user-guide/operations/change-case) | Switch letter case — UPPERCASE, Title Case, snake_case, and more |
 | [Number Sequence](/user-guide/operations/number-sequence) | Add a running number before or after the name |
 | [Marker Type](/user-guide/operations/marker-type) | Change a marker's type without changing its name |
+| [From List](/user-guide/operations/from-list) | Rename from a pasted or imported list, or from [Export Current Names](/user-guide/main-window/#export-current-names) |
 
 Shared [Metadata Tags](/user-guide/metadata-tags) power Prefix, Suffix, Find & Replace's replacement, Number Sequence's base name, and Rename To.
 
@@ -46,7 +47,7 @@ Each card has a switch in its header (and Turn Off / Turn On in the context menu
 
 Every card except Marker Type has an **Applies to** field under its header.
 
-- **All Items** (default) — the card runs on every selected, visible row.
+- **All Items** <span class="md-badge">Default</span> — the card runs on every selected, visible row.
 - Or tick any set of kinds (Marker Names, Clips, Captions, and so on).
 
 Applies to works like the toolbar filter **inside one card**, with three differences:
@@ -55,16 +56,59 @@ Applies to works like the toolbar filter **inside one card**, with three differe
 2. It does not hide rows in the list.
 3. It only **narrows** — a card never reaches a row the selection, the kind filter, or Search has already left out.
 
-A row outside a card's scope passes through that card unchanged. A Number Sequence card counts only the rows it applies to, and each sequence card keeps its own count.
+A row outside a card's scope passes through that card unchanged. A Number Sequence or From List (In Order) card counts only the rows it applies to, and each such card keeps its own count.
 
 !!! info "Info"
     Marker Type always targets marker name rows only. It has no Applies to field.
+
+## Only when
+
+Every card — including Marker Type — has an **Only when** field under Applies to. It holds a [Search](/user-guide/search) query that a row must match for **this card** to change it. Empty means every row the card already reaches.
+
+Useful codes (same syntax as Search): `mk:chapter`, `mk:todo`, `sc:*`, `-sc:*`, `nm:temp|tmp`, `kd:marker -mk:chapter`, `cl:A001_C002`, `pj:Scene 13`, `st:empty`, `rl:dialogue`.
+
+Only when only **narrows**, like Applies to. Rows it does not find pass through that card unchanged. The query is tested on each row **as it is before the cards run** (the Current Name column) — not on the New Name preview — so a card's rows do not depend on what earlier cards did.
+
+The two look alike but work at different levels. Search decides which rows the **whole stack** can touch. Only when decides which of those rows **one card** touches.
+
+| | Search field: `mk:chapter` | Only when: `mk:chapter` |
+|--|--|--|
+| **What you see** | The list shows only Chapter markers; everything else is hidden | The list still shows every row; nothing is hidden |
+| **Which cards it affects** | All cards — only visible rows are renamed | That one card; other cards still run on every selected row |
+| **Apply** | Renames only the visible, selected rows | Renames every selected row; each card uses its own rows |
+| **Saved with the operation** | No — it is your current view | Yes — saved and loaded with the card |
+| **Number Sequence** | Counts only the visible rows | That card counts only the rows its condition finds |
+
+### When the result is the same
+
+With a **single** card, Search `mk:chapter` and Only when `mk:chapter` rename the same rows. The difference is only visual — whether other rows stay on screen.
+
+### When they differ
+
+A multi-card stack can do what Search alone cannot, in one Apply:
+
+1. Prefix `CH – `, Only when `mk:chapter`
+2. Prefix `TODO – `, Only when `mk:todo`
+3. Find & Replace `Cloud` → `Sky`, with Only when empty so every selected row is eligible
+
+One Apply can yield names such as `CH – Chapter 1`, `TODO – Penguin`, and `Sky 1`. Doing that with Search alone would need three separate passes.
+
+### Using both together
+
+Put `cl:Nature` in Search to narrow the workspace to that clip and its markers. Then use Only when on each card to split chapters (`mk:chapter`) from to-dos (`mk:todo`) inside that set.
+
+### Rule of thumb
+
+- **Search** — “I only want to work on these rows right now.”
+- **Only when** — “This step of the recipe applies only to these rows, and it should stay that way every time the operation is loaded.”
+
+Press the `i` button beside Only when for the same short-code cheat sheet as Search.
 
 ## Stack editing
 
 - **Move Up / Move Down** — context menu on the card or shelf.
 - **Remove** — context menu.
-- **Reset** — restores the current mode's default values (and the current Trim subtype's defaults). Applies to is left as it is.
+- **Reset** — restores the current mode's default values (and the current Trim subtype's defaults). Applies to and Only when are left as they are.
 - Changing mode resets that card to the new mode's defaults.
 
 !!! info "Info"

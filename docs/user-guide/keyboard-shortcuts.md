@@ -18,6 +18,7 @@ You can use keyboard shortcuts to quickly accomplish common tasks in **ReEntry P
 | Save | ++shift+cmd+s++ |
 | Send to Final Cut Pro | ++option+cmd+s++ |
 | Export Rename Report… | ++shift+cmd+e++ |
+| Export Current Names… | ++option+shift+cmd+e++ |
 | Clean Cache | ++cmd+k++ |
 | Close | ++cmd+w++ |
 
@@ -55,6 +56,7 @@ You can use keyboard shortcuts to quickly accomplish common tasks in **ReEntry P
 | Multicam | ++cmd+6++ |
 | Synchronized Clips | ++cmd+7++ |
 | Captions | ++cmd+8++ |
+| Metadata | ++cmd+9++ |
 
 !!! info "Info"
     Filter shortcuts work even when no document is open. They appear on the Filter menu and on the toolbar filter popover.
@@ -67,6 +69,6 @@ You can use keyboard shortcuts to quickly accomplish common tasks in **ReEntry P
 
 ## See also
 
-- [Main Window](/user-guide/main-window) — Apply, Save, Send, selection, hand rename
-- [Operations](/user-guide/operations) — stack, Save / Load
-- [Search](/user-guide/search) — short codes
+- [Main Window](/user-guide/main-window) — Apply, Save, Send, selection, hand rename, exports
+- [Operations](/user-guide/operations) — stack, Applies to, Only when, Save / Load
+- [Search](/user-guide/search) — short codes, `|`, `*`

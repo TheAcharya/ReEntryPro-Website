@@ -60,7 +60,7 @@ Double-click a row (or choose **Rename…** from its context menu) to edit the N
 - Leaving the field (Tab or a click outside) commits when the name is valid, otherwise keeps the old name.
 
 !!! info "Info"
-    Hand rename works on any visible row, checked or not. It will not rename a row the filter or search is hiding, a locked caption, or a caption with several text blocks. See [Captions](#captions) below.
+    Hand rename works on any visible row, checked or not. It will not rename a row the filter or search is hiding, or a locked caption. A multi-line caption needs one typed line per text block — use Option-Return for a new line. See [Captions](#captions) below.
 
 ### Duplicate names
 
@@ -71,12 +71,12 @@ If the preview would give a project the same name as another project in its even
 
 ## Kind filter
 
-The toolbar filter (and the Filter menu) shows **All Items** or one kind at a time: Marker Names, Marker Notes, Projects, Clips, Compound Clips, Multicam, Synchronized Clips, and Captions. Each row in the filter popover shows a count. Every launch starts on **All Items**.
+The toolbar filter (and the Filter menu) shows **All Items** or one kind at a time: Marker Names, Marker Notes, Projects, Clips, Compound Clips, Multicam, Synchronized Clips, Captions, and [Metadata](#metadata). Each row in the filter popover shows a count. Every launch starts on **All Items**.
 
-Filter keys (++cmd+0++ through ++cmd+8++) are listed under [Keyboard Shortcuts › Filter](/user-guide/keyboard-shortcuts/#filter).
+Filter keys (++cmd+0++ through ++cmd+9++) are listed under [Keyboard Shortcuts › Filter](/user-guide/keyboard-shortcuts/#filter).
 
 !!! info "Info"
-    A card's [Applies to](/user-guide/operations/#applies-to) field only narrows further inside that card. It never reaches rows the kind filter or search has already hidden.
+    A card's [Applies to](/user-guide/operations/#applies-to) and [Only when](/user-guide/operations/#only-when) fields only narrow further inside that card. They never reach rows the kind filter or search has already hidden.
 
 ## Search
 
@@ -115,12 +115,26 @@ Footer controls:
 
 File › Export Rename Report… (++shift+cmd+e++) writes a CSV of every item you have applied since the file was opened — Document, Project, Kind, Original Name, New Name, Original Type, New Type, and Timecode. Applied changes only, so the report matches what Save and Send write.
 
-## Captions
+### Export Current Names
 
-Caption rows show the on-screen text, one line per text block. Renames keep each line in place so layout and styling stay intact.
+File › Export Current Names… (++option+shift+cmd+e++) writes a CSV of the rows in the list **now** (kind filter and Search decide which) — ID, Document, Project, Kind, Current Name, and New Name. Edit only the **New Name** column in a spreadsheet, then Import the file into a [From List](/user-guide/operations/from-list) card.
 
 !!! info "Info"
-    Captions with mixed styling, or captions **ReEntry Pro** cannot safely rewrite, stay **locked**. A rename that would change how many lines a multi-line caption has is listed as a problem and skipped. Hand rename is not offered for multi-line captions.
+    Exported lists match each row by ID and current name. If you rename a row after exporting, or change Current Name in the sheet, that line is left unchanged on Import.
+
+## Captions
+
+Caption rows show the on-screen text, one line per text block. Renames — by the stack or by hand — keep each line in place so layout and styling stay intact. Operations that trim ends or change case work on each line and never remove a line break.
+
+!!! info "Info"
+    Captions with mixed styling, or captions **ReEntry Pro** cannot safely rewrite, stay **locked**. A rename that would change how many lines a multi-line caption has is listed as a problem and skipped. Hand rename a multi-line caption with one line per block (Option-Return for a new line); empty lines are refused.
+
+## Metadata
+
+**Metadata** (++cmd+9++) lists Final Cut Pro Info fields for clips: Notes, Reel, Scene, Take, Camera Angle, and Camera Name (on the media file). Empty fields appear only when Search includes `st:empty`. Renaming fills a value in place, or adds one where Final Cut expects it when the field was empty.
+
+!!! info "Info"
+    What you can fill depends on the clip and the XML version — for example a multicam has no Notes, and older exports may list Notes only. Inherited values (from the media a clip plays) show in grey until you set one of your own. See [Search › Status](/user-guide/search/#status-values) and the Info tags under [Metadata Tags](/user-guide/metadata-tags).
 
 ## Hidden markers
 
