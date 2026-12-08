@@ -244,7 +244,7 @@ Apple provides a mechanism for requesting refunds on App Store purchases. Please
 
 ## Does ReEntry Pro support Intel-based Macs?
 
-No. **ReEntry Pro** is built and optimised exclusively for Apple Silicon.
+No. **ReEntry Pro** is built and optimised exclusively for Apple silicon.
 
 ## Why is ReEntry Pro only available on the latest macOS versions?
 
@@ -252,7 +252,7 @@ No. **ReEntry Pro** is built and optimised exclusively for Apple Silicon.
 
 As an independent developer, we have elected to support the current major release of macOS, so as to avoid the complexities and time-consuming nature of such workarounds. This is a matter of practicality and efficiency, and is in no way a reflection of any lack of effort or dedication on our part.
 
-## Was AI and LLMs used in the development of ReEntry Pro?
+## Were AI and LLMs used in the development of ReEntry Pro?
 
 Yes, though the extent varied across different parts of the application. Reading Final Cut Pro XML relies on [OpenFCPXMLKit](https://github.com/TheAcharya/OpenFCPXMLKit), which was developed with substantial assistance from various large language models. The rest of the application was also developed with AI and LLM tools used alongside conventional review and testing.
 
