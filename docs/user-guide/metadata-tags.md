@@ -151,7 +151,7 @@ Suppose an English ITT caption reads `Hello there`. Build Rename To as `Caption 
 Turn **Use original names** off on [Number Sequence](/user-guide/operations/number-sequence), insert `Project` into **Base name**, set **Location** to After name, and **Separator** to Space. Rows in project `Scene_12` become `Scene_12 01`, `Scene_12 02`, and so on.
 
 !!! info "Info"
-    A row without Project is skipped for that card and does **not** consume a sequence number. Combine with **Only when** `pj:*` (or Search `pj:*`) when every counted row must have a project.
+    A row without Project keeps its name for that card, but it still takes its place in the count, so the numbering shows a gap there. Set **Only when** to `pj:*` (or Search `pj:*`) so only rows with a project are counted and the numbers run without gaps.
 
 ### Missing tag — No Project
 

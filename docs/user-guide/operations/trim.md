@@ -19,37 +19,37 @@ Trim removes part of a name. Choose a **Trim type** on the card; the controls be
 
 ## Crop
 
-Crop looks for text in the name and cuts relative to the **first** place it is found. Matching is literal (not a regular expression).
+Crop looks for the **Text** in the name and cuts relative to the **first** place it is found. Matching is literal (not a regular expression) and ignores letter case unless you turn **Case sensitive** on.
 
-| Side | Keeps |
+| Position | Keeps |
 |------|--------|
 | **Before** | Everything in front of the text. The text and everything after it are removed. <span class="md-badge">Default</span> |
 | **After** | Everything up to and including the text. What follows is removed. |
 
 ### Before the match
 
-Suppose the Current Name is `Interview_BACKUP_v3`. Choose **Crop**, set the text to `_BACKUP`, and leave the side on **Before**. Everything from `_BACKUP` onwards is removed, so the New Name is `Interview`.
+Suppose the Current Name is `Interview_BACKUP_v3`. Choose **Crop**, set **Text** to `_BACKUP`, and leave **Position** on **Before**. Everything from `_BACKUP` onwards is removed, so the New Name is `Interview`.
 
-The cut uses the first match only. If the Current Name is `Take_FINAL_v2` and the text is `_` with side **Before**, the New Name is `Take`.
+The cut uses the first match only. If the Current Name is `Take_FINAL_v2` and **Text** is `_` with **Position** **Before**, the New Name is `Take`.
 
 !!! info "Info"
-    Crop always uses the **first** occurrence of the text — not Last like [Find & Replace](/user-guide/operations/find-replace). For a trailing segment, try **After** with a unique anchor or use **Character Range**.
+    Crop always uses the **first** occurrence of the text, unlike [Find & Replace](/user-guide/operations/find-replace), which can also use the last or every occurrence. For a trailing segment, try **After** with a unique anchor or use **Character Range**.
 
 ### After the match
 
-Suppose the Current Name is `Interview_BACKUP_v3`. Choose **Crop**, set the text to `_BACKUP`, and set the side to **After**. The match and everything before it are kept, so the New Name is `Interview_BACKUP`.
+Suppose the Current Name is `Interview_BACKUP_v3`. Choose **Crop**, set **Text** to `_BACKUP`, and set **Position** to **After**. The match and everything before it are kept, so the New Name is `Interview_BACKUP`.
 
-If the Current Name is `Take_FINAL_v2`, the text is `_`, and the side is **After**, the New Name is `Take_`.
+If the Current Name is `Take_FINAL_v2`, **Text** is `_`, and **Position** is **After**, the New Name is `Take_`.
 
 !!! info "Info"
     **After** keeps the matched text and everything before it, then drops the rest — so `Take_` can end with a delimiter. **Before** is the usual choice for stripping a suffix from the match onwards.
 
 ### Text not found
 
-Suppose the Current Name is `Scene12`. Choose **Crop**, set the text to `x`, and leave the side on **Before**. The text is not in the name, so nothing is cut and the New Name stays `Scene12`.
+Suppose the Current Name is `Scene12`. Choose **Crop**, set **Text** to `x`, and leave **Position** on **Before**. The text is not in the name, so nothing is cut and the New Name stays `Scene12`.
 
 !!! info "Info"
-    The cut never lands inside a character. If the text is missing, or the field is empty, the name is unchanged. Only letter case is optional — `e` does not match `é`.
+    The cut never lands inside a character. If the text is missing, or the field is empty, the name is unchanged. Only letter case can be ignored — `e` never matches `é`.
 
 ## Spaces
 
@@ -84,7 +84,7 @@ The same setting turns `Marker 1` into `Marker1`, and `Take 1 - Final_v2.mov` in
 
 Removes the characters from **From** through **To**, both included. Positions run from **-250** to **250**.
 
-- `0` is the first character.
+- `1` is the first character (`0` also means the first).
 - Positive numbers count forward from the start.
 - Negative numbers count from the end (`-1` is the last character).
 
@@ -95,12 +95,12 @@ The arrows move one character and stop at the ends. Typing a number can switch e
 
 ### From the start
 
-Suppose the Current Name is `ABCDEF`. Choose **Character Range**, set **From** to `0` and **To** to `1`. The first two characters are removed, so the New Name is `CDEF`.
+Suppose the Current Name is `ABCDEF`. Choose **Character Range**, set **From** to `1` and **To** to `2`. The first two characters are removed, so the New Name is `CDEF`.
 
-For a Current Name of `XX_Wide_YY`, From `0` and To `2` remove `XX_`, so the New Name is `Wide_YY`.
+For a Current Name of `XX_Wide_YY`, From `1` and To `3` remove `XX_`, so the New Name is `Wide_YY`.
 
 !!! info "Info"
-    **From** and **To** are inclusive. Position `0` is the first character; `-1` is the last. Always confirm the New Name preview when mixing positive and negative ends.
+    **From** and **To** are inclusive. Position `1` is the first character; `-1` is the last. Always confirm the New Name preview when mixing positive and negative ends.
 
 ### From the end
 
@@ -125,7 +125,7 @@ Removes a **count** of characters from the start, the end, or both.
 | **Last** | Drop N characters from the end |
 | **Both** | Drop N from the start and N from the end |
 
-Each emoji or letter counts as one character. Count `0` leaves the name alone.
+Each emoji or letter counts as one character. **Count** runs from `1` to `250`.
 
 ### Drop from the start
 
@@ -147,7 +147,7 @@ Emoji count as one character. For a Current Name of `Take 🎬` with Count `1` a
 Suppose the Current Name is `xxWideShotyy`. Choose **First & Last Character**, set **Count** to `2`, and set **Position** to Both. Two characters leave each end, so the New Name is `WideShot`.
 
 !!! info "Info"
-    **Both** removes **Count** from the start and again from the end — not “everything between two indices”. For a peel like `__Wide__TEMP` → `Wide__TEMP`, see the **Only when** example in this page’s filtering section.
+    **Both** removes **Count** from the start and again from the end — not “everything between two indices”. To peel only the front, as in `__Wide__TEMP` → `Wide__TEMP`, use **First** (see the **Only when** example in this page’s filtering section).
 
 ## Custom Characters
 
@@ -155,13 +155,13 @@ Provide a character set (empty means space) and choose where to strip those char
 
 ### Ends of a set
 
-Suppose the Current Name is `__Wide__Shot__`. Choose **Custom Characters**, set the character set to `_`, and leave **Position** on Both. Underscores only leave the ends, so the New Name is `Wide__Shot`.
+Suppose the Current Name is `__Wide__Shot__`. Choose **Custom Characters**, set **Custom Characters** to `_`, and leave **Position** on Both. Underscores only leave the ends, so the New Name is `Wide__Shot`.
 
 For a Current Name of `roll__-` with character set `_-` and Position Last, trailing underscores and hyphens are stripped, so the New Name is `roll`. For `..Take..` with `.` and Position Both, the New Name is `Take`.
 
 ### Everywhere in the set
 
-Suppose the Current Name is `__Wide__Shot__`. Choose **Custom Characters**, set the character set to `_`, and set **Position** to All. Every underscore is removed, so the New Name is `WideShot`.
+Suppose the Current Name is `__Wide__Shot__`. Choose **Custom Characters**, set **Custom Characters** to `_`, and set **Position** to All. Every underscore is removed, so the New Name is `WideShot`.
 
 The same idea turns `***Cue***` with `*` and All into `Cue`, and `A_B-C__D` with `_-` and All into `ABCD`.
 
@@ -170,7 +170,7 @@ The same idea turns `***Cue***` with `*` and All into `Cue`, and `A_B-C__D` with
 
 ### Empty set means space
 
-Suppose the Current Name is `  Title  `. Choose **Custom Characters**, leave the character set empty (which means space), and leave **Position** on Both. Leading and trailing spaces are removed, so the New Name is `Title`.
+Suppose the Current Name is `  Title  `. Choose **Custom Characters**, leave **Custom Characters** empty (which means space), and leave **Position** on Both. Leading and trailing spaces are removed, so the New Name is `Title`.
 
 !!! info "Info"
     An empty character set means space — similar to **Spaces** **Both**, but Custom Characters also lets **All** or a mixed set such as `_-`.
@@ -181,7 +181,7 @@ Trim obeys the same **Applies to** and **Only when** rules as other name cards. 
 
 ### Crop with Only when: temp-style marker names
 
-Suppose a To Do marker is named `Pickup__TEMP` and a Chapter marker is `Pickup__FINAL`. Choose **Crop**, set the crop text to `__`, set the side to **Before**, set **Only when** to `nm:temp|tmp mk:todo`, and leave **Applies to** on All Items. Only the To Do row whose name matches the temp query is cropped to `Pickup`; the Chapter marker is unchanged.
+Suppose a To Do marker is named `Pickup__TEMP` and a Chapter marker is `Pickup__FINAL`. Choose **Crop**, set **Text** to `__`, set **Position** to **Before**, set **Only when** to `nm:temp|tmp mk:todo`, and leave **Applies to** on All Items. Only the To Do row whose name matches the temp query is cropped to `Pickup`; the Chapter marker is unchanged.
 
 !!! info "Info"
     [Only when](/user-guide/operations/#only-when) combines with `mk:` and `nm:` — saved operations keep these filters; use [Search](/user-guide/search) only while editing the list.
@@ -195,28 +195,28 @@ Suppose caption text blocks show `  Hello  ` and a clip is named `  Wide  `. Tic
 
 ### Character Range with Only when: one clip’s markers
 
-Suppose markers on clip `Nature_Broll` include `XX_Wide` and markers elsewhere include `XX_CU`. Choose **Character Range**, set **From** to `0` and **To** to `2`, set **Only when** to `cl:Nature kd:marker`, and tick **Marker Names** under **Applies to**. Matching markers lose their first three characters (`Wide`); other kinds and markers on other clips pass through.
+Suppose markers on clip `Nature_Broll` include `XX_Wide` and markers elsewhere include `XX_CU`. Choose **Character Range**, set **From** to `1` and **To** to `3`, set **Only when** to `cl:Nature kd:marker`, and tick **Marker Names** under **Applies to**. Matching markers lose their first three characters (`Wide`); other kinds and markers on other clips pass through.
 
 !!! info "Info"
     `cl:` matches the clip name on that row — useful when the same marker label appears on many clips.
 
 ### First & Last Character with Only when: names containing TEMP
 
-Suppose some rows are named `__Wide__TEMP` and others `__Wide__FINAL`. Choose **First & Last Character**, set **Count** to `2`, set **Position** to Both, and set **Only when** to `nm:temp|tmp`. Matching rows drop two characters from each end (`__Wide__TEMP` becomes `Wide__TEMP` after both ends lose `__`); rows whose Current Name does not match the temp query are left alone.
+Suppose some rows are named `__Wide__TEMP` and others `__Wide__FINAL`. Choose **First & Last Character**, set **Count** to `2`, set **Position** to First, and set **Only when** to `nm:temp|tmp`. Matching rows drop their first two characters (`__Wide__TEMP` becomes `Wide__TEMP`); rows whose Current Name does not match the temp query are left alone. With **Position** Both, `__Wide__TEMP` would also lose `MP` from the end and become `Wide__TE`.
 
 !!! info "Info"
     `nm:temp|tmp` filters rows before trim runs — `Wide__FINAL` never enters this card even if it shares the same underscores as a temp row.
 
 ### Custom Characters with Applies to and Only when
 
-Suppose markers on the timeline include `**TODO**_Fix` (To Do) and `**DONE**_Fix` (Completed), plus a Chapter marker `**CH**_Open`. Tick **Marker Names** under **Applies to**, set **Only when** to `-mk:chapter`, choose **Custom Characters**, set the character set to `*`, and set **Position** to All. Non-Chapter markers lose asterisks (`TODO_Fix`, `DONE_Fix`); Chapter markers stay in scope for **Applies to** but fail **Only when**, so they keep their asterisks.
+Suppose markers on the timeline include `**TODO**_Fix` (To Do) and `**DONE**_Fix` (Completed), plus a Chapter marker `**CH**_Open`. Tick **Marker Names** under **Applies to**, set **Only when** to `-mk:chapter`, choose **Custom Characters**, set **Custom Characters** to `*`, and set **Position** to All. Non-Chapter markers lose asterisks (`TODO_Fix`, `DONE_Fix`); Chapter markers stay in scope for **Applies to** but fail **Only when**, so they keep their asterisks.
 
 !!! info "Info"
     A leading `-` on a code excludes that match (`-mk:chapter`). [Marker Type](/user-guide/operations/marker-type) has no **Applies to** — Trim still needs **Marker Names** ticked for marker rows.
 
 ### Crop with Only when: reel and take
 
-Suppose clips on reel `A001` include `A001_T1_Wide` (Take `1`) and `A001_T2_Wide` (Take `2`). Choose **Crop**, set the crop text to `_`, set the side to **Before**, set **Only when** to `re:A001 tk:1`, and tick **Clips** under **Applies to**. Only the Take `1` clip on that reel is cropped before the first underscore; Take `2` and clips on other reels pass through.
+Suppose clips on reel `A001` include `A001_T1_Wide` (Take `1`) and `A001_T2_Wide` (Take `2`). Choose **Crop**, set **Text** to `_`, set **Position** to **Before**, set **Only when** to `re:A001 tk:1`, and tick **Clips** under **Applies to**. Only the Take `1` clip on that reel is cropped before the first underscore; Take `2` and clips on other reels pass through.
 
 !!! info "Info"
     **Before** the first `_` on `A001_T1_Wide` yields `A001` — combine with another card ([Prefix](/user-guide/operations/prefix), [Rename To](/user-guide/operations/rename-to)) if you needed `Wide` instead of the reel token.

@@ -134,14 +134,14 @@ Caption rows show the on-screen text, one line per text block. Renames — by th
 **Metadata** (++cmd+9++) lists Final Cut Pro Info fields for clips: Notes, Reel, Scene, Take, Camera Angle, and Camera Name (on the media file). Empty fields appear only when Search includes `st:empty`. Renaming fills a value in place, or adds one where Final Cut expects it when the field was empty.
 
 !!! info "Info"
-    What you can fill depends on the clip and the XML version — for example a multicam has no Notes, and older exports may list Notes only. Inherited values (from the media a clip plays) show in grey until you set one of your own. See [Search › Status](/user-guide/search/#status-values) and the Info tags under [Metadata Tags](/user-guide/metadata-tags).
+    What you can fill depends on the clip and the XML version — for example a multicam has no Notes, and older exports may list Notes only. Inherited values (from the media a clip plays) show in grey until you set one of your own. See [Search › Status](/user-guide/search/#status-values-st) and the Info tags under [Metadata Tags](/user-guide/metadata-tags).
 
 ## Hidden markers
 
 Final Cut Pro exports markers that sit outside the used part of a clip. Those markers are hidden in the timeline. **ReEntry Pro** leaves them out of the list, the kind counts, numbering, and renames unless Search includes `st:hidden`.
 
 !!! info "Info"
-    The open status mentions how many hidden markers were left out. See [Search › Status](/user-guide/search/#status-values).
+    The open status mentions how many hidden markers were left out. See [Search › Status](/user-guide/search/#status-values-st).
 
 ## Cache
 

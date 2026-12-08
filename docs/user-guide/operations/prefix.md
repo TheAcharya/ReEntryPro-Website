@@ -79,7 +79,7 @@ Suppose selected markers include Chapter row `Intro` and To Do row `Fix gate`. L
 Suppose clips are named `Wide` and `OTS`, and some have no Scene while others have `13A`. Tick **Clips** under **Applies to**, set **Only when** to `-sc:*`, and type `NO-SCENE_` into **Prefix**. Only clips with an empty Scene get the prefix (`NO-SCENE_Wide`); clips with a scene and all non-clip rows pass through unchanged.
 
 !!! info "Info"
-    `-sc:*` means “no Scene value”. Combine with `st:empty` in [Search](/user-guide/search) when empty Metadata rows are hidden from the list.
+    `-sc:*` means “no Scene value”. To fill the empty Scene field itself rather than rename the clip, list the empty Metadata rows with `st:empty` in [Search](/user-guide/search).
 
 ### Only when: markers on the timeline
 
@@ -107,6 +107,6 @@ Press ++cmd+9++ (or leave All Items) so empty Info fields can appear, and put `s
 Suppose browser clips include `Wide` shot on Camera Name `Alexa` and `Wide` on another camera. Tick **Clips** under **Applies to**, set **Only when** to `cm:Alexa in:browser`, and type `ALX_` into **Prefix**. Matching browser clips become `ALX_Wide`; timeline instances and clips on other cameras keep their Current Names.
 
 !!! info "Info"
-    `cm:` is Camera Name on the clip — duplicate `Wide` labels split by camera without renaming every wide shot in the project.
+    `cm:` is the clip's Camera Name (its own, otherwise its media file's) — duplicate `Wide` labels split by camera without renaming every wide shot in the project.
 
 !!! guide "[Suffix](/user-guide/operations/suffix) · [Metadata Tags](/user-guide/metadata-tags)"

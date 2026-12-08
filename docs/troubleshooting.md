@@ -49,7 +49,7 @@ The open status may mention how many hidden marker rows were left out.
 
 Type `st:hidden` in Search when you need to see or rename them.
 
-See also [Search › Status](/user-guide/search/#status-values) and [Main Window › Hidden markers](/user-guide/main-window/#hidden-markers).
+See also [Search › Status](/user-guide/search/#status-values-st) and [Main Window › Hidden markers](/user-guide/main-window/#hidden-markers).
 
 ## No matching items / nothing to show
 
@@ -278,6 +278,48 @@ A [From List](/user-guide/operations/from-list) card leaves a row alone when:
 
 Check the card's status line. For exported lists, edit only **New Name** in the spreadsheet — see [Export Current Names](/user-guide/main-window/#export-current-names).
 
+## Cannot Import This File
+
+**Import…** on a [From List](/user-guide/operations/from-list) card reads text files only. You may see:
+
+- `This file is not text ReEntry Pro can read. Save it from your spreadsheet as CSV UTF-8 or as tab-separated text.` — the file is a spreadsheet document (such as `.numbers` or `.xlsx`) or another non-text file.
+- `This file is too large for a list. A list can be up to 20 MB.`
+
+1. In Numbers, choose File › Export To › CSV…. In Excel, choose File › Save As… and pick **CSV UTF-8**.
+2. Import the `.csv` file. Tab-separated `.tsv` and plain `.txt` files work too.
+3. Or copy the cells in your spreadsheet and paste them straight into the card's **Names** field.
+
+## From List's status line is orange
+
+The status line under **Names** turns orange when part of the list cannot be used. Each part names the cause:
+
+| Status says | What it means | What to do |
+|-------------|---------------|------------|
+| **N lines cannot be used** | A Pairs line has no old name or no separator, or an exported line has no ID | Fix those lines, or set **List** to the type you meant |
+| **N repeated (the first is used)** | The same old name (or ID) appears more than once | Remove the extra lines; only the first is used |
+| **N don't match their rows' current name** | Those rows were renamed after the export, or the **Current Name** column was edited | Edit only **New Name**; export again if the rows have changed since |
+| `An exported list needs its header row: ID, Current Name, New Name.` | **List** is set to Exported Current Names, but the header row is missing | Keep the first row of the exported file, or set **List** to Automatic |
+
+!!! info "Info"
+    If a list is read as the wrong type — for example one name per line containing commas is read as Pairs — choose the type yourself in the **List** menu instead of Automatic.
+
+## My spreadsheet changed the names
+
+Spreadsheet apps sometimes change what you type in **New Name**. They can drop leading zeros (`007` becomes `7`), turn values such as `1-2` into dates, show long numbers in scientific notation, or remove spaces at either end. **ReEntry Pro** imports exactly what the file contains, so a changed value becomes the new name.
+
+1. Before typing, select the **New Name** column and set its format to **Text**.
+2. Check a few names in the exported CSV with TextEdit before importing.
+3. Compare the New Name preview in **ReEntry Pro** before you Apply — nothing is written until you Apply and Save.
+
+!!! info "Info"
+    Names that start with `=`, `+`, or `@` are written with a leading apostrophe so a spreadsheet shows them as text rather than a formula. **ReEntry Pro** removes that apostrophe again on import, so such names come back exactly.
+
+## Export Current Names is unavailable
+
+File › Export Current Names… (++option+shift+cmd+e++) exports the rows in the list right now. It stays unavailable when the list is empty — no document is open, or the kind filter and Search hide every row — and while a task is running.
+
+Press ++cmd+0++ and clear Search to export every row, or choose a kind first to export only that kind.
+
 ## An operation didn’t change this row
 
 A card leaves a row alone when:
@@ -318,12 +360,13 @@ Applies to only narrows kinds for **that card**. If you ticked Marker Names, cli
 
 Number Sequence and From List (In Order) number or list only the rows they apply to, so a narrow Applies to also changes how many numbers are consumed.
 
-## Number Sequence skipped numbers / restarted oddly
+## Number Sequence skipped numbers or restarted oddly
 
 1. Check **Applies to** and **Only when** — skipped kinds and non-matching rows do not consume a number.
 2. Check Search and the kind filter — hidden rows are not numbered.
-3. With **Restart for each project** on, each project starts again from Start.
-4. File Order vs Timeline Order changes which row gets which number when play order differs from list order.
+3. Look for grey notes such as **No Project** under New Name. A row whose **Base name** tag has no value keeps its name but still takes its place in the count, which leaves a gap. Set **Only when** to that tag's code with `*` (for example `pj:*`) so only rows with a value are counted.
+4. With **Restart for each project** on, each project starts again from **Starting number**.
+5. File Order vs Timeline Order changes which row gets which number when play order differs from list order.
 
 See also [Number Sequence](/user-guide/operations/number-sequence).
 
@@ -350,6 +393,53 @@ Outside a text field, ++cmd+z++ / ++shift+cmd+z++ undo and redo Apply batches (u
 While a text field is focused (search, an operation field, Settings, Save Operation), those shortcuts undo and redo **typing** only — they never fall back to a rename.
 
 See also [Keyboard Shortcuts › Edit](/user-guide/keyboard-shortcuts/#edit).
+
+## Search ignored my words after a short code
+
+A short code keeps reading until the next code, so words after it become part of its value. `kd:reel A001` looks for a kind called “reel A001” and finds nothing.
+
+- Put free words **before** codes: `A001 kd:reel`.
+- Or quote the code's value: `kd:"reel" A001`.
+
+See also [Search › Multi-word values](/user-guide/search/#multi-word-values).
+
+## OR (|) or has-a-value (*) is not working
+
+- `|` works **inside** one code or word: `kd:reel|scene`. Two separate codes must both match, so `kd:reel kd:scene` finds nothing.
+- `*` means “has any value” only as a code's whole value: `sc:*`. On its own, `*` searches for a literal asterisk.
+- Inside quotes, `|` and `*` are ordinary characters: `nm:"A|B"` looks for the text `A|B`.
+
+## A Metadata field cannot be filled
+
+Some rows have no field to fill, and some values cannot be changed:
+
+- A **multicam** clip has no Notes field, and files older than Final Cut XML **1.2** offer Notes only.
+- **Camera Name** is listed on the media file, not on each clip.
+- An existing value **ReEntry Pro** cannot locate safely in the file is locked with `This value could not be matched to the file` and is never changed.
+- A value cannot be cleared to empty — rename it to something else instead.
+
+Type `st:empty` in Search to list empty fields that can be filled. See also [Main Window › Metadata](/user-guide/main-window/#metadata).
+
+## Final Cut Pro still shows the old names
+
+**ReEntry Pro** never changes your Final Cut Pro library. New names reach Final Cut Pro only when you import the renamed copy.
+
+1. Confirm you pressed **Apply** — the New Name preview alone is not written anywhere.
+2. **Save** the XML and import that saved file in Final Cut Pro (File › Import › XML…), or use **Send to Final Cut Pro**.
+3. Check you imported the new file (its suggested name ends in **-ReEntry Pro**), not the original export.
+4. If Save or Send asked **Apply the Preview Too?** and you chose **Save Applied Only** or **Send Applied Only**, the later preview was not included.
+
+## Match case is greyed out
+
+**Match case** on [Find & Replace](/user-guide/operations/find-replace) works only while **Case sensitive** is off. With Case sensitive on, only text in exactly the same letter case is found, so there is no other case to copy. Turn **Case sensitive** off to use Match case.
+
+## Option-Return does not add a new line
+
+Only **captions** can have several lines. When you rename any other row by hand, the name stays on one line and ++option+return++ does nothing. Line breaks pasted into those rows become spaces.
+
+## A regular expression matched at every line
+
+In a caption or note with several lines, `^` and `$` match at the start and end of **each line**, as in a text editor. To match the very start or end of the whole text, use `\A` and `\z` instead. `\s` also matches line breaks, so `\s+` can join a caption's lines — use ` {2,}` to tidy runs of spaces.
 
 ## Save or Send failed with a disk error
 

@@ -1,8 +1,8 @@
 ---
-title: "License"
+title: "Licence"
 icon: octicons/law-24
 ---
-# ReEntry Pro End User License Agreement
+# ReEntry Pro End User Licence Agreement
 
 Copyright (c) 2027 The Acharya
 

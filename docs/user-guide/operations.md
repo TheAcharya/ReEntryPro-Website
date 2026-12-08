@@ -109,10 +109,10 @@ Press the `i` button beside Only when for the same short-code cheat sheet as Sea
 - **Move Up / Move Down** — context menu on the card or shelf.
 - **Remove** — context menu.
 - **Reset** — restores the current mode's default values (and the current Trim subtype's defaults). Applies to and Only when are left as they are.
-- Changing mode resets that card to the new mode's defaults.
+- Changing a card's mode keeps the values each mode had, so switching back restores them.
 
 !!! info "Info"
-    A new Trim card starts on **Crop**. A card switched to Number Sequence starts with **Use original names** on.
+    A new Trim card starts on **Crop**. A card switched to Number Sequence starts with **Use original names** off, so the **Base Name** field is showing.
 
 ## Live preview
 

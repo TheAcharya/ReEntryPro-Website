@@ -39,7 +39,7 @@ No for opening, renaming, Apply, and Save. Yes for **Send to Final Cut Pro**.
 
 Marker Names, Marker Notes, Projects, Clips, Compound Clips, Multicam, Synchronized Clips, Captions, and Metadata (Notes, Reel, Scene, Take, Camera Angle, Camera Name). Use the [kind filter](/user-guide/main-window/#kind-filter) (++cmd+0++ through ++cmd+9++) to show one kind at a time.
 
-Events, keywords, titles, gaps, angles, and assets are left alone.
+Event names, keywords, titles, gaps, multicam angles, and media file (asset) names are left alone. A media file's Camera Name can still be filled in through Metadata.
 
 ## What is the operation stack?
 
@@ -92,9 +92,9 @@ See also [Search](/user-guide/search) and the examples under each [operation](/u
 
 ## Which short codes work in Only when?
 
-The same codes as [Search](/user-guide/search): `nm:`, `cn:`, `ev:`, `pj:`, `cl:`, `in:`, `nt:`, `re:`, `sc:`, `tk:`, `an:`, `cm:`, `kd:`, `mk:`, `rl:`, `lg:`, `cf:`, `st:`, and free text, with `|` for OR and `-` to exclude.
+The same codes as [Search](/user-guide/search): `nm:`, `cn:`, `nn:`, `ev:`, `pj:`, `cl:`, `in:`, `nt:`, `re:`, `sc:`, `tk:`, `an:`, `cm:`, `kd:`, `mk:`, `rl:`, `lg:`, `cf:`, `st:`, and free text, with `|` for OR, `*` for “has any value”, and `-` to exclude.
 
-Only when is tested on each row **before** the stack runs (Current Name), so it does not see New Name changes from cards above. Prefer `cn:` / `nm:` when you mean the Current Name; use Search when you want to hide rows from every card at once.
+Only when is tested on each row **before** the stack runs, so it never sees New Name changes from cards above: `nm:`, `cn:`, and `nn:` all read the Current Name there. For the same reason, `st:` in Only when knows only `applied`, `hidden`, and `empty`, not the preview's statuses such as `changed`. Use Search when you want to hide rows from every card at once.
 
 Useful Only when recipes:
 
@@ -111,9 +111,9 @@ Useful Only when recipes:
 
 ## Why didn’t Number Sequence use consecutive numbers?
 
-Number Sequence only counts rows that card still reaches after Applies to, Only when, Search, the kind filter, and selection. Skipped kinds and non-matching Only when rows do not consume a number. Turn on **Restart for each project** only when you want each project to start again from Start.
+Number Sequence only counts rows that card still reaches after Applies to, Only when, Search, the kind filter, and selection. Skipped kinds and non-matching Only when rows do not consume a number. A row whose **Base name** tag has no value (for example **No Project**) keeps its name but **does** keep its place in the count, so the numbers show a gap there — set Only when to `pj:*` (or the tag's own code) so only rows with that value are counted. Turn on **Restart for each project** only when you want each project to start again from **Starting number**.
 
-See also [Number Sequence](/user-guide/operations/number-sequence) and [Troubleshooting](/troubleshooting/#number-sequence-skipped-numbers--restarted-oddly).
+See also [Number Sequence](/user-guide/operations/number-sequence) and [Troubleshooting](/troubleshooting/#number-sequence-skipped-numbers-or-restarted-oddly).
 
 ## How are captions handled?
 
@@ -132,6 +132,97 @@ See also [Main Window › Metadata](/user-guide/main-window/#metadata).
 Final Cut Pro exports markers that sit outside the used part of a clip. Those markers are hidden in the timeline. **ReEntry Pro** leaves them out of the list, the kind counts, numbering, and renames unless Search includes `st:hidden`.
 
 See also [Hidden markers](/user-guide/main-window/#hidden-markers).
+
+## Does ReEntry Pro rename my media files or change my library?
+
+No. **ReEntry Pro** only changes names **inside the Final Cut Pro XML**. It never renames media files on disk, never touches your Final Cut Pro library, and never modifies the XML you opened. To use the new names, import the file you saved into Final Cut Pro, or use **Send to Final Cut Pro**, which does the import for you.
+
+!!! info "Info"
+    A clip's name in Final Cut Pro is not the same as its media file's name. Renaming a clip here leaves `A001_C002.mov` on disk exactly as it is.
+
+## Will Final Cut Pro accept the renamed file?
+
+Yes. **ReEntry Pro** does not rebuild the XML. It writes a copy of the original file with only the renamed values changed — every other character, from metadata to effects and retiming, stays exactly as Final Cut Pro wrote it. When a Metadata value is added where there was none, it goes where Final Cut Pro's own format expects it.
+
+If **ReEntry Pro** cannot match a value safely to the original text, it refuses to save rather than risk a damaged file. See [Troubleshooting](/troubleshooting/#the-final-cut-xml-structure-could-not-be-matched).
+
+## Which Final Cut Pro XML versions can I open?
+
+Timeline and library exports from current and recent versions of Final Cut Pro open as they are, whether `.fcpxml` or `.fcpxmld`. Older XML opens too, with two limits that come from the format itself:
+
+- Saving as an `.fcpxmld` bundle needs Final Cut XML **1.10** or newer. Save older files as `.fcpxml`.
+- Before Final Cut XML **1.2**, clips cannot hold Info fields, so Metadata lists only **Notes** for those files.
+
+## Can I open several files at once?
+
+Yes. Choose several files in File › Open XML…, or drop several onto the window. Each document's rows appear in the same list, and one stack renames them all.
+
+- **Save** works with one document at a time, so clear the others first.
+- **Send to Final Cut Pro** sends every document that has renamed items.
+- **Export Current Names** includes a **Document** column, so one spreadsheet can cover several files.
+
+If some files fail to open, the others stay open and an alert names each failed file.
+
+## Can I rename a single row by hand?
+
+Yes. Double-click a row, or choose **Rename…** from its context menu, and type the new name. ++return++ confirms it as one undo step; ++escape++ cancels. A caption can have several lines — press ++option+return++ for a new line.
+
+See also [Rename by hand](/user-guide/main-window/#rename-by-hand).
+
+## Can I rename from a spreadsheet or a shot list?
+
+Yes, with a [From List](/user-guide/operations/from-list) card. There are three ways in:
+
+- **In order** — paste one new name per line; the rows take them in file or timeline order.
+- **Pairs** — paste `Old, New` lines (or two columns copied from Numbers or Excel); every row with that old name gets the new one.
+- **Round trip** — choose File › Export Current Names… (++option+shift+cmd+e++), edit only the **New Name** column in Numbers or Excel, then press **Import…** on a From List card. Each line goes back to the exact row it came from, even when several rows share a name.
+
+!!! info "Info"
+    Save the spreadsheet as **CSV UTF-8** or tab-separated text. See [Troubleshooting › Import](/troubleshooting/#cannot-import-this-file) if a file will not import.
+
+## How do I keep a record of what I renamed?
+
+Choose File › Export Rename Report… (++shift+cmd+e++) after Apply. The CSV lists every applied change since the file was opened — document, project, kind, original and new name, original and new marker type, and timecode. It opens in Numbers or Excel.
+
+Exported file names include the document, **-ReEntry Pro**, and the date and time, such as `Edit Rename Report-ReEntry Pro 2026-12-08-1430.csv`, so earlier exports are never replaced.
+
+## Can I change a marker's type without renaming it?
+
+Yes. A [Marker Type](/user-guide/operations/marker-type) card turns markers into Standard, To Do, Completed, or Chapter markers and leaves their names alone. Use **From** to choose which markers change, and **Only when** to narrow them further — for example `cl:A001` for one clip's markers.
+
+## Can I keep the letter case when replacing a word?
+
+Yes. Turn on **Match case** on a [Find & Replace](/user-guide/operations/find-replace) card: replacing `cat` with `dog` then turns `Cat` into `Dog` and `CAT` into `DOG`. Match case works while **Case sensitive** is off.
+
+## Which caption formats are supported?
+
+ITT, SRT, and CEA-608 captions, in any language. Rename them like any other row; captions with several lines keep one line per text block, so their layout in Final Cut Pro is unchanged. Captions with mixed styling inside a line stay locked so that styling is never lost.
+
+Search captions by language and format with `lg:` and `cf:` — for example `lg:english cf:srt`.
+
+## Why can't I fill some Metadata fields?
+
+Final Cut Pro's format decides which Info fields each item can hold, and **ReEntry Pro** only offers those:
+
+- A **multicam** clip has no Notes field.
+- **Camera Name** belongs to the media file, so it is listed once per media file rather than per clip.
+- Files older than Final Cut XML **1.2** offer **Notes** only.
+
+An existing value that **ReEntry Pro** cannot locate safely in the file is shown as locked (`This value could not be matched to the file`) and is never changed.
+
+## Does ReEntry Pro warn me about duplicate names?
+
+Yes, for the names Final Cut Pro users most often look up by name: projects in the same event, and compound or multicam clips in the same document. When the preview would create a duplicate, the row shows Final Cut's duplicate stripes and **Same name as N others**. It is a warning only — Final Cut Pro allows duplicates. Search `st:duplicate` lists them.
+
+## Where are my saved operations stored, and can I move them to another Mac?
+
+Saved operations live in a file called `operations.json` in **ReEntry Pro**'s support folder. Use **Open Preference Folder** (from the sidebar's Load menu, or Settings › Operations) to find it. To move your stacks, quit **ReEntry Pro**, copy `operations.json` into the same folder on the other Mac, and open **ReEntry Pro** again.
+
+A saved operation keeps every card exactly as it was, including Applies to, Only when, Match case, and any From List list. A list exported with Export Current Names only matches the file it came from; Pairs and In Order lists work on any file.
+
+## How large a file can ReEntry Pro handle?
+
+Large timelines and libraries with many thousands of rows are fine. On an Apple silicon Mac, a library export of almost 30 MB opens in a couple of seconds, and searching or editing a card updates the preview in a fraction of a second.
 
 ## Does ReEntry Pro work offline? Is my data private?
 

@@ -13,8 +13,8 @@ Find a piece of text in the current name and replace it. The replacement field a
 | **Find** | The text to look for |
 | **Replace** | What to put instead — text and optional [Metadata Tags](/user-guide/metadata-tags) |
 | **Occurrence** | First, Last, or All <span class="md-badge">Default</span> |
-| **Case Sensitive** | Off <span class="md-badge">Default</span>. When on, `Take` will not match `take` |
-| **Match case** | Off <span class="md-badge">Default</span>. When on, each match keeps its letter case in the replacement — `Cat` → `Dog`, `CAT` → `DOG`. Dimmed while Case Sensitive is on |
+| **Case sensitive** | Off <span class="md-badge">Default</span>. When on, `Take` will not match `take` |
+| **Match case** | Off <span class="md-badge">Default</span>. When on, each match keeps its letter case in the replacement — `Cat` → `Dog`, `CAT` → `DOG`. Dimmed while Case sensitive is on |
 
 ## How it runs in the stack
 
@@ -31,7 +31,7 @@ Suppose the Current Name is `Scene12_Wide_TEMP`. Set **Find** to `TEMP`, **Repla
 
 ### First match only
 
-Suppose the Current Name is `take_take_take`. Set **Find** to `take`, **Replace** to `Take`, **Occurrence** to First, and leave **Case Sensitive** off. Only the first match changes, so the New Name is `Take_take_take`.
+Suppose the Current Name is `take_take_take`. Set **Find** to `take`, **Replace** to `Take`, **Occurrence** to First, and leave **Case sensitive** off. Only the first match changes, so the New Name is `Take_take_take`.
 
 !!! info "Info"
     First/Last run in left-to-right order — First hits the earliest match; Last hits the rightmost. Use Last for trailing take numbers (`Wide_T1_T2` → change only the final `_T2`).
@@ -40,12 +40,12 @@ Suppose the Current Name is `take_take_take`. Set **Find** to `take`, **Replace*
 
 Suppose the Current Name is `A_B_A`. Set **Find** to `A`, **Replace** to `X`, and **Occurrence** to Last. Only the last `A` changes, so the New Name is `A_B_X`.
 
-### Case Sensitive leaves other case alone
+### Case sensitive leaves other case alone
 
-Suppose the Current Name is `AAA`. Set **Find** to `a`, **Replace** to `b`, **Occurrence** to All, and turn **Case Sensitive** on. Nothing matches, so the New Name stays `AAA`.
+Suppose the Current Name is `AAA`. Set **Find** to `a`, **Replace** to `b`, **Occurrence** to All, and turn **Case sensitive** on. Nothing matches, so the New Name stays `AAA`.
 
 !!! info "Info"
-    With **Case Sensitive** on, **Match case** is dimmed — replacements use **Replace** text as typed. Leave Case Sensitive off when you want Find to match `cat`, `Cat`, and `CAT` in one pass.
+    With **Case sensitive** on, **Match case** is dimmed — replacements use **Replace** text as typed. Leave Case sensitive off when you want Find to match `cat`, `Cat`, and `CAT` in one pass.
 
 ### Delete a prefix by leaving Replace empty
 
@@ -70,9 +70,9 @@ Suppose the Current Name is `TEMP` and that row’s Clip Name is `A001_C002`. Se
 
 ### Match case
 
-Suppose the Current Name is `Cat and CAT and cat`. Set **Find** to `cat`, **Replace** to `dog`, **Occurrence** to All, leave **Case Sensitive** off, and turn **Match case** on. Each match keeps the letter case of what it replaced, so the New Name is `Dog and DOG and dog`.
+Suppose the Current Name is `Cat and CAT and cat`. Set **Find** to `cat`, **Replace** to `dog`, **Occurrence** to All, leave **Case sensitive** off, and turn **Match case** on. Each match keeps the letter case of what it replaced, so the New Name is `Dog and DOG and dog`.
 
-Match case only runs while Case Sensitive is off. If you turn **Case Sensitive** on instead, a name such as `Cat cat` becomes `Cat dog`, and Match case stays dimmed.
+Match case only runs while Case sensitive is off. If you turn **Case sensitive** on instead, a name such as `Cat cat` becomes `Cat dog`, and Match case stays dimmed.
 
 !!! info "Info"
     **Match case** copies the letter case of each match into the replacement text (`Cat` → `Dog`, not `DOG`). It applies per match when **Occurrence** is All.
@@ -91,12 +91,12 @@ To wrap or reshape a name after other cards, put Find & Replace **above** them i
 !!! info "Info"
     The `Name` tag in **Replace** is the in-progress name from cards above this one — handy for wrapping after [Prefix](/user-guide/operations/prefix) or [Change Case](/user-guide/operations/change-case). Put this card **below** cards whose output you want in Find/Replace.
 
-### Applies to: dialogue captions
+### Applies to: captions only
 
 Suppose several caption rows are named `Hello_TEMP` and marker rows are named `TEMP_fix`. Tick **Captions** under **Applies to**, set **Find** to `TEMP`, **Replace** to `FINAL`, and leave **Occurrence** on All. Caption New Names become `Hello_FINAL`; marker names stay `TEMP_fix` because the card does not apply to them.
 
 !!! info "Info"
-    [Applies to](/user-guide/operations/#applies-to) limits which **kinds** of row see the card. Multi-line caption blocks each count as one name field for this operation.
+    [Applies to](/user-guide/operations/#applies-to) limits which **kinds** of row see the card. On a caption with several lines, Find & Replace works on the whole text, so it finds a match on any line.
 
 ### Only when: chapter markers in one scene
 
@@ -107,10 +107,10 @@ Suppose marker rows include `Cloud – intro` (Chapter) and `Cloud – fix` (To 
 
 ### Only when: names that look like temps
 
-Suppose clip and marker rows mix `Wide_TEMP`, `Wide_FINAL`, and `Broll_temp_01`. Set **Only when** to `nm:temp|tmp`, **Find** to `temp`, **Replace** to `final`, leave **Case Sensitive** off, and set **Occurrence** to All. Rows that match the temp name query are updated (`Wide_TEMP` → `Wide_FINAL`, `Broll_temp_01` → `Broll_final_01`). `Wide_FINAL` does not match **Only when**, so this card never runs on it.
+Suppose clip and marker rows mix `Wide_TEMP`, `Wide_FINAL`, and `Broll_temp_01`. Set **Only when** to `nm:temp|tmp`, **Find** to `temp`, **Replace** to `final`, leave **Case sensitive** off, turn **Match case** on, and set **Occurrence** to All. Rows that match the temp name query are updated, each in its own letter case (`Wide_TEMP` → `Wide_FINAL`, `Broll_temp_01` → `Broll_final_01`). Without Match case, both would get `final` as typed (`Wide_final`). `Wide_FINAL` does not match **Only when**, so this card never runs on it.
 
 !!! info "Info"
-    `nm:temp|tmp` matches Current Names containing `temp` or `tmp` (pipe = OR). **Only when** does not change letter case — pair it with **Case Sensitive** off on **Find** so `TEMP` and `temp` both match inside the name.
+    `nm:temp|tmp` matches Current Names containing `temp` or `tmp` (pipe = OR), in any letter case. Keep **Case sensitive** off so **Find** also matches `TEMP` and `temp` inside the name.
 
 ### Applies to clips with Only when: has a scene
 
@@ -131,6 +131,6 @@ Suppose clips in event `Day 03` include `Wide` on Camera Angle `A` and `Wide` on
 Suppose marker and Metadata rows share Current Names such as `Cue`, but only some have Info Notes text that includes `pickup`. Leave **Applies to** on All Items, set **Only when** to `nt:pickup`, set **Find** to `Cue`, **Replace** to `Pickup cue`, and leave **Occurrence** on First. Only rows whose Notes match the query are renamed; identical names without that Notes text pass through.
 
 !!! info "Info"
-    `nt:` searches Notes (marker notes and related text), not the name column. Two rows named `Cue` can behave differently when Notes differ — **Only when** cannot be replaced by the same Find text alone.
+    `nt:` searches the clip's **Info Notes** (from Final Cut Pro's Info inspector), not marker notes and not the name. A marker or Metadata row answers with the Notes of the clip it belongs to. Two rows named `Cue` can behave differently when their clips' Notes differ — **Only when** cannot be replaced by the same Find text alone.
 
 !!! guide "[Operations](/user-guide/operations)"

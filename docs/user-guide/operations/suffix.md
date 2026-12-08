@@ -62,7 +62,7 @@ Cards run from top to bottom. Suppose the Current Name is `Take`. Add one Suffix
 You can rename and change type in one Apply. Put a Suffix card with ` ✓` above a [Marker Type](/user-guide/operations/marker-type) card set From **To Do** → **Completed**. For a Current Name of `Fix colour`, the New Name becomes `Fix colour ✓` and the New Name column also shows a green **To Do → Completed** type line.
 
 !!! info "Info"
-    Put Suffix **above** Marker Type so the name finishes before the type change previews. Narrow with `mk:todo` on **Only when** on both cards when Chapter markers sit in the selection.
+    The order of the two cards does not matter: Suffix changes the name and Marker Type changes the type. Set **Only when** to `mk:todo` on the Suffix card so Chapter and Standard markers in the selection do not gain the tick.
 
 ### Missing tag
 
@@ -76,7 +76,7 @@ Suppose the Current Name is `Reaction` and the row has no Timecode. If **Suffix*
 Suppose dialogue captions are named `Line 1` and narration captions are `Line 2`. Tick **Captions** under **Applies to**, set **Only when** to `rl:dialogue`, and type `_DX` into **Suffix**. Dialogue caption New Names become `Line 1_DX`; narration captions and all non-caption rows pass through unchanged.
 
 !!! info "Info"
-    [Applies to](/user-guide/operations/#applies-to) **Captions** with `rl:dialogue` limits suffixes to dialogue lines — multi-line caption blocks still rename as one field per row.
+    [Applies to](/user-guide/operations/#applies-to) **Captions** with `rl:dialogue` limits suffixes to dialogue lines. On a caption with several lines, the suffix goes at the end of the last line.
 
 ### Only when: to-do markers in a project
 

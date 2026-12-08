@@ -41,7 +41,7 @@ A short code is two letters and a colon. Codes can be typed in any case.
 | `cn:` | Current name only | `cn:Scene 12` |
 | `nn:` | New name only | `nn:Take 3` |
 | `ev:` | Event | `ev:Day 03` |
-| `pj:` | Project (for a project row, its own name) | `pj:Scene 13` |
+| `pj:` | Project (for a project row, the event it is in) | `pj:Scene 13` |
 | `cl:` | Clip — the clip a marker or note sits on, or a clip's own current name | `cl:A001_C002` |
 | `in:` | Where the row lives: `timeline` or `browser` | `in:timeline` |
 | `nt:` | Info Notes | `nt:pickup` |
@@ -224,7 +224,7 @@ Status is **only** searched with `st:`. Free text never matches status words.
 Suppose you want to review only rows the stack would change. Type `st:changed`. For problem rows alone, type `st:error`. After an Apply earlier in the session, `st:applied` lists what you have already committed in the open document.
 
 !!! info "Info"
-    `st:empty` and `st:hidden` are opt-in listings — other status values filter among rows that are already visible. Clear Search when you need the full document again before Save or Send.
+    `st:empty` and `st:hidden` are opt-in listings — other status values filter among rows that are already visible. Search never limits what Save or Send write: they write every name you have applied. It only decides which rows the preview and Apply can touch.
 
 ## Practical recipes
 
