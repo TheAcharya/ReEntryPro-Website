@@ -6,7 +6,7 @@ icon: octicons/goal-24
 
 ## You're not shooting the bullet. You're catching it.
 
-![In Tenet, the bullet is caught because the event has already happened. <br>Likewise, a Shot List Database presents the scene as already decided, and Shot Data turns a locked stills timeline in Final Cut Pro into that ordered list.](assets/tenet_01.gif)
+![In Tenet, the bullet is caught because the event has already happened. Likewise, a Shot List Database presents the scene as already decided, and Shot Data turns a locked stills timeline in Final Cut Pro into that ordered list.](assets/tenet_01.gif)
 /// caption
 In Tenet, the bullet is caught because the event has already happened. Likewise, a Shot List Database presents the scene as already decided, and Shot Data turns a locked stills timeline in Final Cut Pro into that ordered list.
 ///
