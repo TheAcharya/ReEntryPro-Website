@@ -43,6 +43,11 @@ What sits between the number and the name:
 
 ## File Order vs Timeline Order
 
+![](/assets/rp-operations-08-2.png)
+/// caption
+Order
+///
+
 | Order | Behaviour |
 |-------|-----------|
 | **File Order** | The order rows appear in the list <span class="md-badge">Default</span> |

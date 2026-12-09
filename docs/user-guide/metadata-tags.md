@@ -4,7 +4,7 @@ icon: octicons/tag-24
 ---
 # Metadata Tags
 
-![](/assets/rp-main-03.png)
+![](/assets/rp-main-04.png)
 /// caption
 Metadata Tags
 ///
@@ -20,6 +20,11 @@ Several operation cards let you mix ordinary text with **Metadata Tags** such as
     [Regular Expression](/user-guide/operations/regular-expression), [Trim](/user-guide/operations/trim), [Change Case](/user-guide/operations/change-case), [From List](/user-guide/operations/from-list), and [Marker Type](/user-guide/operations/marker-type) do not insert Metadata Tags. Pair them with Prefix, Suffix, Find & Replace, or Rename To when you need tags in the stack.
 
 ## The tag field
+
+![](/assets/rp-main-05.png)
+/// caption
+Tag field
+///
 
 The field is a small editor where each Metadata Tag is a chip.
 

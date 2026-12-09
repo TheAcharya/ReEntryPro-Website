@@ -45,6 +45,11 @@ Each card has a switch in its header (and Turn Off / Turn On in the context menu
 
 ## Applies to
 
+![](/assets/rp-main-02.png)
+/// caption
+Applies to
+///
+
 Every card except Marker Type has an **Applies to** field under its header.
 
 - **All Items** <span class="md-badge">Default</span> — the card runs on every selected, visible row.
@@ -63,7 +68,7 @@ A row outside a card's scope passes through that card unchanged. A Number Sequen
 
 ## Only when
 
-![](/assets/rp-main-02.png)
+![](/assets/rp-main-03.png)
 /// caption
 Only when
 ///
