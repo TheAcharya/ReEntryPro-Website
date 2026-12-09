@@ -40,7 +40,7 @@ The shot list database creation application crafted for [Final Cut Pro](https://
 - Marker Type
 - From List
 
-## Available Kinds
+## Available Items
 
 - Marker Names
 - Marker Notes
