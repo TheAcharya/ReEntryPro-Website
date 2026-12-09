@@ -20,10 +20,26 @@ Add a running number before or after the name — padding, step, separator, orde
 | **Starting number** | The first number (0–999,999) — `1` <span class="md-badge">Default</span> |
 | **Step** | How much each number increases (1–1000) — `1` <span class="md-badge">Default</span>. Step `10` with 3 digits gives `010`, `020`, `030` |
 | **Number of digits** | Minimum digit width, padded with zeros (1–12) — `2` <span class="md-badge">Default</span> |
-| **Separator** | Space <span class="md-badge">Default</span>, Hyphen (-), Underscore (_), Period (.), or None |
 | **Location** | Before name, or After name <span class="md-badge">Default</span> |
 | **Order** | [File Order](#file-order-vs-timeline-order) <span class="md-badge">Default</span> or Timeline Order |
 | **Restart for each project** | Off <span class="md-badge">Default</span>. When on, numbering starts again inside each project |
+
+## Separator
+
+![Separator](/assets/rp-operations-08-1.png)
+/// caption
+Separator
+///
+
+What sits between the number and the name:
+
+| Option | Example on `Wide` after name |
+|--------|------------------------------|
+| **Space** | `Wide 01` <span class="md-badge">Default</span> |
+| **Hyphen** | `Wide-01` |
+| **Underscore** | `Wide_01` |
+| **Period** | `Wide.01` |
+| **None** | `Wide01` |
 
 ## File Order vs Timeline Order
 
