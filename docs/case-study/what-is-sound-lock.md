@@ -4,7 +4,7 @@ icon: octicons/file-24
 ---
 # What is Sound Lock?
 
-![A traditional hand-drawn storyboard, one of the visual forms a filmmaker might build against a locked track.](https://upload.wikimedia.org/wikipedia/commons/d/d0/Storyboard_for_The_Radio_Adventures_of_Dr._Floyd.jpg){width="800"}
+![](https://upload.wikimedia.org/wikipedia/commons/d/d0/Storyboard_for_The_Radio_Adventures_of_Dr._Floyd.jpg){width="800"}
 /// caption
 A traditional hand-drawn storyboard, one of the visual forms a filmmaker might build against a locked track.
 ///
