@@ -4,7 +4,7 @@ icon: octicons/gear-24
 ---
 # Settings
 
-![Operations Settings](/assets/rp-operations-settings.png)
+![](/assets/rp-operations-settings.png)
 /// caption
 Operations Settings
 ///
@@ -43,7 +43,7 @@ When enabled, a macOS banner appears after a successful [Send to Final Cut Pro](
 
 ### Open macOS Notification Settings
 
-![Notifications Settings](/assets/rp-notifications-settings.png)
+![](/assets/rp-notifications-settings.png)
 /// caption
 Notifications Settings
 ///

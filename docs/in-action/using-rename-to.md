@@ -8,7 +8,7 @@ social:
 ---
 # Using Rename To
 
-![](/assets/content-rp-fcp.png
+![](/assets/content-rp-fcp.png)
 /// caption
 ///
 

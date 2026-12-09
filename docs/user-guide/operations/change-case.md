@@ -4,7 +4,7 @@ icon: octicons/typography-24
 ---
 # Change Case
 
-![Change Case](/assets/rp-operations-07.png)
+![](/assets/rp-operations-07.png)
 /// caption
 Change Case
 ///
@@ -21,7 +21,7 @@ Change the letter case of the whole name.
 ## Case Type
 
 
-![Case Type](/assets/rp-operations-07-1.png)
+![](/assets/rp-operations-07-1.png)
 /// caption
 Case Type
 ///

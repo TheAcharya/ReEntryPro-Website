@@ -8,7 +8,7 @@ social:
 ---
 # Using From List
 
-![](/assets/content-rp-fcp.png
+![](/assets/content-rp-fcp.png)
 /// caption
 ///
 

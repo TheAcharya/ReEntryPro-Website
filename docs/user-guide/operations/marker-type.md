@@ -4,7 +4,7 @@ icon: octicons/bookmark-24
 ---
 # Marker Type
 
-![Marker Type](/assets/rp-operations-09.png)
+![](/assets/rp-operations-09.png)
 /// caption
 Marker Type
 ///

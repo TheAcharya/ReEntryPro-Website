@@ -4,7 +4,7 @@ icon: octicons/number-24
 ---
 # Number Sequence
 
-![Number Sequence](/assets/rp-operations-08.png)
+![](/assets/rp-operations-08.png)
 /// caption
 Number Sequence
 ///
@@ -26,7 +26,7 @@ Add a running number before or after the name — padding, step, separator, orde
 
 ## Separator
 
-![Separator](/assets/rp-operations-08-1.png)
+![](/assets/rp-operations-08-1.png)
 /// caption
 Separator
 ///

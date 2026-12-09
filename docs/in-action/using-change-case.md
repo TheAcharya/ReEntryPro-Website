@@ -8,7 +8,7 @@ social:
 ---
 # Using Change Case
 
-![](/assets/content-rp-fcp.png
+![](/assets/content-rp-fcp.png)
 /// caption
 ///
 

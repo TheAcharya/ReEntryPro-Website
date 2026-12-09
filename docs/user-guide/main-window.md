@@ -4,7 +4,7 @@ icon: octicons/browser-24
 ---
 # Main Window
 
-![Main Window](/assets/rp-main.png)
+![](/assets/rp-main.png)
 /// caption
 Main Window
 ///

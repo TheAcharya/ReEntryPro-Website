@@ -4,7 +4,7 @@ icon: octicons/compose-24
 ---
 # Find & Replace
 
-![Find & Replace](/assets/rp-operations-01.png)
+![](/assets/rp-operations-01.png)
 /// caption
 Find & Replace
 ///

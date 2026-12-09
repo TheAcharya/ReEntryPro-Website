@@ -8,7 +8,7 @@ social:
 ---
 # Using Marker Type
 
-![](/assets/content-rp-fcp.png
+![](/assets/content-rp-fcp.png)
 /// caption
 ///
 

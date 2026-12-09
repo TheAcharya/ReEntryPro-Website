@@ -4,7 +4,7 @@ icon: octicons/move-to-start-24
 ---
 # Prefix
 
-![Prefix](/assets/rp-operations-05.png)
+![](/assets/rp-operations-05.png)
 /// caption
 Prefix
 ///

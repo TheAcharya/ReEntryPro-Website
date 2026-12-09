@@ -4,7 +4,7 @@ icon: octicons/file-code-24
 ---
 # From List
 
-![From List](/assets/rp-operations-10.png)
+![](/assets/rp-operations-10.png)
 /// caption
 From List
 ///
@@ -15,7 +15,7 @@ Values are always **literal**. They are never [Metadata Tags](/user-guide/metada
 
 ## List
 
-![List](/assets/rp-operations-10-1.png)
+![](/assets/rp-operations-10-1.png)
 /// caption
 List
 ///

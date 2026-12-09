@@ -7,7 +7,7 @@ icon: octicons/rocket-24
 
 ## What's happened, happened.
 
-![Neil goes back to the beginning.](assets/tenet_02.gif)
+![](assets/tenet_02.gif)
 /// caption
 Neil goes back to the beginning.
 ///

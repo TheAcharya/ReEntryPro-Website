@@ -63,7 +63,7 @@ A row outside a card's scope passes through that card unchanged. A Number Sequen
 
 ## Only when
 
-![Only when](/assets/rp-main-02.png)
+![](/assets/rp-main-02.png)
 /// caption
 Only when
 ///

@@ -4,7 +4,7 @@ icon: octicons/mirror-24
 ---
 # Trim
 
-![Trim](/assets/rp-operations-03.png)
+![](/assets/rp-operations-03.png)
 /// caption
 Trim
 ///
@@ -20,7 +20,7 @@ Trim removes part of a name. Choose a **Trim type** on the card; the controls be
 
 ## Trim Type
 
-![Trim Type](/assets/rp-operations-03-1.png)
+![](/assets/rp-operations-03-1.png)
 /// caption
 Trim Type
 ///
