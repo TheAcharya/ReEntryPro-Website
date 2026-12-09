@@ -27,10 +27,18 @@ The shot list database creation application crafted for [Final Cut Pro](https://
 - No hidden costs, no subscriptions, no in-app purchases.
 - Available on the Mac App Store.
 
-## Available Extraction Formats
+## Available Operations
 
-- Notion (upload via Database Profile)
-- Comma-separated values (CSV)
+- Find & Replace
+- Regular Expression
+- Trim
+- Prefix
+- Suffix
+- Rename To
+- Change Case
+- Number Sequence
+- Marker Type
+- From List
 
 ## Demo
 
