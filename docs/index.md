@@ -53,7 +53,7 @@ The shot list database creation application crafted for [Final Cut Pro](https://
 
 ![Main Extract Window](/assets/rp-main.png)
 /// caption
-Main Extract Window
+Main Window
 ///
 
 ## System Requirements
@@ -75,6 +75,6 @@ Internet connection is necessary for Notion upload
 
 ## Support
 
-There is currently no dedicated trial version of **Shot Data**. However, prospective users are warmly welcome to download the latest CLI build from [OpenFCPXMLKit](https://github.com/TheAcharya/OpenFCPXMLKit), the open-source engine that powers the application, with full documentation provided within the repository. We would encourage you to test your own `.fcpxml` or `.fcpxmld` still-image timelines with the CLI first, and to proceed with purchasing **Shot Data** only once you are happy with the results, for the graphical workflow and in-app Notion upload.
+There is currently no dedicated trial version of **ReEntry Pro**. You can open, rename, Apply, and Save without Final Cut Pro installed, and you can always rename items directly in Final Cut Pro without the application.
 
-Do note that OpenFCPXMLKit is offered as-is, as an open-source project, and does not come with official support. That said, if you have any questions or run into issues specifically with the downloaded **Shot Data** software, please do not hesitate to reach out. You can contact us [here](https://tech.theacharya.co).
+That said, if you have any questions or run into issues specifically with the downloaded **ReEntry Pro** software, please do not hesitate to reach out. You can contact us [here](https://tech.theacharya.co).
