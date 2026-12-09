@@ -19,6 +19,10 @@ Match names with a regular expression and rewrite the match. Captures use `$1`, 
 !!! info "Info"
     Regular Expression does not read [Metadata Tags](/user-guide/metadata-tags). For tag-driven full renames use [Rename To](/user-guide/operations/rename-to); for a simple literal swap use [Find & Replace](/user-guide/operations/find-replace).
 
+!!! guide "[Using Regular Expression](/in-action/using-regular-expression.md/)"
+
+<hr>
+
 ## Examples
 
 ### Strip a trailing take number

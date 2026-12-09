@@ -20,6 +20,10 @@ Find a piece of text in the current name and replace it. The replacement field a
 
 Find & Replace sees the name produced by the cards above it. `Name` inside the replacement is that same in-progress name — useful when you want to wrap or reshape what you just found.
 
+!!! guide "[Using Find & Replace](/in-action/using-find-replace.md/)"
+
+<hr>
+
 ## Examples
 
 ### Simple swap

@@ -34,6 +34,10 @@ Add a running number before or after the name — padding, step, separator, orde
 
 When **Restart for each project** is on, each project in each document gets its own sequence from **Starting number**. Rows outside a project (project rows themselves, browser clips) count once per document.
 
+!!! guide "[Using Number Sequence](/in-action/using-number-sequence.md/)"
+
+<hr>
+
 ## Examples
 
 ### Simple suffix numbers

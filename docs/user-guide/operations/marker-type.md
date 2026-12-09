@@ -27,6 +27,10 @@ Cards run in stack order, so a later Marker Type card sees an earlier card's res
 | **Completed** | Completed to-do marker |
 | **Chapter** | Chapter marker |
 
+!!! guide "[Using Marker Type](/in-action/using-marker-type.md/)"
+
+<hr>
+
 ## Examples
 
 ### Complete every To Do

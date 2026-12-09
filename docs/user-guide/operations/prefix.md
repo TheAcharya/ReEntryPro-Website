@@ -15,6 +15,10 @@ Add text at the **start** of the name. The field accepts plain text, [Metadata T
 !!! info "Info"
     Prefix runs on the name left by cards **above** it. Put [Change Case](/user-guide/operations/change-case) or [Trim](/user-guide/operations/trim) higher when those should run on the original spelling first.
 
+!!! guide "[Using Prefix](/in-action/using-prefix.md/)"
+
+<hr>
+
 ## Examples
 
 ### Fixed prefix

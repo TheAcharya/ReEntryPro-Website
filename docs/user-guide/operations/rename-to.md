@@ -19,6 +19,10 @@ Build the **whole** new name from text and [Metadata Tags](/user-guide/metadata-
 
 Use Rename To when Prefix and Suffix would fight each other, or when the new name should follow a pattern such as `Project`_`Clip Name`_`Name`.
 
+!!! guide "[Using Rename To](/in-action/using-rename-to.md/)"
+
+<hr>
+
 ## Examples
 
 ### Keep the name, add structure

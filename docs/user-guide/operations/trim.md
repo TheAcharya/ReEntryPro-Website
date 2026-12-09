@@ -17,6 +17,10 @@ Trim removes part of a name. Choose a **Trim type** on the card; the controls be
 !!! info "Info"
     A new Trim card starts on **Crop** <span class="md-badge">Default</span>. Reset restores defaults for the **current** type.
 
+!!! guide "[Using Trim](/in-action/using-trim.md/)"
+
+<hr>
+
 ## Crop
 
 Crop looks for the **Text** in the name and cuts relative to the **first** place it is found. Matching is literal (not a regular expression) and ignores letter case unless you turn **Case sensitive** on.

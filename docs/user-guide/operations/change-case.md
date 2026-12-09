@@ -21,6 +21,10 @@ camelCase and snake_case run **per line** on multi-line captions and notes so ea
 !!! info "Info"
     Change Case rewrites the **entire** Current Name (each caption line separately for camelCase/snake_case). For one word inside a longer name, use [Find & Replace](/user-guide/operations/find-replace) or [Regular Expression](/user-guide/operations/regular-expression).
 
+!!! guide "[Using Change Case](/in-action/using-change-case.md/)"
+
+<hr>
+
 ## Examples
 
 ### UPPERCASE and lowercase

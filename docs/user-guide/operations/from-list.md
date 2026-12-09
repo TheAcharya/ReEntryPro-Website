@@ -50,6 +50,10 @@ Use the CSV from File › Export Current Names…. Each line is matched to the e
 - Map `TEMP` → `FINAL` style pairs across many rows.
 - Export Current Names, edit New Name in Numbers or Excel, then Import for a precise round trip.
 
+!!! guide "[Using From List](/in-action/using-from-list.md/)"
+
+<hr>
+
 ## Examples
 
 ### In order

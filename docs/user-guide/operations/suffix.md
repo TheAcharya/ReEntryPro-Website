@@ -15,6 +15,10 @@ Add text at the **end** of the name. The field accepts plain text, [Metadata Tag
 !!! info "Info"
     Suffix appends to the in-progress name from cards above — same stack rule as [Prefix](/user-guide/operations/prefix). For a full pattern rebuild, [Rename To](/user-guide/operations/rename-to) is often clearer than stacking Prefix and Suffix.
 
+!!! guide "[Using Suffix](/in-action/using-suffix.md/)"
+
+<hr>
+
 ## Examples
 
 ### Fixed suffix

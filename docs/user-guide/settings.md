@@ -4,6 +4,11 @@ icon: octicons/gear-24
 ---
 # Settings
 
+![Operations Settings](/assets/ds-general-settings.png)
+/// caption
+Operations Settings
+///
+
 Open **ReEntry Pro › Settings…** (++cmd+,++). **ReEntry Pro** Settings has two tabs: **Operations** and **Notifications**. Each tab includes a `?` help button.
 
 ## Operations
@@ -37,6 +42,11 @@ By <span class="md-badge">Default</span>, notifications are on.
 When enabled, a macOS banner appears after a successful [Send to Final Cut Pro](/user-guide/main-window/#apply-save-and-send).
 
 ### Open macOS Notification Settings
+
+![Notifications Settings](/assets/rp-notifications-settings.png)
+/// caption
+Notifications Settings
+///
 
 Select **Open macOS Notification Settings** to manage banners for **ReEntry Pro** in System Settings.
 

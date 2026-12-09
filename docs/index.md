@@ -34,51 +34,18 @@ The shot list database creation application crafted for [Final Cut Pro](https://
 
 ## Demo
 
-??? video "Extract a Shot List"
+??? video "Using Find & Replace"
 
     <video class="docs-videojs" controls playsinline preload="auto" width="1920">
-      <source src="/assets/rp-extract-a-shot-list-02.mp4" type="video/mp4">
+      <source src="/assets/rp-in-action-using-find-replace.mp4" type="video/mp4">
     Your browser does not support the video tag.
     </video>
-
-??? video "Notion Queue"
-
-    <video class="docs-videojs" controls playsinline preload="auto" width="1920">
-      <source src="/assets/rp-notion-queue-in-action-02.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-    </video>
-
 
 ## Screenshot
 
 ![Main Extract Window](/assets/rp-main.png)
 /// caption
 Main Extract Window
-///
-
-![Notion Queue Window](/assets/rp-notion-queue.png)
-/// caption
-Notion Queue Window
-///
-
-![General Settings](/assets/rp-general-settings.png)
-/// caption
-General Settings
-///
-
-![Configuration Settings](/assets/rp-configuration-settings.png)
-/// caption
-Configuration Settings
-///
-
-![Database Settings](/assets/rp-database-settings.png)
-/// caption
-Database Settings
-///
-
-![Notion Template Demo](/assets/rp-notion-template-demo.gif)
-/// caption
-Notion Template Demo
 ///
 
 ## System Requirements
