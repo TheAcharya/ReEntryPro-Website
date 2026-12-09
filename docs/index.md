@@ -40,6 +40,18 @@ The shot list database creation application crafted for [Final Cut Pro](https://
 - Marker Type
 - From List
 
+## Available Kinds
+
+- Marker Names
+- Marker Notes
+- Projects
+- Clips
+- Compound Clips
+- Multicam
+- Synchronized Clips
+- Captions
+- Metadata (Limited)
+
 ## Demo
 
 ??? video "Using Find & Replace"
