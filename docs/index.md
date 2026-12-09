@@ -56,6 +56,61 @@ The shot list database creation application crafted for [Final Cut Pro](https://
 Main Window
 ///
 
+![Find & Replace](/assets/rp-operations-01.png)
+/// caption
+Find & Replace
+///
+
+![Regular Expression](/assets/rp-operations-02.png)
+/// caption
+Regular Expression
+///
+
+![Trim](/assets/rp-operations-03.png)
+/// caption
+Trim
+///
+
+![Rename To](/assets/rp-operations-06.png)
+/// caption
+Rename To
+///
+
+![Suffix](/assets/rp-operations-04.png)
+/// caption
+Suffix
+///
+
+![Prefix](/assets/rp-operations-05.png)
+/// caption
+Prefix
+///
+
+![Rename To](/assets/rp-operations-06.png)
+/// caption
+Rename To
+///
+
+![Change Case](/assets/rp-operations-07.png)
+/// caption
+Change Case
+///
+
+![Number Sequence](/assets/rp-operations-08.png)
+/// caption
+Number Sequence
+///
+
+![Marker Type](/assets/rp-operations-09.png)
+/// caption
+Marker Type
+///
+
+![From List](/assets/rp-operations-10.png)
+/// caption
+From List
+///
+
 ## System Requirements
 
 macOS 26.0 or later<br>

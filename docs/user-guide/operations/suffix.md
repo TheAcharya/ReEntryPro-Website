@@ -4,6 +4,11 @@ icon: octicons/move-to-end-24
 ---
 # Suffix
 
+![Suffix](/assets/rp-operations-04.png)
+/// caption
+Suffix
+///
+
 Add text at the **end** of the name. The field accepts plain text, [Metadata Tags](/user-guide/metadata-tags), or both.
 
 ## Parameters

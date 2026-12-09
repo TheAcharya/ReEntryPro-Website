@@ -4,6 +4,11 @@ icon: octicons/compose-24
 ---
 # Find & Replace
 
+![Find & Replace](/assets/rp-operations-01.png)
+/// caption
+Find & Replace
+///
+
 Find a piece of text in the current name and replace it. The replacement field accepts plain text, [Metadata Tags](/user-guide/metadata-tags), or both.
 
 ## Parameters

@@ -4,19 +4,12 @@ icon: octicons/typography-24
 ---
 # Change Case
 
+![Change Case](/assets/rp-operations-07.png)
+/// caption
+Change Case
+///
+
 Change the letter case of the whole name.
-
-## Parameters
-
-| Option | Result |
-|--------|--------|
-| **UPPERCASE** | Every letter upper case |
-| **lowercase** | Every letter lower case <span class="md-badge">Default</span> |
-| **Title Case** | Capitalises the first letter of each word; leaves the rest of each word as it is |
-| **camelCase** | Words joined with an upper-case letter at each boundary; no spaces |
-| **snake_case** | Words joined with underscores; letters lower case |
-
-camelCase and snake_case run **per line** on multi-line captions and notes so each line is joined on its own.
 
 !!! info "Info"
     Change Case rewrites the **entire** Current Name (each caption line separately for camelCase/snake_case). For one word inside a longer name, use [Find & Replace](/user-guide/operations/find-replace) or [Regular Expression](/user-guide/operations/regular-expression).
@@ -25,16 +18,39 @@ camelCase and snake_case run **per line** on multi-line captions and notes so ea
 
 <hr>
 
-## Examples
+## Case Type
 
-### UPPERCASE and lowercase
+
+![Case Type](/assets/rp-operations-07-1.png)
+/// caption
+Case Type
+///
+
+| Option | Result |
+|--------|--------|
+| [UPPERCASE](#uppercase) | Every letter upper case |
+| [lowercase](#lowercase) | Every letter lower case <span class="md-badge">Default</span> |
+| [Title Case](#title-case) | Capitalises the first letter of each word; leaves the rest of each word as it is |
+| [camelCase](#camelcase) | Words joined with an upper-case letter at each boundary; no spaces |
+| [snake_case](#snake_case) | Words joined with underscores; letters lower case |
+
+camelCase and snake_case run **per line** on multi-line captions and notes so each line is joined on its own.
+
+### UPPERCASE
 
 Suppose the Current Name is `wide shot v2`. Choose **UPPERCASE**. The New Name becomes `WIDE SHOT V2`.
 
-Choose **lowercase** instead on a Current Name of `Wide Shot V2`, and the New Name becomes `wide shot v2`. Accented letters follow the same rules: `Café` becomes `CAFÉ` in UPPERCASE, and `CAFÉ` becomes `café` in lowercase.
+Accented letters follow the same rules: `Café` becomes `CAFÉ`.
 
 !!! info "Info"
     Digits and punctuation stay as they are — only letters change case. A full stop in the name is part of the title, not a file extension separator.
+
+### lowercase
+
+Suppose the Current Name is `Wide Shot V2`. Choose **lowercase**. The New Name becomes `wide shot v2`. Accented letters follow the same rules: `CAFÉ` becomes `café`.
+
+!!! info "Info"
+    **lowercase** is the <span class="md-badge">Default</span> Case Type. Put it above **Title Case** when you need a conventional title shape from an all-caps name — see [Title Case after lowercase](#title-case-after-lowercase).
 
 ### Title Case
 
@@ -45,7 +61,7 @@ Mid-word capitals are kept as they are. A Current Name of `WIDE SHOT` stays `WID
 !!! info "Info"
     Roll codes like `A001_C002` are treated as a single token — Title Case will not split them into `A001_ C002`. For forced lower roll codes, use **lowercase** instead.
 
-### Title Case after lowercase
+#### Title Case after lowercase
 
 Title Case keeps mid-word capitals, so all-caps words stay loud. To force a conventional title shape, put a **lowercase** card above **Title Case** in the stack. Suppose the Current Name is `BBC INTERVIEW`. After lowercase it is `bbc interview`; after Title Case it becomes `Bbc Interview`.
 
@@ -69,6 +85,10 @@ Mixed separators are normalised the same way: `Hello-World.Name` becomes `hello_
 
 !!! info "Info"
     snake_case can rewrite existing camelCase (`myClip` → `my_clip`) — run **lowercase** first if you need predictable word boundaries on messy source names.
+
+## Applies to and Only when
+
+Change Case obeys the same **Applies to** and **Only when** rules as other name cards. Examples below use different Case Types and Search short codes.
 
 ### Applies to: marker names only
 

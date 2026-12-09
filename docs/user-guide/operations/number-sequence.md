@@ -4,6 +4,11 @@ icon: octicons/number-24
 ---
 # Number Sequence
 
+![Number Sequence](/assets/rp-operations-08.png)
+/// caption
+Number Sequence
+///
+
 Add a running number before or after the name — padding, step, separator, order, and optional restart per project.
 
 ## Parameters

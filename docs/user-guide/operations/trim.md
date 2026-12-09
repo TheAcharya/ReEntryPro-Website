@@ -4,7 +4,26 @@ icon: octicons/mirror-24
 ---
 # Trim
 
+![Trim](/assets/rp-operations-03.png)
+/// caption
+Trim
+///
+
 Trim removes part of a name. Choose a **Trim type** on the card; the controls below it change to match.
+
+!!! info "Info"
+    A new Trim card starts on **Crop** <span class="md-badge">Default</span>. Reset restores defaults for the **current** type.
+
+!!! guide "[Using Trim](/in-action/using-trim.md/)"
+
+<hr>
+
+## Trim Type
+
+![Trim Type](/assets/rp-operations-03-1.png)
+/// caption
+Trim Type
+///
 
 | Type | Purpose |
 |------|---------|
@@ -14,14 +33,7 @@ Trim removes part of a name. Choose a **Trim type** on the card; the controls be
 | [First & Last Character](#first-last-character) | Drop a count of characters from the start, end, or both |
 | [Custom Characters](#custom-characters) | Strip a set of characters you specify |
 
-!!! info "Info"
-    A new Trim card starts on **Crop** <span class="md-badge">Default</span>. Reset restores defaults for the **current** type.
-
-!!! guide "[Using Trim](/in-action/using-trim.md/)"
-
-<hr>
-
-## Crop
+### Crop
 
 Crop looks for the **Text** in the name and cuts relative to the **first** place it is found. Matching is literal (not a regular expression) and ignores letter case unless you turn **Case sensitive** on.
 
@@ -30,7 +42,7 @@ Crop looks for the **Text** in the name and cuts relative to the **first** place
 | **Before** | Everything in front of the text. The text and everything after it are removed. <span class="md-badge">Default</span> |
 | **After** | Everything up to and including the text. What follows is removed. |
 
-### Before the match
+#### Before the match
 
 Suppose the Current Name is `Interview_BACKUP_v3`. Choose **Crop**, set **Text** to `_BACKUP`, and leave **Position** on **Before**. Everything from `_BACKUP` onwards is removed, so the New Name is `Interview`.
 
@@ -39,7 +51,7 @@ The cut uses the first match only. If the Current Name is `Take_FINAL_v2` and **
 !!! info "Info"
     Crop always uses the **first** occurrence of the text, unlike [Find & Replace](/user-guide/operations/find-replace), which can also use the last or every occurrence. For a trailing segment, try **After** with a unique anchor or use **Character Range**.
 
-### After the match
+#### After the match
 
 Suppose the Current Name is `Interview_BACKUP_v3`. Choose **Crop**, set **Text** to `_BACKUP`, and set **Position** to **After**. The match and everything before it are kept, so the New Name is `Interview_BACKUP`.
 
@@ -48,14 +60,14 @@ If the Current Name is `Take_FINAL_v2`, **Text** is `_`, and **Position** is **A
 !!! info "Info"
     **After** keeps the matched text and everything before it, then drops the rest — so `Take_` can end with a delimiter. **Before** is the usual choice for stripping a suffix from the match onwards.
 
-### Text not found
+#### Text not found
 
 Suppose the Current Name is `Scene12`. Choose **Crop**, set **Text** to `x`, and leave **Position** on **Before**. The text is not in the name, so nothing is cut and the New Name stays `Scene12`.
 
 !!! info "Info"
     The cut never lands inside a character. If the text is missing, or the field is empty, the name is unchanged. Only letter case can be ignored — `e` never matches `é`.
 
-## Spaces
+### Spaces
 
 | Position | Effect |
 |----------|--------|
@@ -66,7 +78,7 @@ Suppose the Current Name is `Scene12`. Choose **Crop**, set **Text** to `x`, and
 
 Spaces and Custom Characters also run **per line** on multi-line captions and notes (line breaks stay). The ends of the whole name are trimmed first when Position is not All. Tabs, returns, and other whitespace count as spaces for this type.
 
-### Ends only
+#### Ends only
 
 Suppose the Current Name is `  Wide Shot  ` (spaces at both ends). Choose **Spaces** and leave **Position** on Both. Only the ends are cleaned, so the New Name is `Wide Shot`.
 
@@ -75,7 +87,7 @@ Spaces in the middle are kept. For a Current Name of `  A  B  `, Position Both y
 !!! info "Info"
     **Spaces** runs per line on multi-line captions and notes; line breaks stay. Tabs and other whitespace count as spaces for this type.
 
-### Everywhere
+#### Everywhere
 
 Suppose the Current Name is `  Wide Shot  `. Choose **Spaces** and set **Position** to All. Every space is removed, so the New Name is `WideShot`.
 
@@ -84,7 +96,7 @@ The same setting turns `Marker 1` into `Marker1`, and `Take 1 - Final_v2.mov` in
 !!! info "Info"
     Position **All** is aggressive on titles that rely on spaces — pair with [Prefix](/user-guide/operations/prefix) or a later [Find & Replace](/user-guide/operations/find-replace) if you only wanted to tidy ends.
 
-## Character Range
+### Character Range
 
 Removes the characters from **From** through **To**, both included. Positions run from **-250** to **250**.
 
@@ -97,7 +109,7 @@ The arrows move one character and stop at the ends. Typing a number can switch e
 !!! info "Info"
     Always check the New Name preview when From and To count from different ends — some combinations remove nothing. On a short name, a range such as `3` to `-2` can leave the name unchanged rather than cutting the wrong half.
 
-### From the start
+#### From the start
 
 Suppose the Current Name is `ABCDEF`. Choose **Character Range**, set **From** to `1` and **To** to `2`. The first two characters are removed, so the New Name is `CDEF`.
 
@@ -106,20 +118,20 @@ For a Current Name of `XX_Wide_YY`, From `1` and To `3` remove `XX_`, so the New
 !!! info "Info"
     **From** and **To** are inclusive. Position `1` is the first character; `-1` is the last. Always confirm the New Name preview when mixing positive and negative ends.
 
-### From the end
+#### From the end
 
 Suppose the Current Name is `ABCDEF`. Choose **Character Range**, set **From** to `-2` and **To** to `-1`. The last two characters are removed, so the New Name is `ABCD`.
 
 !!! info "Info"
     Dropping fixed counts from the end is often faster with **First & Last Character** **Last** — Character Range helps when the cut is not “N from an end”.
 
-### Outside or empty range
+#### Outside or empty range
 
 Suppose the Current Name is `ABC`. Choose **Character Range** with **From** `3` and **To** `-2`. On this short name the mixed ends do not form a removable span, so the New Name stays `ABC`.
 
 If the Current Name is `AB` and you set From `8` and To `11`, the range lies wholly outside the name, so nothing is removed. Always confirm the New Name column before you Apply.
 
-## First & Last Character
+### First & Last Character
 
 Removes a **count** of characters from the start, the end, or both.
 
@@ -131,7 +143,7 @@ Removes a **count** of characters from the start, the end, or both.
 
 Each emoji or letter counts as one character. **Count** runs from `1` to `250`.
 
-### Drop from the start
+#### Drop from the start
 
 Suppose the Current Name is `xxWideShotyy`. Choose **First & Last Character**, set **Count** to `2`, and leave **Position** on First. The first two characters are dropped, so the New Name is `WideShotyy`.
 
@@ -140,30 +152,30 @@ For a Current Name of `Scene 01` with Count `2` and Position First, the New Name
 !!! info "Info"
     Emoji and combining marks count as one character each — same rules as **Character Range**.
 
-### Drop from the end
+#### Drop from the end
 
 Suppose the Current Name is `xxWideShotyy`. Choose **First & Last Character**, set **Count** to `2`, and set **Position** to Last. The last two characters are dropped, so the New Name is `xxWideShot`.
 
 Emoji count as one character. For a Current Name of `Take 🎬` with Count `1` and Position Last, the New Name is `Take ` (the trailing space remains).
 
-### Drop from both ends
+#### Drop from both ends
 
 Suppose the Current Name is `xxWideShotyy`. Choose **First & Last Character**, set **Count** to `2`, and set **Position** to Both. Two characters leave each end, so the New Name is `WideShot`.
 
 !!! info "Info"
     **Both** removes **Count** from the start and again from the end — not “everything between two indices”. To peel only the front, as in `__Wide__TEMP` → `Wide__TEMP`, use **First** (see the **Only when** example in this page’s filtering section).
 
-## Custom Characters
+### Custom Characters
 
 Provide a character set (empty means space) and choose where to strip those characters: First, Last, Both <span class="md-badge">Default</span>, or All.
 
-### Ends of a set
+#### Ends of a set
 
 Suppose the Current Name is `__Wide__Shot__`. Choose **Custom Characters**, set **Custom Characters** to `_`, and leave **Position** on Both. Underscores only leave the ends, so the New Name is `Wide__Shot`.
 
 For a Current Name of `roll__-` with character set `_-` and Position Last, trailing underscores and hyphens are stripped, so the New Name is `roll`. For `..Take..` with `.` and Position Both, the New Name is `Take`.
 
-### Everywhere in the set
+#### Everywhere in the set
 
 Suppose the Current Name is `__Wide__Shot__`. Choose **Custom Characters**, set **Custom Characters** to `_`, and set **Position** to All. Every underscore is removed, so the New Name is `WideShot`.
 
@@ -172,7 +184,7 @@ The same idea turns `***Cue***` with `*` and All into `Cue`, and `A_B-C__D` with
 !!! info "Info"
     Characters in the set are stripped one at a time per position rule — **All** on `_-` removes every underscore and hyphen, not “runs” as a unit.
 
-### Empty set means space
+#### Empty set means space
 
 Suppose the Current Name is `  Title  `. Choose **Custom Characters**, leave **Custom Characters** empty (which means space), and leave **Position** on Both. Leading and trailing spaces are removed, so the New Name is `Title`.
 

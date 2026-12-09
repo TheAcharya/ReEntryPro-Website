@@ -4,26 +4,30 @@ icon: octicons/file-code-24
 ---
 # From List
 
+![From List](/assets/rp-operations-10.png)
+/// caption
+From List
+///
+
 Rename rows from a list you type, paste, or **Import…** — one name per line, old → new pairs, or a CSV from [Export Current Names](/user-guide/main-window/#export-current-names).
 
 Values are always **literal**. They are never [Metadata Tags](/user-guide/metadata-tags), and they are kept exactly (only spaces around an arrow are dropped).
 
-## Parameters
+## List
 
-| Field | What it does |
-|-------|----------------|
-| **List** | How the names are read: Automatic <span class="md-badge">Default</span>, In Order, Pairs (Old → New), or Exported Current Names |
-| **Names** | The names — typed, pasted, or read in with **Import…** from a `.csv`, `.tsv`, or `.txt` file. **Clear** empties it |
-| **Order** | [File Order](/user-guide/operations/number-sequence/#file-order-vs-timeline-order) <span class="md-badge">Default</span> or Timeline Order — In Order only |
-| **Restart for each project** | Off <span class="md-badge">Default</span>. In Order only — count each project on its own, like Number Sequence |
-| **Case sensitive** | Off <span class="md-badge">Default</span>. Pairs only — when on, old names must match letter case |
+![List](/assets/rp-operations-10-1.png)
+/// caption
+List
+///
 
-!!! info "Info"
-    List values are always literal — never [Metadata Tags](/user-guide/metadata-tags). For tag-driven patterns use [Rename To](/user-guide/operations/rename-to) or [Number Sequence](/user-guide/operations/number-sequence) instead.
+How the names are read:
 
-A status line under the names says what was read and how many rows it renames now. It turns orange when some lines cannot be used, repeat an earlier old name, or no longer match their row's current name.
-
-## Modes
+| Option | Meaning |
+|--------|---------|
+| **Automatic** | Chooses from the text <span class="md-badge">Default</span> |
+| **In Order** | One new name per line, in File or Timeline Order |
+| **Pairs (Old → New)** | Old name and new name on each line |
+| **Exported Current Names** | CSV from File › Export Current Names… |
 
 ### Automatic
 
@@ -43,6 +47,20 @@ Use the CSV from File › Export Current Names…. Each line is matched to the e
 
 !!! info "Info"
     Edit only the **New Name** column in the spreadsheet. Changing Current Name or ID breaks the match.
+
+## Parameters
+
+| Field | What it does |
+|-------|----------------|
+| **Names** | The names — typed, pasted, or read in with **Import…** from a `.csv`, `.tsv`, or `.txt` file. **Clear** empties it |
+| **Order** | [File Order](/user-guide/operations/number-sequence/#file-order-vs-timeline-order) <span class="md-badge">Default</span> or Timeline Order — In Order only |
+| **Restart for each project** | Off <span class="md-badge">Default</span>. In Order only — count each project on its own, like Number Sequence |
+| **Case sensitive** | Off <span class="md-badge">Default</span>. Pairs only — when on, old names must match letter case |
+
+!!! info "Info"
+    List values are always literal — never [Metadata Tags](/user-guide/metadata-tags). For tag-driven patterns use [Rename To](/user-guide/operations/rename-to) or [Number Sequence](/user-guide/operations/number-sequence) instead.
+
+A status line under the names says what was read and how many rows it renames now. It turns orange when some lines cannot be used, repeat an earlier old name, or no longer match their row's current name.
 
 ## When to use it
 

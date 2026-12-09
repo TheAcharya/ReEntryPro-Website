@@ -4,28 +4,50 @@ icon: octicons/bookmark-24
 ---
 # Marker Type
 
+![Marker Type](/assets/rp-operations-09.png)
+/// caption
+Marker Type
+///
+
 Change a marker's **type** in Final Cut Pro — Standard, To Do, Completed, or Chapter — without changing its name. Marker notes and every other kind of row are left alone.
 
-## Parameters
+## From
 
-| Field | What it does |
-|-------|----------------|
-| **From** | Which markers this card touches: Any Type <span class="md-badge">Default</span>, Standard, To Do, Completed, or Chapter |
-| **To** | The type they become: Standard, To Do, Completed <span class="md-badge">Default</span>, or Chapter |
+![From(/assets/rp-operations-01.png)
+/// caption
+From
+///
+
+Which markers this card touches:
+
+| Option | Meaning |
+|--------|---------|
+| **Any Type** | Every included editable marker <span class="md-badge">Default</span> |
+| **Standard** | Ordinary markers only |
+| **To Do** | Incomplete to-do markers only |
+| **Completed** | Completed to-do markers only |
+| **Chapter** | Chapter markers only |
+
+## To
+
+![To(/assets/rp-operations-02.png)
+/// caption
+To
+///
+
+The type those markers become:
+
+| Option | Meaning |
+|--------|---------|
+| **Standard** | Ordinary marker |
+| **To Do** | Incomplete to-do marker |
+| **Completed** | Completed to-do marker <span class="md-badge">Default</span> |
+| **Chapter** | Chapter marker |
 
 Cards run in stack order, so a later Marker Type card sees an earlier card's result.
 
 !!! info "Info"
     Marker Type has no [Applies to](/user-guide/operations/#applies-to) field — only marker rows can change type. Narrow with Search (`kd:marker`, `mk:todo`), the kind filter, selection, or [Only when](/user-guide/operations/#only-when) on the card.
-
-## Marker types
-
-| Type | Meaning in Final Cut Pro |
-|------|---------------------------|
-| **Standard** | Ordinary marker |
-| **To Do** | Incomplete to-do marker |
-| **Completed** | Completed to-do marker |
-| **Chapter** | Chapter marker |
 
 !!! guide "[Using Marker Type](/in-action/using-marker-type.md/)"
 

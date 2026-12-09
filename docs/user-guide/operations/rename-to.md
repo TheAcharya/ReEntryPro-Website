@@ -4,6 +4,11 @@ icon: octicons/pencil-24
 ---
 # Rename To
 
+![Rename To](/assets/rp-operations-06.png)
+/// caption
+Rename To
+///
+
 Build the **whole** new name from text and [Metadata Tags](/user-guide/metadata-tags). The card starts as `Name` <span class="md-badge">Default</span> — the name as the cards above left it — so you can extend it or replace it entirely.
 
 ## Parameters

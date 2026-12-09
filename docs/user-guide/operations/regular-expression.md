@@ -4,6 +4,11 @@ icon: octicons/codescan-24
 ---
 # Regular Expression
 
+![Regular Expression](/assets/rp-operations-02.png)
+/// caption
+Regular Expression
+///
+
 Match names with a regular expression and rewrite the match. Captures use `$1`, `$2`, and so on — not `\1`.
 
 ## Parameters
