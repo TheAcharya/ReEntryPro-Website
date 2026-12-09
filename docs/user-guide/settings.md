@@ -4,7 +4,7 @@ icon: octicons/gear-24
 ---
 # Settings
 
-![Operations Settings](/assets/ds-general-settings.png)
+![Operations Settings](/assets/rp-operations-settings.png)
 /// caption
 Operations Settings
 ///

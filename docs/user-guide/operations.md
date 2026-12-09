@@ -63,6 +63,11 @@ A row outside a card's scope passes through that card unchanged. A Number Sequen
 
 ## Only when
 
+![Only when](/assets/rp-main-02.png)
+/// caption
+Only when
+///
+
 Every card — including Marker Type — has an **Only when** field under Applies to. It holds a [Search](/user-guide/search) query that a row must match for **this card** to change it. Empty means every row the card already reaches.
 
 Useful codes (same syntax as Search): `mk:chapter`, `mk:todo`, `sc:*`, `-sc:*`, `nm:temp|tmp`, `kd:marker -mk:chapter`, `cl:A001_C002`, `pj:Scene 13`, `st:empty`, `rl:dialogue`.

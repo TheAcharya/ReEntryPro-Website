@@ -4,6 +4,11 @@ icon: octicons/search-24
 ---
 # Search
 
+![Search](/assets/rp-main-04.png)
+/// caption
+Search
+///
+
 The search field above the item list narrows which rows you see — and therefore which rows the [operation stack](/user-guide/operations) can rename. Press the `i` button in the field for a compact cheat sheet inside the app.
 
 !!! info "Info"

@@ -4,6 +4,11 @@ icon: octicons/tag-24
 ---
 # Metadata Tags
 
+![Metadata Tags](/assets/rp-main-03.png)
+/// caption
+Metadata Tags
+///
+
 Several operation cards let you mix ordinary text with **Metadata Tags** such as `Clip Name` or `Name`. They appear in:
 
 - [Find & Replace](/user-guide/operations/find-replace) — the replacement field
