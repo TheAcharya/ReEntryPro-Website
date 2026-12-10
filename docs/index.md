@@ -16,16 +16,16 @@ The shot list database creation application crafted for [Final Cut Pro](https://
 
 ## Core Features
 
-- Create a Shot List Database for Notion from Final Cut Pro still-image timelines.
-- Built for pre-cut stills timelines on the primary timeline.
-- Extract as Notion or CSV, with upload to Notion when you choose a Database Profile.
-- Notion Queue for extract first, batch upload later.
-- Scene Number and Folder Format controls, plus a quick Scene Number badge on Extract.
-- Drag and drop `.fcpxml` / `.fcpxmld` files, or timelines from Final Cut Pro.
-- Each extract is saved to a uniquely named folder in your Export Folder.
-- Written in Apple Swift language and SwiftUI framework.
-- No hidden costs, no subscriptions, no in-app purchases.
-- Available on the Mac App Store.
+- Create a Shot List Database for Notion from Final Cut Pro still-image timelines
+- Built for pre-cut stills timelines on the primary timeline
+- Extract as Notion or CSV, with upload to Notion when you choose a Database Profile
+- Notion Queue for extract first, batch upload later
+- Scene Number and Folder Format controls, plus a quick Scene Number badge on Extract
+- Drag and drop `.fcpxml` / `.fcpxmld` files, or timelines from Final Cut Pro
+- Each extract is saved to a uniquely named folder in your Export Folder
+- Written in Apple Swift language and SwiftUI framework
+- No hidden costs, no subscriptions, no in-app purchases
+- Available on the Mac App Store
 
 ## Available Operations
 
