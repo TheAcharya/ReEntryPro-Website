@@ -61,6 +61,13 @@ The shot list database creation application crafted for [Final Cut Pro](https://
     Your browser does not support the video tag.
     </video>
 
+??? video "Using Regular Expression"
+
+    <video class="docs-videojs" controls playsinline preload="auto" width="1920">
+      <source src="/assets/rp-in-action-using-regular-expression.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+    </video>
+
 ## Screenshot
 
 ![](/assets/rp-main.png)
