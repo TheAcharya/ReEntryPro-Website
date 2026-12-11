@@ -5,7 +5,7 @@
   var APP = {
     url: "https://tech.theacharya.co",
     name: "ReEntry Pro",
-    price: "USD $59.99",
+    price: "USD $18.99",
   }
 
   /* fontawesome/brands/apple (Zensical icon pack) */
