@@ -4,11 +4,11 @@ icon: octicons/video-24
 social:
   cards_layout: branded-image
   cards_layout_options:
-    background_image: docs/assets/content-rp-fcp.png
+    background_image: docs/assets/content-banner-rp-fcp.png
 ---
 # Using Prefix
 
-![](/assets/content-rp-fcp.png)
+![](/assets/content-banner-rp-fcp.png)
 /// caption
 ///
 
