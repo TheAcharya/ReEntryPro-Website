@@ -1,7 +1,7 @@
 ---
 title: "Welcome"
 icon: octicons/home-24
-description: "Shot Data creates a Shot List Notion Database from Final Cut Pro still-image timelines."
+description: "ReEntry Pro allows users to batch rename markers, clips, and metadata from Final Cut Pro."
 ---
 
 # Shot Data
@@ -12,17 +12,17 @@ description: "Shot Data creates a Shot List Notion Database from Final Cut Pro s
 /// caption
 ///
 
-The shot list database creation application crafted for [Final Cut Pro](https://www.apple.com/final-cut-pro/). It serves as a native macOS frontend for storytellers who pre-cut a project as a stills timeline, turning that intention into ordered PNG stills and a shot list designed for [Notion](https://www.notion.com) Database before cameras roll, powered by [OpenFCPXMLKit](https://github.com/TheAcharya/OpenFCPXMLKit), a free and open-source, experimental FCPXML parsing engine.
+The advanced batch renaming application crafted for [Final Cut Pro](https://www.apple.com/final-cut-pro/). It serves as a native macOS frontend for users and post-production teams who need to rename markers, clips, captions, and metadata across timelines and libraries with stackable operations and live previews, powered by [OpenFCPXMLKit](https://github.com/TheAcharya/OpenFCPXMLKit), a free and open-source, experimental FCPXML parsing engine.
 
 ## Core Features
 
-- Create a Shot List Database for Notion from Final Cut Pro still-image timelines
-- Built for pre-cut stills timelines on the primary timeline
-- Extract as Notion or CSV, with upload to Notion when you choose a Database Profile
-- Notion Queue for extract first, batch upload later
-- Scene Number and Folder Format controls, plus a quick Scene Number badge on Extract
-- Drag and drop `.fcpxml` / `.fcpxmld` files, or timelines from Final Cut Pro
-- Each extract is saved to a uniquely named folder in your Export Folder
+- Batch rename markers, clips, captions, and metadata from Final Cut Pro timelines and libraries
+- Mix and stack any of 10 rename operations in any order, with live before-and-after previews
+- Save and Load reusable operation stacks for repeatable workflows across projects
+- Target exact items with Applies to, Only when, and metadata-aware Search short codes
+- Build dynamic names with Metadata Tags in Rename To, Prefix, and Suffix
+- Drag and drop `.fcpxml` / `.fcpxmld` files, or drag timelines and libraries directly from Final Cut Pro
+- Lossless saving: your original file is never touched, and every save goes to a fresh copy for Final Cut Pro
 - Written in Apple Swift language and SwiftUI framework
 - No hidden costs, no subscriptions, no in-app purchases
 - Available on the Mac App Store
@@ -154,12 +154,12 @@ Internet connection is necessary for Notion upload
 
 ## Use Cases
 
-- Pre-cut shot lists from storyboard stills
-- Shot List Database before the shoot
-- Director and cinematographer shooting-sequence visualisation
-- Scene-locked stills timelines in Final Cut Pro
-- Sound-locked timelines for picture and audio alignment before the shoot
-- Collaborative Notion databases for locked pre-shoot intention
+- Standardising clip, compound clip, and project names across a Final Cut Pro library
+- Cleaning up and renumbering markers for VFX, colour, and sound handoffs
+- Converting marker types in bulk, such as To Do to Completed or Standard to Chapter
+- Batch editing and formatting captions across roles and languages
+- Applying naming conventions from external CSV or text lists
+- Building consistent names from scene, take, camera, and reel metadata
 
 ## Support
 
