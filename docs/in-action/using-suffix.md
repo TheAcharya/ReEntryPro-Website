@@ -27,7 +27,7 @@ social:
 ## Final Cut Pro to Shot List
 
 <video class="docs-videojs" controls playsinline preload="auto" width="1920">
-  <source src="/assets/rp-in-action-using-find-replace.mp4" type="video/mp4">
+  <source src="/assets/rp-in-action-using-suffix.mp4" type="video/mp4">
 Your browser does not support the video tag.
 </video>
 
