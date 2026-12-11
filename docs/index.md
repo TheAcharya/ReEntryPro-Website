@@ -4,7 +4,9 @@ icon: octicons/home-24
 description: "ReEntry Pro allows users to batch rename markers, clips, and metadata from Final Cut Pro."
 ---
 
-# Shot Data
+# ReEntry Pro
+
+ReEntry Pro allows users to batch rename markers, clips, and metadata from Final Cut Pro.
 
 !!! download "[Available on the Mac App Store for USD $9.99.](https://apps.apple.com/app/shot-data/id6746703981)"
 
