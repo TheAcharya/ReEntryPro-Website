@@ -18,7 +18,7 @@ social:
 2. Bring in a timeline or a library, in any of these ways:
     - Drag a project or a library out of Final Cut Pro onto the **ReEntry Pro** window.
     - Drop a `.fcpxml` or `.fcpxmld` file onto the window.
-    - Choose File › Open XML… (++cmd+o++).
+    - Choose `File` → `Open XML…` (++cmd+o++).
 3. The list shows every item **ReEntry Pro** can rename, all ticked. Untick any row you want to leave alone.
 
 !!! info "Info"
@@ -39,7 +39,7 @@ Your browser does not support the video tag.
 
 1. Bring in a library, so the projects come with their event.
 2. Press ++cmd+3++ to show only Projects.
-3. Choose Suffix from the card's menu.
+3. Choose `Suffix` from the card's menu.
 4. In Suffix, type `-`, then press + and choose Event.
 5. Check the New Name column, then save or send the names, as described in [Save or Send](#save-or-send).
 
@@ -72,7 +72,7 @@ Your browser does not support the video tag.
 
 ### Mark sound effects
 
-1. Choose Applies to Clips.
+1. Choose Applies to `Clips`.
 2. In Only when, type `kd:audio`.
 3. In Suffix, type `_SFX`.
 
@@ -84,11 +84,11 @@ Your browser does not support the video tag.
 ### Tick off to-dos and complete them
 
 1. On the Suffix card, type `␣✓` and set Only when to `mk:todo`.
-2. Press Add Operation, choose Marker Type, and set From To Do and To Completed.
+2. Press `Add Operation`, choose Marker Type, and set From `To Do` and To `Completed`.
 
 | Type | Current Name | New Name |
 |------|--------------|----------|
-| To Do | `Fix colour` | `Fix colour ✓` · To Do → Completed |
+| To Do | `Fix colour` | `Fix colour ✓` · `To Do → Completed` |
 | Chapter | `Part 1` | `Part 1` |
 
 One Apply changes both the name and the marker type.
@@ -99,7 +99,7 @@ When the New Name column looks right, choose how to keep the names:
 
 | Button | Shortcut | What it does |
 |--------|----------|--------------|
-| Apply | ++cmd+s++ | Changes the names inside **ReEntry Pro**. Nothing is written yet, and Edit › Undo Rename takes it back |
+| Apply | ++cmd+s++ | Changes the names inside **ReEntry Pro**. Nothing is written yet, and `Edit` → `Undo Rename` takes it back |
 | Send to Final Cut Pro | ++option+cmd+s++ | Writes a renamed copy and opens it in Final Cut Pro, which asks which library to import it into |
 | Save | ++shift+cmd+s++ | Writes a new `.fcpxmld` or `.fcpxml` file |
 

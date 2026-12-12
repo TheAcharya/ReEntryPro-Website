@@ -9,7 +9,7 @@ icon: octicons/gear-24
 Operations Settings
 ///
 
-Open ReEntry Pro › Settings… (++cmd+,++). **ReEntry Pro** Settings has two tabs: Operations and Notifications. Each tab includes a `?` help button.
+Open `ReEntry Pro` → `Settings…` (++cmd+,++). **ReEntry Pro** Settings has two tabs: Operations and Notifications. Each tab includes a `?` help button.
 
 ## Operations
 
@@ -53,7 +53,7 @@ When enabled, a macOS banner appears after a successful [Send to Final Cut Pro](
 macOS Notification Settings
 ///
 
-Select Open macOS Notification Settings to manage banners for **ReEntry Pro** in System Settings.
+Select the `Open macOS Notification Settings` button to open macOS Notification Settings. Navigate to **ReEntry Pro** to manage notification settings.
 
 !!! info "Info"
     If macOS has blocked notifications, turn them on for **ReEntry Pro** in System Settings. **ReEntry Pro** appears there after you allow notifications the first time.

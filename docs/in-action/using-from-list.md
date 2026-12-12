@@ -18,7 +18,7 @@ social:
 2. Bring in a timeline or a library, in any of these ways:
     - Drag a project or a library out of Final Cut Pro onto the **ReEntry Pro** window.
     - Drop a `.fcpxml` or `.fcpxmld` file onto the window.
-    - Choose File › Open XML… (++cmd+o++).
+    - Choose `File` → `Open XML…` (++cmd+o++).
 3. The list shows every item **ReEntry Pro** can rename, all ticked. Untick any row you want to leave alone.
 
 !!! info "Info"
@@ -38,7 +38,7 @@ Your browser does not support the video tag.
 ### Paste a list of new names
 
 1. Press ++cmd+1++ to show only Marker Names.
-2. Choose From List from the card's menu.
+2. Choose `From List` from the card's menu.
 3. Type or paste the new names in Names, one per line, in the order the rows are listed.
 4. Check the status line under the list: it says how the list was read and how many rows it renames.
 5. Check the New Name column, then save or send the names, as described in [Save or Send](#save-or-send).
@@ -67,9 +67,9 @@ Every row with that exact name is renamed.
 
 ### Round trip through a spreadsheet
 
-1. Choose File › Export Current Names… (++option+shift+cmd+e++) and save the CSV.
+1. Choose `File` → `Export Current Names…` (++option+shift+cmd+e++) and save the CSV.
 2. Open it in Numbers or Excel, and edit only the New Name column.
-3. On a From List card, choose Import… and pick the file.
+3. On a From List card, choose `Import…` and pick the file.
 
 | Current Name | New Name in the sheet | Result |
 |--------------|-----------------------|--------|
@@ -80,8 +80,8 @@ Each line matches its row by an ID, so rows with the same name can get different
 
 ### Number dialogue captions in play order
 
-1. Choose Applies to Captions, and set Only when to `rl:dialogue`.
-2. Set List to In Order and Order to Timeline Order.
+1. Choose Applies to `Captions`, and set Only when to `rl:dialogue`.
+2. Set List to `In Order` and Order to `Timeline Order`.
 3. In Names, type `DX-01`, `DX-02`, one per line.
 
 | Row | Plays at | New Name |
@@ -106,7 +106,7 @@ When the New Name column looks right, choose how to keep the names:
 
 | Button | Shortcut | What it does |
 |--------|----------|--------------|
-| Apply | ++cmd+s++ | Changes the names inside **ReEntry Pro**. Nothing is written yet, and Edit › Undo Rename takes it back |
+| Apply | ++cmd+s++ | Changes the names inside **ReEntry Pro**. Nothing is written yet, and `Edit` → `Undo Rename` takes it back |
 | Send to Final Cut Pro | ++option+cmd+s++ | Writes a renamed copy and opens it in Final Cut Pro, which asks which library to import it into |
 | Save | ++shift+cmd+s++ | Writes a new `.fcpxmld` or `.fcpxml` file |
 

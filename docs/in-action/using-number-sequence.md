@@ -18,7 +18,7 @@ social:
 2. Bring in a timeline or a library, in any of these ways:
     - Drag a project or a library out of Final Cut Pro onto the **ReEntry Pro** window.
     - Drop a `.fcpxml` or `.fcpxmld` file onto the window.
-    - Choose File › Open XML… (++cmd+o++).
+    - Choose `File` → `Open XML…` (++cmd+o++).
 3. The list shows every item **ReEntry Pro** can rename, all ticked. Untick any row you want to leave alone.
 
 !!! info "Info"
@@ -38,7 +38,7 @@ Your browser does not support the video tag.
 ### Number markers in the order they play
 
 1. Press ++cmd+1++ to show only Marker Names.
-2. Choose Number Sequence from the card's menu. Use original names is on, so each marker keeps its name and gains a number.
+2. Choose `Number Sequence` from the card's menu. `Use original names` is on, so each marker keeps its name and gains a number.
 3. In Order, choose Timeline Order.
 4. Check the New Name column, then save or send the names, as described in [Save or Send](#save-or-send).
 
@@ -54,7 +54,7 @@ Your browser does not support the video tag.
 
 ### One base name for every row
 
-1. Turn off Use original names.
+1. Turn off `Use original names`.
 2. In Base name, type `Shot`.
 3. In Location, choose Before name.
 
@@ -66,7 +66,7 @@ Your browser does not support the video tag.
 ### Leave room between numbers
 
 1. Set Starting number to `10`, Step to `10`, and Number of digits to `3`.
-2. Choose Separator Hyphen (-).
+2. Choose Separator `Hyphen (-)`.
 
 | Current Name | New Name |
 |--------------|----------|
@@ -76,7 +76,7 @@ Your browser does not support the video tag.
 
 ### Start again in each project
 
-1. Turn on Restart for each project.
+1. Turn on `Restart for each project`.
 
 | Project | Current Name | New Name |
 |---------|--------------|----------|
@@ -87,7 +87,7 @@ Your browser does not support the video tag.
 ### Number only To Do markers
 
 1. Set Only when to `mk:todo`.
-2. Choose Separator Underscore (_).
+2. Choose Separator `Underscore (_)`.
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -103,7 +103,7 @@ When the New Name column looks right, choose how to keep the names:
 
 | Button | Shortcut | What it does |
 |--------|----------|--------------|
-| Apply | ++cmd+s++ | Changes the names inside **ReEntry Pro**. Nothing is written yet, and Edit › Undo Rename takes it back |
+| Apply | ++cmd+s++ | Changes the names inside **ReEntry Pro**. Nothing is written yet, and `Edit` → `Undo Rename` takes it back |
 | Send to Final Cut Pro | ++option+cmd+s++ | Writes a renamed copy and opens it in Final Cut Pro, which asks which library to import it into |
 | Save | ++shift+cmd+s++ | Writes a new `.fcpxmld` or `.fcpxml` file |
 

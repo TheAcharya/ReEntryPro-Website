@@ -18,7 +18,7 @@ social:
 2. Bring in a timeline or a library, in any of these ways:
     - Drag a project or a library out of Final Cut Pro onto the **ReEntry Pro** window.
     - Drop a `.fcpxml` or `.fcpxmld` file onto the window.
-    - Choose File › Open XML… (++cmd+o++).
+    - Choose `File` → `Open XML…` (++cmd+o++).
 3. The list shows every item **ReEntry Pro** can rename, all ticked. Untick any row you want to leave alone.
 
 !!! info "Info"
@@ -38,9 +38,9 @@ Your browser does not support the video tag.
 ### Complete every To Do
 
 1. Press ++cmd+1++ to show only Marker Names.
-2. Choose Marker Type from the card's menu.
-3. Set From to To Do and To to Completed.
-4. Check the New Name column: each change shows as a green To Do → Completed line under the name.
+2. Choose `Marker Type` from the card's menu.
+3. Set From to `To Do` and To to `Completed`.
+4. Check the New Name column: each change shows as a green `To Do → Completed` line under the name.
 5. Save or send, as described in [Save or Send](#save-or-send).
 
 | Type | Current Name | New type |
@@ -55,7 +55,7 @@ Your browser does not support the video tag.
 
 ### Promote Standard markers to chapters
 
-1. Set From to Standard and To to Chapter.
+1. Set From to `Standard` and To to `Chapter`.
 
 | Type | New type |
 |------|----------|
@@ -65,16 +65,16 @@ Your browser does not support the video tag.
 ### Rename and change type in one Apply
 
 1. On the first card, choose Suffix and type `␣✓`.
-2. Press Add Operation, choose Marker Type, and set From To Do and To Completed.
+2. Press `Add Operation`, choose Marker Type, and set From `To Do` and To `Completed`.
 
 | Type | Current Name | New Name |
 |------|--------------|----------|
-| To Do | `Fix colour` | `Fix colour ✓` · To Do → Completed |
+| To Do | `Fix colour` | `Fix colour ✓` · `To Do → Completed` |
 
 ### Complete the to-dos on one clip
 
 1. Set Only when to `cl:Broll_01`.
-2. Set From to To Do and To to Completed.
+2. Set From to `To Do` and To to `Completed`.
 
 | Clip | Type | New type |
 |------|------|----------|
@@ -83,8 +83,8 @@ Your browser does not support the video tag.
 
 ### Two type changes in a row
 
-1. On the first card, set From To Do and To Completed.
-2. Press Add Operation, choose Marker Type, and set From Completed and To Chapter.
+1. On the first card, set From `To Do` and To `Completed`.
+2. Press `Add Operation`, choose Marker Type, and set From `Completed` and To `Chapter`.
 
 | Type | After card 1 | New type |
 |------|--------------|----------|
@@ -98,7 +98,7 @@ When the New Name column looks right, choose how to keep the names:
 
 | Button | Shortcut | What it does |
 |--------|----------|--------------|
-| Apply | ++cmd+s++ | Changes the names inside **ReEntry Pro**. Nothing is written yet, and Edit › Undo Rename takes it back |
+| Apply | ++cmd+s++ | Changes the names inside **ReEntry Pro**. Nothing is written yet, and `Edit` → `Undo Rename` takes it back |
 | Send to Final Cut Pro | ++option+cmd+s++ | Writes a renamed copy and opens it in Final Cut Pro, which asks which library to import it into |
 | Save | ++shift+cmd+s++ | Writes a new `.fcpxmld` or `.fcpxml` file |
 

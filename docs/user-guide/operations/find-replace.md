@@ -48,7 +48,7 @@ Off <span class="md-badge">Default</span>. When off, `take` also finds `Take` an
 Off <span class="md-badge">Default</span>. When on, each replacement copies the letter case of the text it replaces: replacing `cat` with `dog` turns `Cat` into `Dog` and `CAT` into `DOG`.
 
 !!! info "Info"
-    Match case only works while Case sensitive is off, because only then can one search find several letter cases. While Case sensitive is on, Match case is dimmed and the replacement is used exactly as typed.
+    Match case only works while `Case sensitive` is off, because only then can one search find several letter cases. While `Case sensitive` is on, `Match case` is dimmed and the replacement is used exactly as typed.
 
 ### Applies to
 
@@ -72,7 +72,7 @@ Find `TEMP` · Replace `FINAL`
 |--------------|----------|
 | `Scene12_Wide_TEMP` | `Scene12_Wide_FINAL` |
 
-Every match is replaced, because Occurrence is All.
+Every match is replaced, because Occurrence is `All`.
 
 #### Delete text
 
@@ -98,7 +98,7 @@ The full stop is matched as a full stop, not as "any character".
 
 #### First match only
 
-Find `take` · Replace `Take` · Occurrence First
+Find `take` · Replace `Take` · Occurrence `First`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -108,7 +108,7 @@ Only the leftmost match changes.
 
 #### Last match only
 
-Find `A` · Replace `X` · Occurrence Last
+Find `A` · Replace `X` · Occurrence `Last`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -120,17 +120,17 @@ Only the rightmost match changes. This is handy for a trailing take number.
 
 #### Case sensitive
 
-Find `a` · Replace `b` · Case sensitive on
+Find `a` · Replace `b` · `Case sensitive` on
 
 | Current Name | New Name |
 |--------------|----------|
 | `AAA` | `AAA` |
 
-With Case sensitive on, lower-case `a` does not find upper-case `A`, so nothing changes.
+With `Case sensitive` on, lower-case `a` does not find upper-case `A`, so nothing changes.
 
 #### Match case
 
-Find `cat` · Replace `dog` · Match case on
+Find `cat` · Replace `dog` · `Match case` on
 
 | Current Name | New Name |
 |--------------|----------|
@@ -140,7 +140,7 @@ Each match keeps its own letter case.
 
 #### Match case with Case sensitive on
 
-Find `cat` · Replace `dog` · Case sensitive on (Match case is dimmed)
+Find `cat` · Replace `dog` · `Case sensitive` on (`Match case` is dimmed)
 
 | Current Name | New Name |
 |--------------|----------|
@@ -200,7 +200,7 @@ Cards run from top to bottom, and Find & Replace sees the name the cards above i
 
 #### Captions only
 
-Applies to Captions · Find `TEMP` · Replace `FINAL`
+Applies to `Captions` · Find `TEMP` · Replace `FINAL`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -222,7 +222,7 @@ Codes separated by a space must all match.
 
 #### Names that look like temps
 
-Only when `nm:temp|tmp` · Find `temp` · Replace `final` · Match case on
+Only when `nm:temp|tmp` · Find `temp` · Replace `final` · `Match case` on
 
 | Current Name | New Name |
 |--------------|----------|
@@ -234,7 +234,7 @@ Only when `nm:temp|tmp` · Find `temp` · Replace `final` · Match case on
 
 #### Clips that have a scene
 
-Applies to Clips · Only when `sc:*` · Find `_` · Replace `-`
+Applies to `Clips` · Only when `sc:*` · Find `_` · Replace `-`
 
 | Row | Scene | Current Name | New Name |
 |-----|-------|--------------|----------|
@@ -245,7 +245,7 @@ Applies to Clips · Only when `sc:*` · Find `_` · Replace `-`
 
 #### The same name on different camera angles
 
-Applies to Clips · Only when `ev:Day 03 an:A` · Find `Wide` · Replace `Wide_CamA`
+Applies to `Clips` · Only when `ev:Day 03 an:A` · Find `Wide` · Replace `Wide_CamA`
 
 | Row | Camera Angle | Current Name | New Name |
 |-----|--------------|--------------|----------|
@@ -256,7 +256,7 @@ Only when tells apart rows that share a name, using their Info fields.
 
 #### Clips whose Notes mention a pickup
 
-Only when `nt:pickup` · Find `Cue` · Replace `Pickup cue` · Occurrence First
+Only when `nt:pickup` · Find `Cue` · Replace `Pickup cue` · Occurrence `First`
 
 | Row | Clip's Notes | Current Name | New Name |
 |-----|--------------|--------------|----------|

@@ -131,7 +131,7 @@ Pattern `clip` · Replace with `Shot`
 | Off | `Clip` | `Shot` |
 | On | `Clip` | `Clip` |
 
-With Case sensitive on, `clip` does not match `Clip`.
+With `Case sensitive` on, `clip` does not match `Clip`.
 
 ### Edge cases
 
@@ -171,7 +171,7 @@ This card works on the name the cards above it left.
 
 #### Marker names on one clip
 
-Applies to Marker Names · Only when `cl:A001_C002` · Pattern `_notes$` · Replace with empty
+Applies to `Marker Names` · Only when `cl:A001_C002` · Pattern `_notes$` · Replace with empty
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -204,7 +204,7 @@ Only when `rl:dialogue sc:13A` · Pattern `^13A_` · Replace with empty
 
 #### Extra spaces in English ITT captions
 
-Applies to Captions · Only when `lg:english cf:itt` · Pattern ` {2,}` (a space, then `{2,}`) · Replace with a single space
+Applies to `Captions` · Only when `lg:english cf:itt` · Pattern ` {2,}` (a space, then `{2,}`) · Replace with a single space
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -216,7 +216,7 @@ Applies to Captions · Only when `lg:english cf:itt` · Pattern ` {2,}` (a space
 
 #### One camera's takes
 
-Applies to Clips · Only when `cm:Alexa tk:2` · Pattern `_+$` · Replace with empty
+Applies to `Clips` · Only when `cm:Alexa tk:2` · Pattern `_+$` · Replace with empty
 
 | Row | Camera Name, Take | Current Name | New Name |
 |-----|-------------------|--------------|----------|
@@ -240,7 +240,7 @@ Only when `cn:TEMP` · Pattern `TEMP` · Replace with `FINAL`
 
 ## Ready-made patterns
 
-Copy a Pattern and its Replace with into the card, then check the New Name column before you Apply. Each pattern was checked in ReEntry Pro with Case sensitive off, unless it says otherwise.
+Copy a Pattern and its Replace with into the card, then check the New Name column before you Apply. Each pattern was checked in ReEntry Pro with `Case sensitive` off, unless it says otherwise.
 
 ### Remove
 
@@ -463,7 +463,7 @@ $1-$2-$3
 
 #### Split joined words
 
-Turn Case sensitive on.
+Turn `Case sensitive` on.
 
 ```text title="Pattern"
 ([a-z])([A-Z])
@@ -478,7 +478,7 @@ $1 $2
 | `wideShotTwo` | `wide Shot Two` |
 
 !!! warning "Warning"
-    This pattern needs Case sensitive on. With it off, `[a-z]` also matches capitals, and `wideShotTwo` becomes `w id eS ho tT wo`.
+    This pattern needs `Case sensitive` on. With it off, `[a-z]` also matches capitals, and `wideShotTwo` becomes `w id eS ho tT wo`.
 
 ### Captions and notes
 

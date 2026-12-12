@@ -12,13 +12,13 @@ See also [Overview](/user-guide/overview) and [Main Window](/user-guide/main-win
 
 ## Can I open a timeline and a library?
 
-Yes. **ReEntry Pro** opens both timeline and library Final Cut Pro XML — a single project export (`.fcpxml`) or a library package (`.fcpxmld`). Drag either from Final Cut Pro, drop a file onto the window, or use File › Open XML… (++cmd+o++).
+Yes. **ReEntry Pro** opens both timeline and library Final Cut Pro XML — a single project export (`.fcpxml`) or a library package (`.fcpxmld`). Drag either from Final Cut Pro, drop a file onto the window, or use `File` → `Open XML…` (++cmd+o++).
 
 See also [Main Window › Opening a document](/user-guide/main-window/#opening-a-document).
 
 ## Can I open several files at once?
 
-Yes. Choose several files in File › Open XML…, or drop several onto the window. Each document's rows appear in the same list, and one stack renames them all.
+Yes. Choose several files in `File` → `Open XML…`, or drop several onto the window. Each document's rows appear in the same list, and one stack renames them all.
 
 | Action | With several documents open |
 |--------|-----------------------------|
@@ -155,7 +155,7 @@ See also [Metadata Tags](/user-guide/metadata-tags).
 
 ## Can I rename a single row by hand?
 
-Yes. Double-click a row, or choose Rename… from its context menu, and type the new name. ++return++ confirms it as one undo step; ++escape++ cancels. A caption can have several lines — press ++option+return++ for a new line.
+Yes. Double-click a row, or choose `Rename…` from its context menu, and type the new name. ++return++ confirms it as one undo step; ++escape++ cancels. A caption can have several lines — press ++option+return++ for a new line.
 
 See also [Main Window › Rename by hand](/user-guide/main-window/#rename-by-hand).
 
@@ -167,7 +167,7 @@ Yes, with a [From List](/user-guide/operations/from-list) card. There are three 
 |-----|--------------------------|--------------------------|
 | In Order | One new name per line | The rows in File or Timeline Order |
 | Pairs | `Old, New` lines, or two columns copied from Numbers or Excel | Every row with that old name |
-| Round trip | File › Export Current Names… (++option+shift+cmd+e++), with only the New Name column edited, then Import… on the card | The exact row each line came from, even when several rows share a name |
+| Round trip | `File` → `Export Current Names…` (++option+shift+cmd+e++), with only the New Name column edited, then Import… on the card | The exact row each line came from, even when several rows share a name |
 
 !!! info "Info"
     Save the spreadsheet as CSV UTF-8 or tab-separated text. See also [Troubleshooting › Import](/troubleshooting/#cannot-import-this-file) if a file will not import.
@@ -178,11 +178,11 @@ Yes. A [Marker Type](/user-guide/operations/marker-type) card turns markers into
 
 ## Can I keep the letter case when replacing a word?
 
-Yes. Turn on Match case on a [Find & Replace](/user-guide/operations/find-replace) card: replacing `cat` with `dog` then turns `Cat` into `Dog` and `CAT` into `DOG`. Match case works while Case sensitive is off.
+Yes. Turn on `Match case` on a [Find & Replace](/user-guide/operations/find-replace) card: replacing `cat` with `dog` then turns `Cat` into `Dog` and `CAT` into `DOG`. Match case works while `Case sensitive` is off.
 
 ## Why didn’t Number Sequence use consecutive numbers?
 
-Number Sequence only counts rows that card still reaches after Applies to, Only when, Search, the kind filter, and selection. Skipped kinds and non-matching Only when rows do not consume a number. A row whose Base name tag has no value (for example No Project) keeps its name but does keep its place in the count, so the numbers show a gap there — set Only when to `pj:*` (or the tag's own code) so only rows with that value are counted. Turn on Restart for each project only when you want each project to start again from Starting number.
+Number Sequence only counts rows that card still reaches after Applies to, Only when, Search, the kind filter, and selection. Skipped kinds and non-matching Only when rows do not consume a number. A row whose Base name tag has no value (for example No Project) keeps its name but does keep its place in the count, so the numbers show a gap there — set Only when to `pj:*` (or the tag's own code) so only rows with that value are counted. Turn on `Restart for each project` only when you want each project to start again from Starting number.
 
 See also [Number Sequence](/user-guide/operations/number-sequence) and [Troubleshooting](/troubleshooting/#number-sequence-skipped-numbers-or-restarted-oddly).
 
@@ -249,7 +249,7 @@ Useful Only when recipes:
 
 ## Can I use Search, Applies to, and Only when together?
 
-Yes. A common pattern is Search `cl:A001_C002` (or `pj:Scene 13`) to narrow the workspace, Applies to Marker Names on a card, and Only when `mk:todo` so that card only changes To Do markers inside the search. Other cards in the stack can use different Only when values in the same Apply.
+Yes. A common pattern is Search `cl:A001_C002` (or `pj:Scene 13`) to narrow the workspace, Applies to `Marker Names` on a card, and Only when `mk:todo` so that card only changes To Do markers inside the search. Other cards in the stack can use different Only when values in the same Apply.
 
 See also [Search](/user-guide/search) and the examples under each [operation](/user-guide/operations).
 
@@ -261,9 +261,9 @@ See also [Search](/user-guide/search) and the examples under each [operation](/u
 | What it does | Commits the New Name preview (and any Marker Type changes) in the open document | Writes a new `.fcpxml` or `.fcpxmld` | Writes a renamed copy and opens it in Final Cut Pro |
 | Writes a file | No | Yes | Yes, into the app's cache |
 | Documents | Every open document | One open document at a time | Every document that has renamed items |
-| Undo | Edit › Undo Rename | Not needed: the opened file is never changed | Not needed: the original stays in Final Cut Pro |
+| Undo | `Edit` → `Undo Rename` | Not needed: the opened file is never changed | Not needed: the original stays in Final Cut Pro |
 
-Save and Send include the New Name preview, so you do not need to press Apply first.
+Save and Send include the New Name preview, so you do not need to press `Apply` first.
 
 See also [Main Window › Apply, Save, and Send](/user-guide/main-window/#apply-save-and-send).
 
@@ -283,13 +283,13 @@ See also [Troubleshooting › FCPXML warnings](/troubleshooting/#final-cut-pro-s
 
 ## How do I keep a record of what I renamed?
 
-Choose File › Export Rename Report… (++shift+cmd+e++) after Apply. The CSV lists every applied change since the file was opened — document, project, kind, original and new name, original and new marker type, and timecode. It opens in Numbers or Excel.
+Choose `File` → `Export Rename Report…` (++shift+cmd+e++) after Apply. The CSV lists every applied change since the file was opened — document, project, kind, original and new name, original and new marker type, and timecode. It opens in Numbers or Excel.
 
 Exported file names include the document, -ReEntry Pro, and the date and time, such as `Edit Rename Report-ReEntry Pro 2026-12-08-1430.csv`, so earlier exports are never replaced.
 
 ## Where are my saved operations stored, and can I move them to another Mac?
 
-Saved operations live in a file called `operations.json` in **ReEntry Pro**'s support folder. Use Open Preference Folder (from the sidebar's Load menu, or Settings › Operations) to find it. To move your stacks, quit **ReEntry Pro**, copy `operations.json` into the same folder on the other Mac, and open **ReEntry Pro** again.
+Saved operations live in a file called `operations.json` in **ReEntry Pro**'s support folder. Use Open Preference Folder (from the sidebar's Load menu, or `Settings` → `Operations`) to find it. To move your stacks, quit **ReEntry Pro**, copy `operations.json` into the same folder on the other Mac, and open **ReEntry Pro** again.
 
 A saved operation keeps every card exactly as it was, including Applies to, Only when, Match case, and any From List list. A list exported with Export Current Names only matches the file it came from; Pairs and In Order lists work on any file.
 

@@ -126,11 +126,11 @@ Cards run from top to bottom, so the lower card's suffix ends up last. For uniqu
 
 #### With Marker Type
 
-Card 1: Suffix `␣✓` · Only when `mk:todo` · Card 2, [Marker Type](/user-guide/operations/marker-type): From To Do · To Completed
+Card 1: Suffix `␣✓` · Only when `mk:todo` · Card 2, [Marker Type](/user-guide/operations/marker-type): From `To Do` · To `Completed`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
-| To Do marker | `Fix colour` | `Fix colour ✓` · To Do → Completed |
+| To Do marker | `Fix colour` | `Fix colour ✓` · `To Do → Completed` |
 | Chapter marker | `Part 1` | `Part 1` |
 
 One Apply changes the name and the type. Only when stops chapters gaining the tick.
@@ -139,7 +139,7 @@ One Apply changes the name and the type. Only when stops chapters gaining the ti
 
 #### Dialogue captions
 
-Applies to Captions · Only when `rl:dialogue` · Suffix `_DX`
+Applies to `Captions` · Only when `rl:dialogue` · Suffix `_DX`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -157,7 +157,7 @@ Only when `mk:todo pj:Scene 13` · Suffix `␣(pending)`
 
 #### Every marker except chapters
 
-Applies to Marker Names · Only when `-mk:chapter` · Suffix `␣✓`
+Applies to `Marker Names` · Only when `-mk:chapter` · Suffix `␣✓`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -189,7 +189,7 @@ Rows with the same name are told apart by their Info fields.
 
 #### Audio clips
 
-Applies to Clips · Only when `kd:audio` · Suffix `_SFX`
+Applies to `Clips` · Only when `kd:audio` · Suffix `_SFX`
 
 | Row | Media | Current Name | New Name |
 |-----|-------|--------------|----------|
@@ -200,7 +200,7 @@ Applies to Clips · Only when `kd:audio` · Suffix `_SFX`
 
 #### Marker notes on one clip
 
-Applies to Marker Notes · Only when `cl:A001_C002` · Suffix `␣· check`
+Applies to `Marker Notes` · Only when `cl:A001_C002` · Suffix `␣· check`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|

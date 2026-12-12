@@ -18,7 +18,7 @@ social:
 2. Bring in a timeline or a library, in any of these ways:
     - Drag a project or a library out of Final Cut Pro onto the **ReEntry Pro** window.
     - Drop a `.fcpxml` or `.fcpxmld` file onto the window.
-    - Choose File › Open XML… (++cmd+o++).
+    - Choose `File` → `Open XML…` (++cmd+o++).
 3. The list shows every item **ReEntry Pro** can rename, all ticked. Untick any row you want to leave alone.
 
 !!! info "Info"
@@ -38,7 +38,7 @@ Your browser does not support the video tag.
 ### Add a scene number to every clip
 
 1. Press ++cmd+4++ to show only Clips.
-2. Choose Prefix from the card's menu.
+2. Choose `Prefix` from the card's menu.
 3. In Prefix, type the text to add, such as `Sc12_`.
 4. Check the New Name column, then save or send the names, as described in [Save or Send](#save-or-send).
 
@@ -76,7 +76,7 @@ If a row has no value for a tag, it keeps its name and a grey note such as No Pr
 
 ### Flag clips without a scene
 
-1. Choose Applies to Clips.
+1. Choose Applies to `Clips`.
 2. In Only when, type `-sc:*` (no Scene).
 3. In Prefix, type `NO-SCENE_`.
 
@@ -88,7 +88,7 @@ If a row has no value for a tag, it keeps its name and a grey note such as No Pr
 ### Different prefixes for chapters and to-dos
 
 1. On the first Prefix card, type `CH – ` and set Only when to `mk:chapter`.
-2. Press Add Operation, choose Prefix, type `TODO – `, and set Only when to `mk:todo`.
+2. Press `Add Operation`, choose Prefix, type `TODO – `, and set Only when to `mk:todo`.
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -103,7 +103,7 @@ When the New Name column looks right, choose how to keep the names:
 
 | Button | Shortcut | What it does |
 |--------|----------|--------------|
-| Apply | ++cmd+s++ | Changes the names inside **ReEntry Pro**. Nothing is written yet, and Edit › Undo Rename takes it back |
+| Apply | ++cmd+s++ | Changes the names inside **ReEntry Pro**. Nothing is written yet, and `Edit` → `Undo Rename` takes it back |
 | Send to Final Cut Pro | ++option+cmd+s++ | Writes a renamed copy and opens it in Final Cut Pro, which asks which library to import it into |
 | Save | ++shift+cmd+s++ | Writes a new `.fcpxmld` or `.fcpxml` file |
 

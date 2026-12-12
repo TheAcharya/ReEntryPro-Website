@@ -101,7 +101,7 @@ A search that a row must match for this card to change it, written like the list
 
 #### Capitals already in the name
 
-Case type Title Case
+Case type `Title Case`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -114,7 +114,7 @@ Capitals inside a word are kept.
 
 #### Hyphens, apostrophes, digits, and spaces
 
-Case type Title Case
+Case type `Title Case`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -153,7 +153,7 @@ Title Case keeps capitals, so lower-case the name first.
 
 #### Marker names only
 
-Applies to Marker Names · Case type snake_case
+Applies to `Marker Names` · Case type `snake_case`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -162,7 +162,7 @@ Applies to Marker Names · Case type snake_case
 
 #### One scene
 
-Only when `sc:13A` · Case type Title Case
+Only when `sc:13A` · Case type `Title Case`
 
 | Row | Scene | Current Name | New Name |
 |-----|-------|--------------|----------|
@@ -173,7 +173,7 @@ Only when `sc:13A` · Case type Title Case
 
 #### English captions
 
-Applies to Captions · Only when `lg:english` · Case type UPPERCASE
+Applies to `Captions` · Only when `lg:english` · Case type `UPPERCASE`
 
 | Row | Language | Current Name | New Name |
 |-----|----------|--------------|----------|
@@ -182,7 +182,7 @@ Applies to Captions · Only when `lg:english` · Case type UPPERCASE
 
 #### Clips that have a scene
 
-Applies to Clips · Only when `sc:*` · Case type lowercase
+Applies to `Clips` · Only when `sc:*` · Case type `lowercase`
 
 | Row | Scene | Current Name | New Name |
 |-----|-------|--------------|----------|
@@ -193,7 +193,7 @@ Applies to Clips · Only when `sc:*` · Case type lowercase
 
 Show hidden markers with `st:hidden` in [Search](/user-guide/search).
 
-Only when `st:hidden kd:marker` · Case type UPPERCASE
+Only when `st:hidden kd:marker` · Case type `UPPERCASE`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -204,7 +204,7 @@ Hidden markers are outside the used part of their clip, so Final Cut Pro does no
 
 #### Multicam clips in the browser
 
-Applies to Multicam · Only when `in:browser -kd:angle` · Case type snake_case
+Applies to `Multicam` · Only when `in:browser -kd:angle` · Case type `snake_case`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|

@@ -145,7 +145,7 @@ Only when `in:timeline kd:marker` · Prefix `TL_`
 
 #### Every marker except chapters
 
-Applies to Marker Names · Only when `-mk:chapter` · Prefix `M_`
+Applies to `Marker Names` · Only when `-mk:chapter` · Prefix `M_`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -154,7 +154,7 @@ Applies to Marker Names · Only when `-mk:chapter` · Prefix `M_`
 
 #### Clips without a scene
 
-Applies to Clips · Only when `-sc:*` · Prefix `NO-SCENE_`
+Applies to `Clips` · Only when `-sc:*` · Prefix `NO-SCENE_`
 
 | Row | Scene | Current Name | New Name |
 |-----|-------|--------------|----------|
@@ -165,7 +165,7 @@ Applies to Clips · Only when `-sc:*` · Prefix `NO-SCENE_`
 
 #### One camera in the browser
 
-Applies to Clips · Only when `cm:Alexa in:browser` · Prefix `ALX_`
+Applies to `Clips` · Only when `cm:Alexa in:browser` · Prefix `ALX_`
 
 | Row | Camera Name | Current Name | New Name |
 |-----|-------------|--------------|----------|
@@ -201,7 +201,7 @@ Final Cut Pro copies each angle's name into the Camera Angle of the clips inside
 
 Show empty Info fields with `st:empty` in [Search](/user-guide/search).
 
-Applies to Metadata · Only when `kd:reel st:empty` · Prefix `TBD`
+Applies to `Metadata` · Only when `kd:reel st:empty` · Prefix `TBD`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|

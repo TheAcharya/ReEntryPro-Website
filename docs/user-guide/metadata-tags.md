@@ -17,7 +17,7 @@ Metadata Tags put a row's own information into a new name, such as its clip, pro
 | [Prefix](/user-guide/operations/prefix) | Prefix |
 | [Suffix](/user-guide/operations/suffix) | Suffix |
 | [Rename To](/user-guide/operations/rename-to) | New name |
-| [Number Sequence](/user-guide/operations/number-sequence) | Base name, when Use original names is off |
+| [Number Sequence](/user-guide/operations/number-sequence) | Base name, when `Use original names` is off |
 
 !!! info "Info"
     [Regular Expression](/user-guide/operations/regular-expression), [Trim](/user-guide/operations/trim), [Change Case](/user-guide/operations/change-case), [Marker Type](/user-guide/operations/marker-type), and [From List](/user-guide/operations/from-list) do not take tags. Put a card that does above or below them when you need tags in the stack.
@@ -86,7 +86,7 @@ Info tags (`Notes`, `Reel`, `Scene`, `Take`, `Camera Angle`, `Camera Name`) read
     A clip reads only a marker that Final Cut Pro shows: never a hidden marker, and never a marker inside another compound or multicam clip.
 
 !!! info "Info"
-    `Event` needs event information in the file. A project dragged straight out of Final Cut Pro often has none, so its rows show No Event. File › Export XML in Final Cut Pro usually includes the event.
+    `Event` needs event information in the file. A project dragged straight out of Final Cut Pro often has none, so its rows show No Event. `File` → `Export XML` in Final Cut Pro usually includes the event.
 
 ## Missing tags
 
@@ -114,7 +114,7 @@ If any tag in a card has no value for a row, that card leaves the row unchanged,
 | Marker | `A001_C004` | `Pickup` | `A001_C004_Pickup` |
 | Clip | `A001_C004` | `A001_C004` | `A001_C004_A001_C004` |
 
-On a clip row, `Clip Name` is the clip's own name, so it repeats. Set Applies to to Marker Names to avoid that.
+On a clip row, `Clip Name` is the clip's own name, so it repeats. Set Applies to to `Marker Names` to avoid that.
 
 #### Marker type and timecode
 
@@ -177,7 +177,7 @@ Card 1, [Change Case](/user-guide/operations/change-case): UPPERCASE · Card 2, 
 |-----|---------|--------------|----------|
 | Caption | ITT, English | `Hello there` | `ITT-English: Hello there` |
 
-Set Applies to to Captions so other rows are not asked for caption tags.
+Set Applies to to `Captions` so other rows are not asked for caption tags.
 
 #### A clip's first marker
 
@@ -202,7 +202,7 @@ Card 1, [Find & Replace](/user-guide/operations/find-replace): Find `TEMP` · Re
 
 #### Project as the base name
 
-[Number Sequence](/user-guide/operations/number-sequence): Use original names off · Base name the `Project` tag
+[Number Sequence](/user-guide/operations/number-sequence): `Use original names` off · Base name the `Project` tag
 
 | Project | Current Name | New Name |
 |---------|--------------|----------|

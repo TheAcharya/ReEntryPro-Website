@@ -125,7 +125,7 @@ Press the `i` button beside Only when for the same short-code cheat sheet as Sea
 - Changing a card's mode keeps the values each mode had, so switching back restores them.
 
 !!! info "Info"
-    A new Trim card starts on Crop. A new Number Sequence card starts with Use original names on, numbering each row's own name; Reset puts it back on.
+    A new Trim card starts on Crop. A new Number Sequence card starts with `Use original names` on, numbering each row's own name; Reset puts it back on.
 
 ## Live preview
 
@@ -135,7 +135,7 @@ Grey notes under New Name — such as No Project — mean a [Metadata Tag](/user
 
 ## Saved operations
 
-Save (sidebar or Operation › Save Operation) stores the current stack under a name. Names are unique ignoring case; saving over an existing name asks before replacing.
+Save (sidebar or `Operation` → `Save Operation`) stores the current stack under a name. Names are unique ignoring case; saving over an existing name asks before replacing.
 
 Load replaces the stack. If you have unsaved card changes, Load asks before replacing them.
 
@@ -146,7 +146,7 @@ Load replaces the stack. If you have unsaved card changes, Load asks before repl
 
 1. Build the stack and check the preview.
 2. Confirm the right rows are selected and visible.
-3. Press Apply (++cmd+s++) — see also [Main Window](/user-guide/main-window/#apply-save-and-send).
+3. Press `Apply` (++cmd+s++) — see also [Main Window](/user-guide/main-window/#apply-save-and-send).
 4. Save or Send when you want a file on disk.
 
 !!! info "Info"

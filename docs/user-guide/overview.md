@@ -19,7 +19,7 @@ ReEntry Pro's Mac App Store Page
 
 1. Download **ReEntry Pro** from the [Mac App Store](https://tech.theacharya.co).
 2. Launch **ReEntry Pro**.
-3. Open a Final Cut Pro XML file — File › Open XML… (++cmd+o++), or drag a `.fcpxml` / `.fcpxmld` onto the window.
+3. Open a Final Cut Pro XML file — `File` → `Open XML…` (++cmd+o++), or drag a `.fcpxml` / `.fcpxmld` onto the window.
 4. Build your first [operation stack](/user-guide/operations) and select the items to rename.
 5. Press ++cmd+s++ on your keyboard to `Apply`.
 6. Press ++shift+cmd+s++ to `Save`, or ++option+cmd+s++ to `Send to Final Cut Pro`.

@@ -26,7 +26,7 @@ See also [Settings › Open Preference Folder](/user-guide/settings/#open-prefer
 You will see an alert such as `Drop a Final Cut Pro XML file or library export.` or `Drop a timeline or library from Final Cut Pro, or an .fcpxml / .fcpxmld file.` when the drop or pasteboard has nothing usable.
 
 1. Export XML from Final Cut Pro, or drag a timeline or library from Final Cut Pro onto the window.
-2. Or use File › Open XML… (++cmd+o++) / Choose File on the drop zone.
+2. Or use `File` → `Open XML…` (++cmd+o++) / Choose File on the drop zone.
 
 See also [Main Window › Opening a document](/user-guide/main-window/#opening-a-document).
 
@@ -152,7 +152,7 @@ In a caption or note with several lines, `^` and `$` match at the start and end 
 
 ## Match case is greyed out
 
-Match case on [Find & Replace](/user-guide/operations/find-replace) works only while Case sensitive is off. With Case sensitive on, only text in exactly the same letter case is found, so there is no other case to copy. Turn Case sensitive off to use Match case.
+`Match case` on [Find & Replace](/user-guide/operations/find-replace) works only while `Case sensitive` is off. With `Case sensitive` on, only text in exactly the same letter case is found, so there is no other case to copy. Turn `Case sensitive` off to use Match case.
 
 ## Number Sequence skipped numbers or restarted oddly
 
@@ -160,8 +160,8 @@ Match case on [Find & Replace](/user-guide/operations/find-replace) works only w
 |--------------|-----|------------|
 | Some rows have no number | Applies to, Only when, Search, or the kind filter leaves them out | Widen them if those rows should be numbered |
 | A gap in the numbers | A row whose Base name tag has no value (a grey note such as No Project) keeps its name but still takes a number | Set Only when to that tag's code with `*`, such as `pj:*` |
-| Numbers start again partway | Restart for each project is on | Turn it off for one count across projects |
-| Numbers follow a different order | Order is File Order or Timeline Order | Choose the other order |
+| Numbers start again partway | `Restart for each project` is on | Turn it off for one count across projects |
+| Numbers follow a different order | Order is `File Order` or Timeline Order | Choose the other order |
 
 See also [Number Sequence](/user-guide/operations/number-sequence).
 
@@ -288,7 +288,7 @@ A stack holds up to 50 cards. At 50, Add Operation dims; remove a card to add an
 
 ## The last card cannot be removed
 
-A stack always keeps at least one card, so the last card has no remove button. To start again, press Reset on the card, change its operation type, or switch it off.
+A stack always keeps at least one card, so the last card has no remove button. To start again, press `Reset` on the card, change its operation type, or switch it off.
 
 ## Saved operations, Load, and the preference folder
 
@@ -297,7 +297,7 @@ A stack always keeps at least one card, so the last card has no remove button. T
 - Renaming in Settings refuses a name already in use.
 - Delete in Settings asks for confirmation; the live sidebar stack is unchanged.
 
-Use Open Preference Folder (from Load, or from Settings › Operations) to back up `operations.json` before experimenting.
+Use Open Preference Folder (from Load, or from `Settings` → `Operations`) to back up `operations.json` before experimenting.
 
 See also [Operations › Saved operations](/user-guide/operations/#saved-operations) and [Settings › Operations](/user-guide/settings/#operations).
 
@@ -323,7 +323,7 @@ The status line under Names turns orange when part of the list cannot be used. E
 | N lines cannot be used | A Pairs line has no old name or no separator, or an exported line has no ID | Fix those lines, or set List to the type you meant |
 | N repeated (the first is used) | The same old name (or ID) appears more than once | Remove the extra lines; only the first is used |
 | N don't match their rows' current name | Those rows were renamed after the export, or the Current Name column was edited | Edit only New Name; export again if the rows have changed since |
-| `An exported list needs its header row: ID, Current Name, New Name.` | List is set to Exported Current Names, but the header row is missing | Keep the first row of the exported file, or set List to Automatic |
+| `An exported list needs its header row: ID, Current Name, New Name.` | List is set to Exported Current Names, but the header row is missing | Keep the first row of the exported file, or set List to `Automatic` |
 
 !!! info "Info"
     If a list is read as the wrong type — for example one name per line containing commas is read as Pairs — choose the type yourself in the List menu instead of Automatic.
@@ -337,7 +337,7 @@ Import… on a [From List](/user-guide/operations/from-list) card reads text fil
 | `This file is not text ReEntry Pro can read. Save it from your spreadsheet as CSV UTF-8 or as tab-separated text.` | The file is a spreadsheet document (such as `.numbers` or `.xlsx`) or another non-text file |
 | `This file is too large for a list. A list can be up to 20 MB.` | The file is larger than 20 MB |
 
-1. In Numbers, choose File › Export To › CSV…. In Excel, choose File › Save As… and pick CSV UTF-8.
+1. In Numbers, choose `File` → `Export To` → `CSV…`. In Excel, choose `File` → `Save As…` and pick CSV UTF-8.
 2. Import the `.csv` file. Tab-separated `.tsv` and plain `.txt` files work too.
 3. Or copy the cells in your spreadsheet and paste them straight into the card's Names field.
 
@@ -354,13 +354,13 @@ Spreadsheet apps sometimes change what you type in New Name. They can drop leadi
 
 ## Export Current Names is unavailable
 
-File › Export Current Names… (++option+shift+cmd+e++) exports the rows in the list right now. It stays unavailable when the list is empty — no document is open, or the kind filter and Search hide every row — and while a task is running.
+`File` → `Export Current Names…` (++option+shift+cmd+e++) exports the rows in the list right now. It stays unavailable when the list is empty — no document is open, or the kind filter and Search hide every row — and while a task is running.
 
 Press ++cmd+0++ and clear Search to export every row, or choose a kind first to export only that kind.
 
 ## Export Rename Report is unavailable
 
-File › Export Rename Report… (++shift+cmd+e++) is available only after you have applied changes. The CSV lists applied renames only — matching what Save and Send write.
+`File` → `Export Rename Report…` (++shift+cmd+e++) is available only after you have applied changes. The CSV lists applied renames only — matching what Save and Send write.
 
 Apply first, then export.
 
@@ -449,7 +449,7 @@ Install Final Cut Pro, or Save the XML and import it elsewhere.
 Send writes a renamed copy into the app cache and opens it in Final Cut Pro. Only documents that actually have renamed items are sent, so Final Cut Pro does not import an unchanged timeline again.
 
 1. Check the New Name column shows the names you expect. Send includes the preview; after an earlier Apply it asks Apply the Preview Too? first.
-2. File › Show Cache to inspect recent Send copies.
+2. `File` → `Show Cache` to inspect recent Send copies.
 3. Avoid Clean Cache (++cmd+k++) for a short time after Send — recent Send copies are kept briefly so Final Cut Pro can finish importing.
 
 See also [Main Window › Cache](/user-guide/main-window/#cache).
@@ -458,7 +458,7 @@ See also [Main Window › Cache](/user-guide/main-window/#cache).
 
 **ReEntry Pro** never changes your Final Cut Pro library. New names reach Final Cut Pro only when you import the renamed copy.
 
-1. Save the XML and import that saved file in Final Cut Pro (File › Import › XML…), or use Send to Final Cut Pro. Save and Send include the New Name preview.
+1. Save the XML and import that saved file in Final Cut Pro (`File` → `Import` → `XML…`), or use Send to Final Cut Pro. Save and Send include the New Name preview.
 2. Look at the renamed copy, not the original: Final Cut Pro imports it beside the original project or clip.
 3. Check you imported the new file (its suggested name ends in -ReEntry Pro), not the original export.
 4. If Save or Send asked Apply the Preview Too? and you chose Save Applied Only or Send Applied Only, the later preview was not included.
@@ -480,23 +480,23 @@ When Final Cut Pro imports the renamed file, it may list warnings about the XML.
 1. In Final Cut Pro, export an FCPXML from the original library or timeline.
 2. Import that export back into Final Cut Pro, without opening it in **ReEntry Pro**.
 3. If the same warnings appear, they come from the original library or timeline. Fix them there, or import the renamed file and review the items Final Cut Pro mentions.
-4. If the original imports with no warnings but the renamed file shows them, contact support with both files and the logs (Help › Open Logs).
+4. If the original imports with no warnings but the renamed file shows them, contact support with both files and the logs (`Help` → `Open Logs`).
 
 ## Notifications do not appear after Send
 
-1. Open Settings › [Notifications](/user-guide/settings/#notifications) and confirm Allow Notifications is on.
-2. Press Open macOS Notification Settings and allow banners for **ReEntry Pro**.
-3. Send again.
+Under `Settings` → `Notifications`:
+
+1. Confirm `Allow Notifications` is on.
+2. Press `Open macOS Notification Settings` and allow notifications for **ReEntry Pro**.
+3. Remember that **ReEntry Pro** may only appear in Notification Settings after the first authorisation prompt.
+4. Send again.
 
 !!! info "Info"
     The in-app [status bar](/user-guide/main-window/#status-bar-and-footer) always shows results, including failures. Notifications are only the extra banner for a successful Send.
 
-!!! info "Info"
-    **ReEntry Pro** only appears in macOS Notification Settings after the first authorisation prompt.
-
 ## Cache copies and Clean Cache
 
-File › Show Cache reveals temporary copies and Send files. File › Clean Cache (++cmd+k++) removes cache items that are not in use.
+`File` → `Show Cache` reveals temporary copies and Send files. `File` → `Clean Cache` (++cmd+k++) removes cache items that are not in use.
 
 - Clean stays unavailable while a task is running.
 - Open documents and recent Send copies are kept.

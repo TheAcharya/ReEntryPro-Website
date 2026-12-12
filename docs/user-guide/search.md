@@ -127,7 +127,7 @@ The event the row is in.
 | `ev:Day 03` | Every row in the event Day 03: clips, projects, and everything inside them |
 
 !!! info "Info"
-    A project dragged straight out of Final Cut Pro often has no event in the file, so `ev:` finds nothing there. File › Export XML in Final Cut Pro usually includes it.
+    A project dragged straight out of Final Cut Pro often has no event in the file, so `ev:` finds nothing there. `File` → `Export XML` in Final Cut Pro usually includes it.
 
 ### Project
 

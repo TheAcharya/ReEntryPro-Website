@@ -18,7 +18,7 @@ social:
 2. Bring in a timeline or a library, in any of these ways:
     - Drag a project or a library out of Final Cut Pro onto the **ReEntry Pro** window.
     - Drop a `.fcpxml` or `.fcpxmld` file onto the window.
-    - Choose File › Open XML… (++cmd+o++).
+    - Choose `File` → `Open XML…` (++cmd+o++).
 3. The list shows every item **ReEntry Pro** can rename, all ticked. Untick any row you want to leave alone.
 
 !!! info "Info"
@@ -38,7 +38,7 @@ Your browser does not support the video tag.
 ### Title Case for every clip
 
 1. Press ++cmd+4++ to show only Clips.
-2. Choose Change Case from the card's menu.
+2. Choose `Change Case` from the card's menu.
 3. In Case type, choose Title Case.
 4. Check the New Name column, then save or send the names, as described in [Save or Send](#save-or-send).
 
@@ -54,8 +54,8 @@ Your browser does not support the video tag.
 
 ### Title Case from names in capitals
 
-1. Choose Case type lowercase on the first card.
-2. Press Add Operation, choose Change Case, and choose Title Case.
+1. Choose Case type `lowercase` on the first card.
+2. Press `Add Operation`, choose Change Case, and choose Title Case.
 
 | Current Name | After card 1 | New Name |
 |--------------|--------------|----------|
@@ -72,8 +72,8 @@ Your browser does not support the video tag.
 
 ### snake_case for markers only
 
-1. Choose Applies to Marker Names.
-2. Choose Case type snake_case.
+1. Choose Applies to `Marker Names`.
+2. Choose Case type `snake_case`.
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -82,9 +82,9 @@ Your browser does not support the video tag.
 
 ### English captions in capitals
 
-1. Choose Applies to Captions.
+1. Choose Applies to `Captions`.
 2. Set Only when to `lg:english`.
-3. Choose Case type UPPERCASE.
+3. Choose Case type `UPPERCASE`.
 
 | Language | Current Name | New Name |
 |----------|--------------|----------|
@@ -97,7 +97,7 @@ When the New Name column looks right, choose how to keep the names:
 
 | Button | Shortcut | What it does |
 |--------|----------|--------------|
-| Apply | ++cmd+s++ | Changes the names inside **ReEntry Pro**. Nothing is written yet, and Edit › Undo Rename takes it back |
+| Apply | ++cmd+s++ | Changes the names inside **ReEntry Pro**. Nothing is written yet, and `Edit` → `Undo Rename` takes it back |
 | Send to Final Cut Pro | ++option+cmd+s++ | Writes a renamed copy and opens it in Final Cut Pro, which asks which library to import it into |
 | Save | ++shift+cmd+s++ | Writes a new `.fcpxmld` or `.fcpxml` file |
 

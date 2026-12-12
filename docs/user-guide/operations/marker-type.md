@@ -71,17 +71,17 @@ A search that a marker must match for this card to change it, written like the l
 
 #### Complete every To Do
 
-From To Do · To Completed
+From `To Do` · To `Completed`
 
 | Current type | Current Name | New Name |
 |--------------|--------------|----------|
-| To Do | `Fix colour` | `Fix colour` · To Do → Completed |
+| To Do | `Fix colour` | `Fix colour` · `To Do → Completed` |
 
 The name stays the same. The New Name column shows the type change in green before you Apply.
 
 #### Promote Standard markers to Chapter
 
-From Standard · To Chapter
+From `Standard` · To `Chapter`
 
 | Current type | Current Name | New type |
 |--------------|--------------|----------|
@@ -93,7 +93,7 @@ Only Standard markers match From.
 
 #### Any type to Completed
 
-From Any Type · To Completed
+From `Any Type` · To `Completed`
 
 | Current type | New type |
 |--------------|----------|
@@ -108,7 +108,7 @@ Clips, captions, and every other kind of row are never touched.
 
 #### Two Marker Type cards
 
-Card 1: From To Do · To Completed · Card 2: From Completed · To Chapter
+Card 1: From `To Do` · To `Completed` · Card 2: From `Completed` · To `Chapter`
 
 | Current type | After card 1 | New type |
 |--------------|--------------|----------|
@@ -118,28 +118,28 @@ The lower card sees the type the upper card left. In the other order, card 2 wou
 
 #### Rename and change type together
 
-Card 1, [Suffix](/user-guide/operations/suffix): Suffix `␣✓` (`␣` marks a space) · Card 2: From To Do · To Completed
+Card 1, [Suffix](/user-guide/operations/suffix): Suffix `␣✓` (`␣` marks a space) · Card 2: From `To Do` · To `Completed`
 
 | Current type | Current Name | New Name |
 |--------------|--------------|----------|
-| To Do | `Fix colour` | `Fix colour ✓` · To Do → Completed |
+| To Do | `Fix colour` | `Fix colour ✓` · `To Do → Completed` |
 
 One Apply changes both the name and the type.
 
 #### Suffix and type for To Do markers only
 
-Card 1, [Suffix](/user-guide/operations/suffix): Suffix `␣(done)` · Only when `mk:todo` · Card 2: From To Do · To Completed · Only when `mk:todo`
+Card 1, [Suffix](/user-guide/operations/suffix): Suffix `␣(done)` · Only when `mk:todo` · Card 2: From `To Do` · To `Completed` · Only when `mk:todo`
 
 | Current type | Current Name | New Name |
 |--------------|--------------|----------|
-| To Do | `Fix audio` | `Fix audio (done)` · To Do → Completed |
+| To Do | `Fix audio` | `Fix audio (done)` · `To Do → Completed` |
 | Chapter | `Part 1` | `Part 1` |
 
 ### With Only when
 
 #### Chapter markers on a timeline
 
-Only when `in:timeline` · From Chapter · To Standard
+Only when `in:timeline` · From `Chapter` · To `Standard`
 
 | Where | Current type | New type |
 |-------|--------------|----------|
@@ -148,7 +148,7 @@ Only when `in:timeline` · From Chapter · To Standard
 
 #### To Do markers on one clip
 
-Only when `cl:Broll_01` · From To Do · To Completed
+Only when `cl:Broll_01` · From `To Do` · To `Completed`
 
 | Clip | Current Name | Current type | New type |
 |------|--------------|--------------|----------|
@@ -159,7 +159,7 @@ Only when `cl:Broll_01` · From To Do · To Completed
 
 #### Every type except chapters
 
-Only when `-mk:chapter` · From Any Type · To Completed
+Only when `-mk:chapter` · From `Any Type` · To `Completed`
 
 | Current type | New type |
 |--------------|----------|
@@ -171,7 +171,7 @@ A `-` before a code leaves out what it matches.
 
 #### One project
 
-Only when `pj:Scene 13` · From Standard · To Chapter
+Only when `pj:Scene 13` · From `Standard` · To `Chapter`
 
 | Project | Current Name | Current type | New type |
 |---------|--------------|--------------|----------|
@@ -180,7 +180,7 @@ Only when `pj:Scene 13` · From Standard · To Chapter
 
 #### One reel and take
 
-Only when `re:A001 tk:1` · From To Do · To Completed
+Only when `re:A001 tk:1` · From `To Do` · To `Completed`
 
 | Clip's reel, take | Current Name | Current type | New type |
 |-------------------|--------------|--------------|----------|
@@ -191,7 +191,7 @@ Only when `re:A001 tk:1` · From To Do · To Completed
 
 #### Markers not yet changed
 
-Only when `-st:applied` · From Standard · To Chapter
+Only when `-st:applied` · From `Standard` · To `Chapter`
 
 | Changed by an earlier Apply | Current type | New type |
 |-----------------------------|--------------|----------|

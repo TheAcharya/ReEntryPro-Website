@@ -21,7 +21,7 @@ On <span class="md-badge">Default</span>: each row keeps its own name and gains 
 
 ### Base name
 
-Shown when Use original names is off. The name to number. Type text, insert [Metadata Tags](/user-guide/metadata-tags) with the + button, or both. Left empty, the row's own name is used.
+Shown when `Use original names` is off. The name to number. Type text, insert [Metadata Tags](/user-guide/metadata-tags) with the + button, or both. Left empty, the row's own name is used.
 
 !!! info "Info"
     If a tag has no value for a row (for example No Event), that row keeps its name and a grey note says why. It still takes its place in the count, so the next number skips one. To keep the numbers continuous, set Only when to the matching code with `*`, such as `ev:*`.
@@ -96,7 +96,7 @@ A search that a row must match for this card to change it, written like the list
 
 #### Number each name
 
-Separator Underscore (_) · the rest as default
+Separator `Underscore (_)` · the rest as default
 
 | Current Name | New Name |
 |--------------|----------|
@@ -106,7 +106,7 @@ Separator Underscore (_) · the rest as default
 
 #### One base name for every row
 
-Use original names off · Base name `Shot` · Location Before name
+`Use original names` off · Base name `Shot` · Location `Before name`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -143,7 +143,7 @@ Rows with the same name still get different numbers.
 
 #### Step of ten, before the name
 
-Starting number `10` · Step `10` · Number of digits `3` · Separator Hyphen (-) · Location Before name
+Starting number `10` · Step `10` · Number of digits `3` · Separator `Hyphen (-)` · Location `Before name`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -152,7 +152,7 @@ Starting number `10` · Step `10` · Number of digits `3` · Separator Hyphen (-
 
 #### Restart in each project
 
-Restart for each project on
+`Restart for each project` on
 
 | Project | Current Name | New Name |
 |---------|--------------|----------|
@@ -169,7 +169,7 @@ Tags come from the + button; each one is explained in [Metadata Tags](/user-guid
 
 #### Project as the base name
 
-Use original names off · Base name the `Project` tag
+`Use original names` off · Base name the `Project` tag
 
 | Current Name | Project | New Name |
 |--------------|---------|----------|
@@ -180,7 +180,7 @@ Use original names off · Base name the `Project` tag
 
 #### Missing tag in the base name
 
-Use original names off · Base name the `Event` tag
+`Use original names` off · Base name the `Event` tag
 
 | Current Name | Event | New Name |
 |--------------|-------|----------|
@@ -194,7 +194,7 @@ The row without an event keeps its name but still takes number `02`. Set Only wh
 
 #### After a Prefix
 
-Card 1, [Prefix](/user-guide/operations/prefix): Prefix `Shot␣` · Card 2: Separator Underscore (_)
+Card 1, [Prefix](/user-guide/operations/prefix): Prefix `Shot␣` · Card 2: Separator `Underscore (_)`
 
 | Current Name | After card 1 | New Name |
 |--------------|--------------|----------|
@@ -204,7 +204,7 @@ The number is added to the name the cards above left.
 
 #### Prefix and number To Do markers only
 
-Card 1, [Prefix](/user-guide/operations/prefix): Prefix `SHOT-` · Only when `mk:todo` · Card 2: Separator Hyphen (-) · Only when `mk:todo`
+Card 1, [Prefix](/user-guide/operations/prefix): Prefix `SHOT-` · Only when `mk:todo` · Card 2: Separator `Hyphen (-)` · Only when `mk:todo`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -218,7 +218,7 @@ Give both cards the same Only when so neither touches the chapter.
 
 #### Number To Do markers only
 
-Only when `mk:todo` · Separator Underscore (_)
+Only when `mk:todo` · Separator `Underscore (_)`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -232,7 +232,7 @@ Rows that do not match take no number, so the To Do markers count `01`, `02`, `0
 
 #### Timeline order in one project
 
-Applies to Marker Names · Only when `in:timeline pj:Scene 13` · Order Timeline Order · Location Before name
+Applies to `Marker Names` · Only when `in:timeline pj:Scene 13` · Order `Timeline Order` · Location `Before name`
 
 | Row | Plays at | Current Name | New Name |
 |-----|----------|--------------|----------|
@@ -242,7 +242,7 @@ Applies to Marker Names · Only when `in:timeline pj:Scene 13` · Order Timeline
 
 #### Clips that have a scene
 
-Applies to Clips · Only when `sc:*` · Use original names off · Base name `Take` · Number of digits `3` · Location Before name
+Applies to `Clips` · Only when `sc:*` · `Use original names` off · Base name `Take` · Number of digits `3` · Location `Before name`
 
 | Row | Scene | Current Name | New Name |
 |-----|-------|--------------|----------|
@@ -252,7 +252,7 @@ Applies to Clips · Only when `sc:*` · Use original names off · Base name `Tak
 
 #### Browser compound clips in one event
 
-Applies to Compound Clips · Only when `ev:Day 03 in:browser` · Separator Underscore (_)
+Applies to `Compound Clips` · Only when `ev:Day 03 in:browser` · Separator `Underscore (_)`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -264,7 +264,7 @@ Duplicate names in the browser are easy to mix up; numbering them makes each one
 
 #### Captions renamed earlier
 
-Applies to Captions · Only when `st:applied` · Location Before name
+Applies to `Captions` · Only when `st:applied` · Location `Before name`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|

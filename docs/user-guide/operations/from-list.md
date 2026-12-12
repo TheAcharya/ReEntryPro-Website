@@ -29,7 +29,7 @@ List
 | [Automatic](#automatic) | Whichever of the three below the text looks like <span class="md-badge">Default</span> |
 | [In Order](#in-order) | One new name per line, given to the rows in order |
 | [Pairs (Old → New)](#pairs-old-new) | An old name and a new name on each line |
-| [Exported Current Names](#exported-current-names) | A spreadsheet from File › Export Current Names… |
+| [Exported Current Names](#exported-current-names) | A spreadsheet from `File` → `Export Current Names…` |
 
 #### Automatic
 
@@ -45,14 +45,14 @@ Each line is an old name and a new name, separated by a comma, a semicolon, a ta
 
 #### Exported Current Names
 
-The CSV from File › Export Current Names…, edited in a spreadsheet. Each line is matched to its exact row by its ID, its Current Name, and its document. A row renamed since the export, or a list made from another file, is left unchanged.
+The CSV from `File` → `Export Current Names…`, edited in a spreadsheet. Each line is matched to its exact row by its ID, its Current Name, and its document. A row renamed since the export, or a list made from another file, is left unchanged.
 
 !!! warning "Warning"
     In the spreadsheet, edit only the New Name column. Changing the ID or Current Name stops a line from matching its row.
 
 ### Names
 
-The list itself. Type or paste it, or choose Import… to read a `.csv`, `.tsv`, or `.txt` file. Clear empties it.
+The list itself. Type or paste it, or choose `Import…` to read a `.csv`, `.tsv`, or `.txt` file. Clear empties it.
 
 Under the list, a status line says how it was read and how many rows it renames now. It turns orange when some lines cannot be used, repeat an earlier old name, or no longer match their row's current name.
 
@@ -93,7 +93,7 @@ A search that a row must match for this card to change it, written like the list
 
 #### One name per line
 
-List In Order · Names `A`, `B`, `C` (one per line)
+List `In Order` · Names `A`, `B`, `C` (one per line)
 
 | Current Name | New Name |
 |--------------|----------|
@@ -103,7 +103,7 @@ List In Order · Names `A`, `B`, `C` (one per line)
 
 #### A short list
 
-List In Order · Names `A`, `B`
+List `In Order` · Names `A`, `B`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -115,7 +115,7 @@ The list ran out. No list entry is a note, not a problem.
 
 #### Restart in each project
 
-List In Order · Names `A`, `B`, `C` · Restart for each project on
+List `In Order` · Names `A`, `B`, `C` · `Restart for each project` on
 
 | Project | Current Name | New Name |
 |---------|--------------|----------|
@@ -129,7 +129,7 @@ With it off, Scene_02's first row would take `C`.
 
 #### Rename one name
 
-List Pairs · Names `Scene12_Wide_TEMP → Scene12_Wide_FINAL`
+List `Pairs` · Names `Scene12_Wide_TEMP → Scene12_Wide_FINAL`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -139,7 +139,7 @@ A comma, tab, semicolon, or `->` works in place of `→`.
 
 #### Every row with that name
 
-List Pairs · Names `Room tone → RT`
+List `Pairs` · Names `Room tone → RT`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -152,7 +152,7 @@ List Pairs · Names `Room tone → RT`
 
 #### Letter case
 
-List Pairs · Names `room tone → RT`
+List `Pairs` · Names `room tone → RT`
 
 | Case sensitive | Current Name | New Name |
 |----------------|--------------|----------|
@@ -161,7 +161,7 @@ List Pairs · Names `room tone → RT`
 
 #### Names are literal
 
-List Pairs · Names `Wide → [Scene] [Name]`
+List `Pairs` · Names `Wide → [Scene] [Name]`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -173,9 +173,9 @@ Brackets in a list are ordinary characters, never tags.
 
 #### Round trip through a spreadsheet
 
-1. Choose File › Export Current Names… and open the CSV in Numbers or Excel.
+1. Choose `File` → `Export Current Names…` and open the CSV in Numbers or Excel.
 2. Edit only the New Name column.
-3. On a From List card, choose Import… and pick the file (List Automatic or Exported Current Names).
+3. On a From List card, choose `Import…` and pick the file (List `Automatic` or Exported Current Names).
 
 | ID | Current Name | New Name (edited) | Result |
 |----|--------------|-------------------|--------|
@@ -195,7 +195,7 @@ An empty list, or a card that is switched off, changes nothing and shows no note
 
 #### Pairs after Find & Replace
 
-Card 1, [Find & Replace](/user-guide/operations/find-replace): Find `Room` · Replace `Ambient` · Card 2: List Pairs · Names `Ambient tone → AMB`
+Card 1, [Find & Replace](/user-guide/operations/find-replace): Find `Room` · Replace `Ambient` · Card 2: List `Pairs` · Names `Ambient tone → AMB`
 
 | Current Name | After card 1 | New Name |
 |--------------|--------------|----------|
@@ -207,7 +207,7 @@ Pairs match the name the cards above left, not the name in the file.
 
 #### Marker names that mention room tone
 
-Applies to Marker Names · Only when `nm:room` · List In Order · Names `First`, `Second`
+Applies to `Marker Names` · Only when `nm:room` · List `In Order` · Names `First`, `Second`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -219,7 +219,7 @@ Rows the card does not change do not use up a line.
 
 #### Chapter markers only
 
-Applies to Marker Names · Only when `mk:chapter` · List In Order · Names `CH-A`, `CH-B`
+Applies to `Marker Names` · Only when `mk:chapter` · List `In Order` · Names `CH-A`, `CH-B`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -229,7 +229,7 @@ Applies to Marker Names · Only when `mk:chapter` · List In Order · Names `CH-
 
 #### Every marker except chapters
 
-Applies to Marker Names · Only when `-mk:chapter` · List In Order · Names `M-01`, `M-02`
+Applies to `Marker Names` · Only when `-mk:chapter` · List `In Order` · Names `M-01`, `M-02`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -239,7 +239,7 @@ Applies to Marker Names · Only when `-mk:chapter` · List In Order · Names `M-
 
 #### Clips on one roll
 
-Applies to Clips · Only when `cl:A001_C002` · List Pairs · Names `TEMP → FINAL`
+Applies to `Clips` · Only when `cl:A001_C002` · List `Pairs` · Names `TEMP → FINAL`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -248,7 +248,7 @@ Applies to Clips · Only when `cl:A001_C002` · List Pairs · Names `TEMP → FI
 
 #### Temp-style names, ignoring case
 
-Only when `nm:temp|tmp` · List Pairs · Names `wide temp → Wide Final`
+Only when `nm:temp|tmp` · List `Pairs` · Names `wide temp → Wide Final`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -257,7 +257,7 @@ Only when `nm:temp|tmp` · List Pairs · Names `wide temp → Wide Final`
 
 #### One camera on one day
 
-Applies to Clips · Only when `ev:Day 03 cm:Alexa` · List In Order · Names `Alexa_A`, `Alexa_B`
+Applies to `Clips` · Only when `ev:Day 03 cm:Alexa` · List `In Order` · Names `Alexa_A`, `Alexa_B`
 
 | Row | Event, Camera Name | Current Name | New Name |
 |-----|--------------------|--------------|----------|
@@ -267,7 +267,7 @@ Applies to Clips · Only when `ev:Day 03 cm:Alexa` · List In Order · Names `Al
 
 #### Dialogue captions in timeline order
 
-Applies to Captions · Only when `rl:dialogue in:timeline` · List In Order · Order Timeline Order · Names `DX-01`, `DX-02`
+Applies to `Captions` · Only when `rl:dialogue in:timeline` · List `In Order` · Order `Timeline Order` · Names `DX-01`, `DX-02`
 
 | Row | Plays at | Current Name | New Name |
 |-----|----------|--------------|----------|
@@ -281,7 +281,7 @@ A caption counts as one row, however many lines it has.
 
 Show empty Info fields with `st:empty` in [Search](/user-guide/search).
 
-Applies to Metadata · Only when `kd:reel st:empty` · List In Order · Names `A001`, `A002`
+Applies to `Metadata` · Only when `kd:reel st:empty` · List `In Order` · Names `A001`, `A002`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|

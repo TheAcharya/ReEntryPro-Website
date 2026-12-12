@@ -157,7 +157,7 @@ Put clean-up cards above Rename To so `Name` picks up their result.
 
 #### Clips on one reel
 
-Applies to Clips · Only when `re:A001` · New name `Reel`, `_`, `Name`
+Applies to `Clips` · Only when `re:A001` · New name `Reel`, `_`, `Name`
 
 | Row | Reel | Current Name | New Name |
 |-----|------|--------------|----------|
@@ -184,7 +184,7 @@ Only when `kd:marker -mk:chapter` · New name `Marker Type`, `␣·␣`, `Name`
 
 #### Captions renamed earlier
 
-Applies to Captions · Only when `st:applied` · New name `Caption Language`, `:␣`, `Name`
+Applies to `Captions` · Only when `st:applied` · New name `Caption Language`, `:␣`, `Name`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -197,7 +197,7 @@ Applies to Captions · Only when `st:applied` · New name `Caption Language`, `:
 
 Show empty Info fields with `st:empty` in [Search](/user-guide/search).
 
-Applies to Metadata · Only when `kd:scene st:empty` · New name `TBD`
+Applies to `Metadata` · Only when `kd:scene st:empty` · New name `TBD`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -208,7 +208,7 @@ A Metadata row's name is the field's value, so this fills the empty Scene fields
 
 #### Reel and camera angle
 
-Applies to Clips · Only when `re:A001 an:A` · New name `Reel`, `_`, `Camera Angle`, `_`, `Name`
+Applies to `Clips` · Only when `re:A001 an:A` · New name `Reel`, `_`, `Camera Angle`, `_`, `Name`
 
 | Row | Reel, Camera Angle | Current Name | New Name |
 |-----|--------------------|--------------|----------|

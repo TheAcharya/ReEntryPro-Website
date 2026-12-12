@@ -15,7 +15,7 @@ Main Window
 
 **ReEntry Pro** opens both timeline and library Final Cut Pro XML — a single project export (`.fcpxml`) or a library package (`.fcpxmld`). Bring either into the app in any of these ways:
 
-- File › Open XML… (++cmd+o++)
+- `File` → `Open XML…` (++cmd+o++)
 - Drag a `.fcpxml` or `.fcpxmld` onto the window
 - Drag a timeline or a library out of Final Cut Pro
 - Double-click a Final Cut XML file that opens with **ReEntry Pro**
@@ -40,14 +40,14 @@ The icon beside each name is Final Cut Pro's own glyph for the row's kind. A cli
 
 - Characters an operation would remove appear in red on Current Name.
 - Characters an operation would add appear in green on New Name.
-- When a [Marker Type](/user-guide/operations/marker-type) card would change a marker, New Name also shows a green From → To type line.
+- When a [Marker Type](/user-guide/operations/marker-type) card would change a marker, New Name also shows a green `From → To` type line.
 
 ### Selection
 
 - Click a row to tick or untick it.
 - ++shift++-click selects a range among the visible rows.
-- Operation › Select All Items selects every visible row.
-- Operation › Deselect All Items clears the ticks.
+- `Operation` → `Select All Items` selects every visible row.
+- `Operation` → `Deselect All Items` clears the ticks.
 - Footer buttons Select All and Deselect All do the same.
 
 !!! info "Info"
@@ -55,7 +55,7 @@ The icon beside each name is Final Cut Pro's own glyph for the row's kind. A cli
 
 ### Rename by hand
 
-Double-click a row (or choose Rename… from its context menu) to edit the New Name field directly.
+Double-click a row (or choose `Rename…` from its context menu) to edit the New Name field directly.
 
 - ++return++ commits the name (one undo step, like a single-row Apply).
 - ++escape++ cancels.
@@ -132,11 +132,11 @@ Send to Final Cut Pro writes a renamed copy and opens it in Final Cut Pro. Only 
 
 ### Export Rename Report
 
-File › Export Rename Report… (++shift+cmd+e++) writes a CSV of every item you have applied since the file was opened — Document, Project, Kind, Original Name, New Name, Original Type, New Type, and Timecode. Applied changes only, so the report matches what Save and Send write.
+`File` → `Export Rename Report…` (++shift+cmd+e++) writes a CSV of every item you have applied since the file was opened — Document, Project, Kind, Original Name, New Name, Original Type, New Type, and Timecode. Applied changes only, so the report matches what Save and Send write.
 
 ### Export Current Names
 
-File › Export Current Names… (++option+shift+cmd+e++) writes a CSV of the rows in the list now (kind filter and Search decide which) — ID, Document, Project, Kind, Current Name, and New Name. Edit only the New Name column in a spreadsheet, then Import the file into a [From List](/user-guide/operations/from-list) card.
+`File` → `Export Current Names…` (++option+shift+cmd+e++) writes a CSV of the rows in the list now (kind filter and Search decide which) — ID, Document, Project, Kind, Current Name, and New Name. Edit only the New Name column in a spreadsheet, then Import the file into a [From List](/user-guide/operations/from-list) card.
 
 !!! info "Info"
     Exported lists match each row by ID and current name. If you rename a row after exporting, or change Current Name in the sheet, that line is left unchanged on Import.
@@ -192,9 +192,9 @@ The clips inside a multicam clip's angles are Final Cut Pro's own copies of the 
 
 ## Cache
 
-File › Show Cache reveals the cache folder **ReEntry Pro** uses for temporary copies and Send files.
+`File` → `Show Cache` reveals the cache folder **ReEntry Pro** uses for temporary copies and Send files.
 
-File › Clean Cache (++cmd+k++) removes cache items that are not in use by an open document. At launch, items older than one day are cleared automatically.
+`File` → `Clean Cache` (++cmd+k++) removes cache items that are not in use by an open document. At launch, items older than one day are cleared automatically.
 
 !!! info "Info"
     Clean Cache never deletes a file an open document still needs, and it waits if a task is running. Recent Send copies are kept briefly so Final Cut Pro can finish importing them.

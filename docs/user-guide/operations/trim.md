@@ -115,7 +115,7 @@ A search that a row must match for this card to change it, written like the list
 
 #### Before the text
 
-Trim type Crop · Text `_BACKUP` · Position Before
+Trim type `Crop` · Text `_BACKUP` · Position `Before`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -125,7 +125,7 @@ The text and everything after it are removed.
 
 #### At the first match only
 
-Trim type Crop · Text `_` · Position Before
+Trim type `Crop` · Text `_` · Position `Before`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -135,7 +135,7 @@ The name is cut at the first underscore.
 
 #### After the text
 
-Trim type Crop · Text `_BACKUP` · Position After
+Trim type `Crop` · Text `_BACKUP` · Position `After`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -146,7 +146,7 @@ The text is kept, so the name can end with it.
 
 #### Text not found
 
-Trim type Crop · Text `x` · Position Before
+Trim type `Crop` · Text `x` · Position `Before`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -158,7 +158,7 @@ Nothing is cut when the text is not in the name.
 
 #### Both ends
 
-Trim type Spaces · Position Both
+Trim type `Spaces` · Position `Both`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -169,7 +169,7 @@ Trim type Spaces · Position Both
 
 #### One end
 
-Trim type Spaces
+Trim type `Spaces`
 
 | Position | Current Name | New Name |
 |----------|--------------|----------|
@@ -178,7 +178,7 @@ Trim type Spaces
 
 #### Everywhere
 
-Trim type Spaces · Position All
+Trim type `Spaces` · Position `All`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -194,7 +194,7 @@ Hyphens and underscores stay; only spaces go.
 
 #### From the start
 
-Trim type Character Range · From `1` · To `2`
+Trim type `Character Range` · From `1` · To `2`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -203,7 +203,7 @@ Trim type Character Range · From `1` · To `2`
 
 #### In the middle
 
-Trim type Character Range · From `2` · To `4`
+Trim type `Character Range` · From `2` · To `4`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -213,7 +213,7 @@ Characters 2, 3, and 4 are removed.
 
 #### From the end
 
-Trim type Character Range · From `-2` · To `-1`
+Trim type `Character Range` · From `-2` · To `-1`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -223,7 +223,7 @@ The last two characters are removed.
 
 #### Counting from both ends
 
-Trim type Character Range · From `3` · To `-2`
+Trim type `Character Range` · From `3` · To `-2`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -234,7 +234,7 @@ On `ABCDEF` the range is the third to the second-last character. On `ABC` the tw
 
 #### Outside the name
 
-Trim type Character Range · From `8` · To `11`
+Trim type `Character Range` · From `8` · To `11`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -246,7 +246,7 @@ The range is past the end of the name, so nothing is removed.
 
 #### From the start
 
-Trim type First & Last Character · Count `2` · Position First
+Trim type `First & Last Character` · Count `2` · Position `First`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -255,7 +255,7 @@ Trim type First & Last Character · Count `2` · Position First
 
 #### From the end
 
-Trim type First & Last Character · Count `2` · Position Last
+Trim type `First & Last Character` · Count `2` · Position `Last`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -266,7 +266,7 @@ The emoji counts as one character; the space before it stays.
 
 #### From both ends
 
-Trim type First & Last Character · Count `2` · Position Both
+Trim type `First & Last Character` · Count `2` · Position `Both`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -278,7 +278,7 @@ Two characters come off each end.
 
 #### Both ends
 
-Trim type Custom Characters · Custom Characters `_` · Position Both
+Trim type `Custom Characters` · Custom Characters `_` · Position `Both`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -287,7 +287,7 @@ Trim type Custom Characters · Custom Characters `_` · Position Both
 
 #### One end, several characters
 
-Trim type Custom Characters · Custom Characters `_-` · Position Last
+Trim type `Custom Characters` · Custom Characters `_-` · Position `Last`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -297,7 +297,7 @@ Underscores and hyphens are removed from the end, in any order.
 
 #### Everywhere
 
-Trim type Custom Characters · Position All
+Trim type `Custom Characters` · Position `All`
 
 | Custom Characters | Current Name | New Name |
 |-------------------|--------------|----------|
@@ -307,7 +307,7 @@ Trim type Custom Characters · Position All
 
 #### Empty means a space
 
-Trim type Custom Characters · Custom Characters empty · Position Both
+Trim type `Custom Characters` · Custom Characters empty · Position `Both`
 
 | Current Name | New Name |
 |--------------|----------|
@@ -317,7 +317,7 @@ Trim type Custom Characters · Custom Characters empty · Position Both
 
 #### Crop temp-style To Do markers
 
-Only when `nm:temp|tmp mk:todo` · Trim type Crop · Text `__` · Position Before
+Only when `nm:temp|tmp mk:todo` · Trim type `Crop` · Text `__` · Position `Before`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -326,7 +326,7 @@ Only when `nm:temp|tmp mk:todo` · Trim type Crop · Text `__` · Position Befor
 
 #### Spaces on captions only
 
-Applies to Captions · Trim type Spaces · Position Both
+Applies to `Captions` · Trim type `Spaces` · Position `Both`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -337,7 +337,7 @@ Clips are outside Applies to, so they keep their spaces.
 
 #### One clip's markers
 
-Applies to Marker Names · Only when `cl:Broll_01` · Trim type Character Range · From `1` · To `3`
+Applies to `Marker Names` · Only when `cl:Broll_01` · Trim type `Character Range` · From `1` · To `3`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -348,18 +348,18 @@ Applies to Marker Names · Only when `cl:Broll_01` · Trim type Character Range 
 
 #### Names containing TEMP
 
-Only when `nm:temp|tmp` · Trim type First & Last Character · Count `2` · Position First
+Only when `nm:temp|tmp` · Trim type `First & Last Character` · Count `2` · Position `First`
 
 | Current Name | New Name |
 |--------------|----------|
 | `__Wide__TEMP` | `Wide__TEMP` |
 | `__Wide__FINAL` | `__Wide__FINAL` |
 
-With Position Both, `__Wide__TEMP` would also lose `MP` and become `Wide__TE`.
+With Position `Both`, `__Wide__TEMP` would also lose `MP` and become `Wide__TE`.
 
 #### Every marker except chapters
 
-Applies to Marker Names · Only when `-mk:chapter` · Trim type Custom Characters · Custom Characters `*` · Position All
+Applies to `Marker Names` · Only when `-mk:chapter` · Trim type `Custom Characters` · Custom Characters `*` · Position `All`
 
 | Row | Current Name | New Name |
 |-----|--------------|----------|
@@ -371,7 +371,7 @@ A `-` before a code leaves out what it matches.
 
 #### One reel and take
 
-Applies to Clips · Only when `re:A001 tk:1` · Trim type Crop · Text `_` · Position Before
+Applies to `Clips` · Only when `re:A001 tk:1` · Trim type `Crop` · Text `_` · Position `Before`
 
 | Row | Take | Current Name | New Name |
 |-----|------|--------------|----------|

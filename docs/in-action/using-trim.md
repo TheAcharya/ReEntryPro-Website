@@ -18,7 +18,7 @@ social:
 2. Bring in a timeline or a library, in any of these ways:
     - Drag a project or a library out of Final Cut Pro onto the **ReEntry Pro** window.
     - Drop a `.fcpxml` or `.fcpxmld` file onto the window.
-    - Choose File › Open XML… (++cmd+o++).
+    - Choose `File` → `Open XML…` (++cmd+o++).
 3. The list shows every item **ReEntry Pro** can rename, all ticked. Untick any row you want to leave alone.
 
 !!! info "Info"
@@ -38,7 +38,7 @@ Your browser does not support the video tag.
 ### Cut captions at a character
 
 1. Press ++cmd+8++ to show only Captions.
-2. Choose Trim from the card's menu. Trim type starts on Crop.
+2. Choose `Trim` from the card's menu. Trim type starts on `Crop`.
 3. In Text, type the character to cut at, such as `#`.
 4. Leave Position on Before, so the `#` and everything after it are removed.
 5. Check the New Name column, then save or send the names, as described in [Save or Send](#save-or-send).
@@ -55,8 +55,8 @@ Your browser does not support the video tag.
 
 ### Keep everything up to a character
 
-1. Choose Trim type Crop.
-2. Set Text to `_` and Position to After.
+1. Choose Trim type `Crop`.
+2. Set Text to `_` and Position to `After`.
 
 | Current Name | New Name |
 |--------------|----------|
@@ -64,7 +64,7 @@ Your browser does not support the video tag.
 
 ### Tidy spaces
 
-1. Choose Trim type Spaces.
+1. Choose Trim type `Spaces`.
 2. Leave Position on Both to tidy the ends, or choose All to remove every space.
 
 | Position | Current Name | New Name |
@@ -76,7 +76,7 @@ Your browser does not support the video tag.
 
 ### Remove characters by position
 
-1. Choose Trim type Character Range.
+1. Choose Trim type `Character Range`.
 2. Set From and To. Positive numbers count from the start (`1` is the first character), negative from the end (`-1` is the last).
 
 | From, To | Current Name | New Name |
@@ -87,7 +87,7 @@ Your browser does not support the video tag.
 
 ### Remove a number of characters from the ends
 
-1. Choose Trim type First & Last Character.
+1. Choose Trim type `First & Last Character`.
 2. Set Count, and choose First, Last, or Both.
 
 | Count, Position | Current Name | New Name |
@@ -97,7 +97,7 @@ Your browser does not support the video tag.
 
 ### Remove characters you choose
 
-1. Choose Trim type Custom Characters.
+1. Choose Trim type `Custom Characters`.
 2. In Custom Characters, type the characters, such as `_-`.
 3. Choose Both for the ends, or All for everywhere.
 
@@ -108,7 +108,7 @@ Your browser does not support the video tag.
 
 ### Trim only temp-style To Do markers
 
-1. Choose Trim type Crop, set Text to `__`, and leave Position on Before.
+1. Choose Trim type `Crop`, set Text to `__`, and leave Position on Before.
 2. In Only when, type `nm:temp|tmp mk:todo`.
 
 | Row | Current Name | New Name |
@@ -122,7 +122,7 @@ When the New Name column looks right, choose how to keep the names:
 
 | Button | Shortcut | What it does |
 |--------|----------|--------------|
-| Apply | ++cmd+s++ | Changes the names inside **ReEntry Pro**. Nothing is written yet, and Edit › Undo Rename takes it back |
+| Apply | ++cmd+s++ | Changes the names inside **ReEntry Pro**. Nothing is written yet, and `Edit` → `Undo Rename` takes it back |
 | Send to Final Cut Pro | ++option+cmd+s++ | Writes a renamed copy and opens it in Final Cut Pro, which asks which library to import it into |
 | Save | ++shift+cmd+s++ | Writes a new `.fcpxmld` or `.fcpxml` file |
 
