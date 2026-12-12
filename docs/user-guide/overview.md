@@ -26,7 +26,7 @@ ReEntry Pro's Mac App Store Page
 7. Start using **ReEntry Pro** and have fun!
 
 !!! info "Info"
-    `Apply` commits the preview in the open document. `Save` and `Send to Final Cut Pro` write a new file — the XML you opened is never modified. See [Main Window](/user-guide/main-window/#apply-save-and-send).
+    `Apply` commits the preview in the open document. `Save` and `Send to Final Cut Pro` write a new file — the XML you opened is never modified. See also [Main Window](/user-guide/main-window/#apply-save-and-send).
 
 ## Uninstall
 

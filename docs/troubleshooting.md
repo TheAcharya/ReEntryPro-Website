@@ -17,7 +17,7 @@ This opens the Logs folder in Finder. Application activity is written to `reentr
 !!! info "Info"
     Both files live under Application Support for **ReEntry Pro**. Share them only if you are comfortable doing so when requesting support — they may include timeline and file names from your machine.
 
-See also [Open Preference Folder](/user-guide/settings/#open-preference-folder).
+See also [Settings › Open Preference Folder](/user-guide/settings/#open-preference-folder).
 
 ## Drop a Final Cut Pro XML file or library
 
@@ -48,7 +48,7 @@ The list shows No matching items or the status bar says Nothing to show when Sea
 1. Clear the search field.
 2. Press ++cmd+0++ for All Items, or choose the kind you need (++cmd+1++–++cmd+9++).
 
-See also [Search](/user-guide/search) and [Kind filter](/user-guide/main-window/#kind-filter).
+See also [Search](/user-guide/search) and [Main Window › Kind filter](/user-guide/main-window/#kind-filter).
 
 ## Hidden markers are missing from the list
 
@@ -71,13 +71,13 @@ See also [Main Window › Metadata](/user-guide/main-window/#metadata).
 
 ## Events, titles, or keywords are not in the list
 
-**ReEntry Pro** does not list events, titles, generators, keywords, keyword or smart collections, folders, effects, transitions, or gaps, so they cannot be renamed here. Rename them in Final Cut Pro. See [FAQ › Why doesn't ReEntry Pro rename events, titles, or keywords?](/faq/#why-doesnt-reentry-pro-rename-events-titles-or-keywords)
+**ReEntry Pro** does not list events, titles, generators, keywords, keyword or smart collections, folders, effects, transitions, or gaps, so they cannot be renamed here. Rename them in Final Cut Pro. See also [FAQ › Why doesn't ReEntry Pro rename events, titles, or keywords?](/faq/#why-doesnt-reentry-pro-rename-events-titles-or-keywords)
 
 ## A clip shows the plain Clips icon
 
 A clip's icon shows its media type: video with audio, video only, audio only, still image, or layered graphic. A clip keeps the plain Clips icon, and Search `kd:audio`, `kd:still`, and the like do not find it, when the file does not describe its media, or when it holds a generator rather than media.
 
-It is still listed under Clips and can be renamed like any other clip. See [Main Window › Clips and media types](/user-guide/main-window/#clips-and-media-types).
+It is still listed under Clips and can be renamed like any other clip. See also [Main Window › Clips and media types](/user-guide/main-window/#clips-and-media-types).
 
 ## A Metadata field cannot be filled
 
@@ -100,7 +100,7 @@ A short code keeps reading until the next code, so words after it become part of
 
 See also [Search › Words before codes](/user-guide/search/#words-before-codes).
 
-## OR (|) or has-a-value (*) is not working
+## Searching for either value, or any value, is not working
 
 | Rule | Example |
 |------|---------|
@@ -108,9 +108,9 @@ See also [Search › Words before codes](/user-guide/search/#words-before-codes)
 | `*` means "has any value" only as a code's whole value | `sc:*`; on its own, `*` searches for an asterisk |
 | Inside quotes, the pipe and `*` are ordinary characters | A quoted value is one value |
 
-See [Search › Either one](/user-guide/search/#either-one) and [Search › Has a value](/user-guide/search/#has-a-value).
+See also [Search › Either one](/user-guide/search/#either-one) and [Search › Has a value](/user-guide/search/#has-a-value).
 
-## kd:angle does not find Camera Angle rows
+## Searching for angles does not find Camera Angle rows
 
 `kd:angle` finds multicam angles, listed under Multicam. Camera Angle is an Info field: find its rows with `kd:camera angle` or `kd:camera`, and search its values with `an:`.
 
@@ -122,7 +122,7 @@ See [Search › Either one](/user-guide/search/#either-one) and [Search › Has 
 | [Applies to](/user-guide/operations/#applies-to) leaves out that kind | Tick the kind, or choose All Items |
 | [Only when](/user-guide/operations/#only-when) does not match the row | Write it against the Current Name; it is tested before any card runs |
 | The row is not ticked, or the kind filter or Search hides it | Tick it, press ++cmd+0++, or clear Search |
-| A Metadata Tag has no value for the row | A grey note such as No Project says which; see [A Metadata Tag has no value for this row](#a-metadata-tag-has-no-value-for-this-row) |
+| A Metadata Tag has no value for the row | A grey note such as No Project says which; see also [A Metadata Tag has no value for this row](#a-metadata-tag-has-no-value-for-this-row) |
 | The card's text is not in the name | For Find & Replace and Regular Expression, nothing matched |
 
 ## A Metadata Tag has no value for this row
@@ -246,9 +246,9 @@ See also [Operations › Only when](/user-guide/operations/#only-when) and [FAQ 
 
 It does not. Only when always tests the Current Name (and the row’s other fields) as they are before the stack runs. If Find & Replace turns `TEMP` into `FINAL`, a later Only when `nm:FINAL` still fails for that row in the same Apply. Put the condition on the original text, or Apply first, then run a second stack against the new Current Names.
 
-## I put mk:chapter in Search but other cards still need those rows
+## Search hides rows that other cards still need
 
-Search hides non-matching rows from every card. Clear Search (or widen it), then put `mk:chapter` in Only when on the card that should be chapter-only. Leave Only when empty on cards that should still touch every selected row.
+For example, typing `mk:chapter` in Search leaves only chapter markers, and it hides every other row from every card. Clear Search (or widen it), then put `mk:chapter` in Only when on the card that should be chapter-only. Leave Only when empty on cards that should still touch every selected row.
 
 ## Empty Metadata / hidden markers never appear for Only when
 
@@ -263,7 +263,7 @@ Search is never stored with a saved operation. Put lasting filters in each card�
 | Cause | Fix |
 |-------|-----|
 | The row is hidden by the kind filter or Search | Show it: press ++cmd+0++ or clear Search |
-| The caption is locked (mixed styling) | It cannot be renamed; see [Caption has mixed styling](#caption-has-mixed-styling-text-could-not-be-matched) |
+| The caption is locked (mixed styling) | It cannot be renamed; see also [Caption has mixed styling](#caption-has-mixed-styling-text-could-not-be-matched) |
 | A caption with several text blocks has the wrong number of lines, or an empty line | Type one line per block, with ++option+return++ between them |
 | The typed name is empty or has invalid characters | Type a name with visible characters |
 
@@ -312,7 +312,7 @@ A [From List](/user-guide/operations/from-list) card leaves a row alone when:
 | Exported Current Names: the line no longer matches | The row was renamed after the export, or ID or Current Name was edited in the sheet |
 | The new name is blank or the same as the current name | Fill in New Name in the list |
 
-Check the card's status line. For exported lists, edit only New Name in the spreadsheet — see [Export Current Names](/user-guide/main-window/#export-current-names).
+Check the card's status line. For exported lists, edit only New Name in the spreadsheet — see also [Main Window › Export Current Names](/user-guide/main-window/#export-current-names).
 
 ## From List's status line is orange
 
@@ -376,7 +376,7 @@ Apply first, then export.
 
 Read the button tooltip for the exact reason. Wait for the status bar to finish if a task is running.
 
-See also [Apply, Save, and Send](/user-guide/main-window/#apply-save-and-send).
+See also [Main Window › Apply, Save, and Send](/user-guide/main-window/#apply-save-and-send).
 
 ## Buttons greyed out while a task runs
 
@@ -471,7 +471,7 @@ The clips inside a multicam clip's angles are Final Cut Pro's own copies of the 
 2. Rename those rows, then Save or Send.
 
 !!! info "Info"
-    A multicam angle's own name (A, B, C) is separate again: it is listed under Multicam and found with `kd:angle`. See [FAQ › Multicam angle and Camera Angle](/faq/#what-is-the-difference-between-a-multicam-angle-and-camera-angle).
+    A multicam angle's own name (A, B, C) is separate again: it is listed under Multicam and found with `kd:angle`. See also [FAQ › Multicam angle and Camera Angle](/faq/#what-is-the-difference-between-a-multicam-angle-and-camera-angle).
 
 ## Final Cut Pro shows FCPXML warnings on import
 

@@ -102,7 +102,7 @@ Your browser does not support the video tag.
 | Chapter marker in Scene 13 | `Draft – intro` | `Final – intro` |
 | To Do marker in Scene 13 | `Draft – fix` | `Draft – fix` |
 
-Only when picks the rows this card changes; every other row passes through. See [Only when](/user-guide/operations/#only-when).
+Only when picks the rows this card changes; every other row passes through. See also [Operations › Only when](/user-guide/operations/#only-when).
 
 ## Save or Send
 

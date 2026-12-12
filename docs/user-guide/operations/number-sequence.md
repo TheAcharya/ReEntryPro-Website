@@ -79,11 +79,11 @@ Off <span class="md-badge">Default</span>. When on, the count starts again from 
 
 ### Applies to
 
-Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See [Applies to](/user-guide/operations/#applies-to).
+Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See also [Operations › Applies to](/user-guide/operations/#applies-to).
 
 ### Only when
 
-A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See [Only when](/user-guide/operations/#only-when).
+A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See also [Operations › Only when](/user-guide/operations/#only-when).
 
 !!! info "Info"
     Only the rows this card changes are counted: selected, visible, inside Applies to, and matching Only when. A row left out takes no number, and neither does a row that cannot be renamed, such as a locked caption. Each Number Sequence card keeps its own count.
@@ -275,5 +275,3 @@ Applies to Captions · Only when `st:applied` · Location Before name
 `st:applied` finds rows renamed by an earlier Apply since the file was opened.
 
 !!! guide "[Using Number Sequence](/in-action/using-number-sequence/)"
-
-!!! guide "[Operations](/user-guide/operations)"

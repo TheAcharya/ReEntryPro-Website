@@ -83,7 +83,7 @@ pj:"Scene 13"
 ```
 
 !!! info "Info"
-    Because a code reads until the next code, put free words before codes. See [Words before codes](#words-before-codes).
+    Because a code reads until the next code, put free words before codes. See also [Words before codes](#words-before-codes).
 
 <hr>
 
@@ -176,7 +176,7 @@ in:
 | `in:multicam` | Only the Info fields of the clips inside multicam angles |
 
 !!! info "Info"
-    The same name can be on a browser clip and its timeline copy; `in:` lets you rename one without the other. `in:multicam` rows are Final Cut Pro's own copies of the browser clips, inside each multicam angle. See [Main Window › Metadata](/user-guide/main-window/#metadata).
+    The same name can be on a browser clip and its timeline copy; `in:` lets you rename one without the other. `in:multicam` rows are Final Cut Pro's own copies of the browser clips, inside each multicam angle. See also [Main Window › Metadata](/user-guide/main-window/#metadata).
 
 <hr>
 
@@ -335,7 +335,7 @@ cf:
 | `kd:caption lg:en cf:itt` | English ITT captions |
 
 !!! info "Info"
-    A caption with mixed styling stays in the list when it matches, but a card that would change it shows a problem. See [Main Window › Captions](/user-guide/main-window/#captions).
+    A caption with mixed styling stays in the list when it matches, but a card that would change it shows a problem. See also [Main Window › Captions](/user-guide/main-window/#captions).
 
 <hr>
 
@@ -366,7 +366,7 @@ Status is searched only with `st:`; free words never match it. A value matches t
 | `kd:reel st:empty` | Empty Reel fields, ready to fill in |
 
 !!! info "Info"
-    Without `st:hidden`, hidden markers stay out of the list, the kind counts, numbering, and Apply. Without `st:empty`, empty Metadata fields stay out of the list. See [Main Window › Hidden markers](/user-guide/main-window/#hidden-markers) and [Main Window › Metadata](/user-guide/main-window/#metadata).
+    Without `st:hidden`, hidden markers stay out of the list, the kind counts, numbering, and Apply. Without `st:empty`, empty Metadata fields stay out of the list. See also [Main Window › Hidden markers](/user-guide/main-window/#hidden-markers) and [Main Window › Metadata](/user-guide/main-window/#metadata).
 
 !!! info "Info"
     Search never limits what Save or Send write: they write every name you have applied. It only decides which rows the preview and Apply can touch.
@@ -481,7 +481,7 @@ The toolbar Filter picks the kind first, and the search narrows within it. Both 
 | Saved with the operation | No | Yes |
 | Hidden markers and empty fields | Lists them with `st:hidden` or `st:empty` | Cannot reach them unless Search lists them |
 
-See [Operations › Only when](/user-guide/operations/#only-when).
+See also [Operations › Only when](/user-guide/operations/#only-when).
 
 <hr>
 
@@ -592,8 +592,4 @@ Type `kd:caption lg:english cf:srt` and run [Change Case](/user-guide/operations
 !!! info "Info"
     To keep the filter with a saved operation, put it on the card's Only when (`lg:english cf:srt`) instead: Search is not saved with the stack.
 
-!!! guide "[Only when](/user-guide/operations/#only-when)"
-
-!!! guide "[Main Window](/user-guide/main-window)"
-
-!!! guide "[FAQ](/faq/#what-is-the-difference-between-search-and-only-when)"
+See also [Operations › Only when](/user-guide/operations/#only-when), [Main Window](/user-guide/main-window), and [FAQ › Search and Only when](/faq/#what-is-the-difference-between-search-and-only-when).

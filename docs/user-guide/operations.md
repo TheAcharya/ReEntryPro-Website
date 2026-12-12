@@ -146,7 +146,7 @@ Load replaces the stack. If you have unsaved card changes, Load asks before repl
 
 1. Build the stack and check the preview.
 2. Confirm the right rows are selected and visible.
-3. Press Apply (++cmd+s++) — see [Main Window](/user-guide/main-window/#apply-save-and-send).
+3. Press Apply (++cmd+s++) — see also [Main Window](/user-guide/main-window/#apply-save-and-send).
 4. Save or Send when you want a file on disk.
 
 !!! info "Info"

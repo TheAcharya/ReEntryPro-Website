@@ -101,11 +101,11 @@ Each character in the list is removed on its own; `_-` removes underscores and h
 
 ### Applies to
 
-Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See [Applies to](/user-guide/operations/#applies-to).
+Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See also [Operations › Applies to](/user-guide/operations/#applies-to).
 
 ### Only when
 
-A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See [Only when](/user-guide/operations/#only-when).
+A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See also [Operations › Only when](/user-guide/operations/#only-when).
 
 <hr>
 
@@ -379,5 +379,3 @@ Applies to Clips · Only when `re:A001 tk:1` · Trim type Crop · Text `_` · Po
 | Clip on reel A001 | `2` | `A001_T2_Wide` | `A001_T2_Wide` |
 
 !!! guide "[Using Trim](/in-action/using-trim/)"
-
-!!! guide "[Operations](/user-guide/operations)"

@@ -27,7 +27,7 @@ The text to look for in the name. It is matched exactly as typed: a full stop is
 What to put in place of each match. Type text, insert [Metadata Tags](/user-guide/metadata-tags) with the + button, or both. Leave it empty to delete the matched text.
 
 !!! info "Info"
-    A tag in Replace only matters when Find is in the name. If a tag has no value for a row (for example No Project), the row keeps its name and a grey note says why. See [Missing tags](/user-guide/metadata-tags/#missing-tags).
+    A tag in Replace only matters when Find is in the name. If a tag has no value for a row (for example No Project), the row keeps its name and a grey note says why. See also [Metadata Tags › Missing tags](/user-guide/metadata-tags/#missing-tags).
 
 ### Occurrence
 
@@ -52,11 +52,11 @@ Off <span class="md-badge">Default</span>. When on, each replacement copies the 
 
 ### Applies to
 
-Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See [Applies to](/user-guide/operations/#applies-to).
+Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See also [Operations › Applies to](/user-guide/operations/#applies-to).
 
 ### Only when
 
-A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See [Only when](/user-guide/operations/#only-when).
+A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See also [Operations › Only when](/user-guide/operations/#only-when).
 
 <hr>
 
@@ -266,5 +266,3 @@ Only when `nt:pickup` · Find `Cue` · Replace `Pickup cue` · Occurrence First
 `nt:` reads the clip's Notes from Final Cut Pro's Info inspector, not a marker's note. A marker answers with the Notes of the clip it sits on.
 
 !!! guide "[Using Find & Replace](/in-action/using-find-replace/)"
-
-!!! guide "[Operations](/user-guide/operations)"

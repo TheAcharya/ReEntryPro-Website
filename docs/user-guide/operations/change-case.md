@@ -53,7 +53,7 @@ The first letter of each word becomes a capital. The rest of each word is left a
 - Camera names such as `A001_C002` are left alone, and spacing is kept.
 
 !!! info "Info"
-    For a conventional title from a name in capitals, put a lowercase card above Title Case. See [Title Case from capitals](#title-case-from-capitals).
+    For a conventional title from a name in capitals, put a lowercase card above Title Case. See also [Title Case from capitals](#title-case-from-capitals).
 
 #### camelCase
 
@@ -68,11 +68,11 @@ Spaces, hyphens, and full stops split words, and so does a change from lower to 
 
 ### Applies to
 
-Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See [Applies to](/user-guide/operations/#applies-to).
+Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See also [Operations › Applies to](/user-guide/operations/#applies-to).
 
 ### Only when
 
-A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See [Only when](/user-guide/operations/#only-when).
+A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See also [Operations › Only when](/user-guide/operations/#only-when).
 
 <hr>
 
@@ -215,5 +215,3 @@ Applies to Multicam · Only when `in:browser -kd:angle` · Case type snake_case
 Multicam angles are listed under Multicam too, so `-kd:angle` leaves them out.
 
 !!! guide "[Using Change Case](/in-action/using-change-case/)"
-
-!!! guide "[Operations](/user-guide/operations)"

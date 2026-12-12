@@ -60,11 +60,11 @@ Under the list, a status line says how it was read and how many rows it renames 
     Names are used exactly as written. They are never [Metadata Tags](/user-guide/metadata-tags): `[Scene]` in a list is the text `[Scene]`. Spaces around an arrow are dropped. A blank new name leaves its row alone.
 
 !!! info "Info"
-    A caption with several text blocks needs a new name with one line per block. In the list, put that name in double quotes so its line breaks stay inside it. See [Captions](/user-guide/main-window/#captions).
+    A caption with several text blocks needs a new name with one line per block. In the list, put that name in double quotes so its line breaks stay inside it. See also [Main Window › Captions](/user-guide/main-window/#captions).
 
 ### Order
 
-Shown for In Order. The order the rows take the lines in: File Order <span class="md-badge">Default</span>, as they are listed, or Timeline Order, as they play. Rows that never play on a timeline follow, in list order. See [Number Sequence › Order](/user-guide/operations/number-sequence/#order).
+Shown for In Order. The order the rows take the lines in: File Order <span class="md-badge">Default</span>, as they are listed, or Timeline Order, as they play. Rows that never play on a timeline follow, in list order. See also [Number Sequence › Order](/user-guide/operations/number-sequence/#order).
 
 ### Restart for each project
 
@@ -76,11 +76,11 @@ Shown for Pairs. Off <span class="md-badge">Default</span>. When off, `room tone
 
 ### Applies to
 
-Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See [Applies to](/user-guide/operations/#applies-to).
+Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See also [Operations › Applies to](/user-guide/operations/#applies-to).
 
 ### Only when
 
-A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See [Only when](/user-guide/operations/#only-when).
+A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See also [Operations › Only when](/user-guide/operations/#only-when).
 
 !!! info "Info"
     With In Order, only the rows this card changes take a line: selected, visible, inside Applies to, and matching Only when. A row left out does not use up a line.
@@ -290,5 +290,3 @@ Applies to Metadata · Only when `kd:reel st:empty` · List In Order · Names `A
 | Reel (empty) | *(empty)* | `A002` |
 
 !!! guide "[Using From List](/in-action/using-from-list/)"
-
-!!! guide "[Operations](/user-guide/operations)"

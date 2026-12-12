@@ -14,7 +14,7 @@ See also [Overview](/user-guide/overview) and [Main Window](/user-guide/main-win
 
 Yes. **ReEntry Pro** opens both timeline and library Final Cut Pro XML — a single project export (`.fcpxml`) or a library package (`.fcpxmld`). Drag either from Final Cut Pro, drop a file onto the window, or use File › Open XML… (++cmd+o++).
 
-See also [Opening a document](/user-guide/main-window/#opening-a-document).
+See also [Main Window › Opening a document](/user-guide/main-window/#opening-a-document).
 
 ## Can I open several files at once?
 
@@ -59,11 +59,11 @@ No. The file or library you open is never overwritten. Save and Send always writ
 
 Marker Names, Marker Notes, Projects, Clips, Compound Clips, Multicam, Synchronized Clips, Captions, and Metadata (Notes, Reel, Scene, Take, Camera Angle, Camera Name). Use the [kind filter](/user-guide/main-window/#kind-filter) (++cmd+0++ through ++cmd+9++) to show one kind at a time.
 
-- Clips of every media type: video with audio, video only, audio only, still images, and layered graphics such as Photoshop files. See [Clips and media types](/user-guide/main-window/#clips-and-media-types).
-- The angles of multicam clips, listed under Multicam. See [Multicam angles](/user-guide/main-window/#multicam-angles).
+- Clips of every media type: video with audio, video only, audio only, still images, and layered graphics such as Photoshop files. See also [Main Window › Clips and media types](/user-guide/main-window/#clips-and-media-types).
+- The angles of multicam clips, listed under Multicam. See also [Main Window › Multicam angles](/user-guide/main-window/#multicam-angles).
 - The Info fields of the clips inside multicam angles, under Metadata.
 
-Events, titles, generators, keywords, collections, effects, transitions, gaps, and media files on disk are not renamed. See [Why doesn't ReEntry Pro rename events, titles, or keywords?](#why-doesnt-reentry-pro-rename-events-titles-or-keywords)
+Events, titles, generators, keywords, collections, effects, transitions, gaps, and media files on disk are not renamed. See also [Why doesn't ReEntry Pro rename events, titles, or keywords?](#why-doesnt-reentry-pro-rename-events-titles-or-keywords)
 
 ## Why doesn't ReEntry Pro rename events, titles, or keywords?
 
@@ -77,7 +77,7 @@ Events, titles, generators, keywords, collections, effects, transitions, gaps, a
 | Smart collections and folders | They organise the browser; they are not names on the timeline |
 | Effects, filters, and transitions | Their names are Final Cut Pro's names for the effect, not names you gave |
 | Gaps | A gap is always called Gap |
-| Media files | **ReEntry Pro** never renames or moves files on disk. See [Does ReEntry Pro rename my media files or change my library?](#does-reentry-pro-rename-my-media-files-or-change-my-library) |
+| Media files | **ReEntry Pro** never renames or moves files on disk. See also [Does ReEntry Pro rename my media files or change my library?](#does-reentry-pro-rename-my-media-files-or-change-my-library) |
 
 Keeping to this scope is what lets **ReEntry Pro** write a renamed copy that Final Cut Pro imports exactly as before, with only the names you chose changed.
 
@@ -104,7 +104,7 @@ When Final Cut Pro builds a multicam clip, it copies each angle's name into the 
 
 Caption rows show the on-screen text, one line per text block. Renames keep each line in place so layout and styling stay intact. Captions with mixed styling, or captions **ReEntry Pro** cannot safely rewrite, stay locked. Hand rename a multi-line caption with one line per block (Option-Return for a new line).
 
-See also [Captions](/user-guide/main-window/#captions).
+See also [Main Window › Captions](/user-guide/main-window/#captions).
 
 ## Which caption formats are supported?
 
@@ -112,7 +112,7 @@ ITT, SRT, and CEA-608 captions, in any language. Rename them like any other row;
 
 Search captions by language and format with `lg:` and `cf:` — for example `lg:english cf:srt`.
 
-## What is Metadata (⌘9)?
+## What is Metadata?
 
 Metadata lists Final Cut Pro Info fields — Notes, Reel, Scene, Take, Camera Angle, and Camera Name — so you can rename or fill them like other rows. Empty fields appear only with `st:empty` in Search.
 
@@ -135,7 +135,7 @@ An existing value that **ReEntry Pro** cannot locate safely in the file is shown
 
 Final Cut Pro exports markers that sit outside the used part of a clip. Those markers are hidden in the timeline. **ReEntry Pro** leaves them out of the list, the kind counts, numbering, and renames unless Search includes `st:hidden`.
 
-See also [Hidden markers](/user-guide/main-window/#hidden-markers).
+See also [Main Window › Hidden markers](/user-guide/main-window/#hidden-markers).
 
 ## What is the operation stack?
 
@@ -157,7 +157,7 @@ See also [Metadata Tags](/user-guide/metadata-tags).
 
 Yes. Double-click a row, or choose Rename… from its context menu, and type the new name. ++return++ confirms it as one undo step; ++escape++ cancels. A caption can have several lines — press ++option+return++ for a new line.
 
-See also [Rename by hand](/user-guide/main-window/#rename-by-hand).
+See also [Main Window › Rename by hand](/user-guide/main-window/#rename-by-hand).
 
 ## Can I rename from a spreadsheet or a shot list?
 
@@ -170,7 +170,7 @@ Yes, with a [From List](/user-guide/operations/from-list) card. There are three 
 | Round trip | File › Export Current Names… (++option+shift+cmd+e++), with only the New Name column edited, then Import… on the card | The exact row each line came from, even when several rows share a name |
 
 !!! info "Info"
-    Save the spreadsheet as CSV UTF-8 or tab-separated text. See [Troubleshooting › Import](/troubleshooting/#cannot-import-this-file) if a file will not import.
+    Save the spreadsheet as CSV UTF-8 or tab-separated text. See also [Troubleshooting › Import](/troubleshooting/#cannot-import-this-file) if a file will not import.
 
 ## Can I change a marker's type without renaming it?
 
@@ -265,13 +265,13 @@ See also [Search](/user-guide/search) and the examples under each [operation](/u
 
 Save and Send include the New Name preview, so you do not need to press Apply first.
 
-See also [Apply, Save, and Send](/user-guide/main-window/#apply-save-and-send).
+See also [Main Window › Apply, Save, and Send](/user-guide/main-window/#apply-save-and-send).
 
 ## Will Final Cut Pro accept the renamed file?
 
 Yes. **ReEntry Pro** does not rebuild the XML. It writes a copy of the original file with only the renamed values changed — every other character, from metadata to effects and retiming, stays exactly as Final Cut Pro wrote it. When a Metadata value is added where there was none, it goes where Final Cut Pro's own format expects it.
 
-If **ReEntry Pro** cannot match a value safely to the original text, it refuses to save rather than risk a damaged file. See [Troubleshooting](/troubleshooting/#the-final-cut-xml-structure-could-not-be-matched).
+If **ReEntry Pro** cannot match a value safely to the original text, it refuses to save rather than risk a damaged file. See also [Troubleshooting](/troubleshooting/#the-final-cut-xml-structure-could-not-be-matched).
 
 ## Final Cut Pro shows FCPXML warnings when I import the renamed file. Why?
 

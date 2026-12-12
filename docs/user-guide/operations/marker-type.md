@@ -58,7 +58,7 @@ To
 
 ### Only when
 
-A search that a marker must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:todo` or `cl:A001`). Empty means every marker. It reads each row as it is before the cards run. See [Only when](/user-guide/operations/#only-when).
+A search that a marker must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:todo` or `cl:A001`). Empty means every marker. It reads each row as it is before the cards run. See also [Operations › Only when](/user-guide/operations/#only-when).
 
 !!! info "Info"
     Marker Type has no Applies to: it only ever changes marker names. Use From to choose by type and Only when for anything else, such as one clip or one project.
@@ -205,5 +205,3 @@ Only when `-st:applied` · From Standard · To Chapter
 Hidden markers are outside the used part of their clip, so Final Cut Pro does not show them. They are not listed, or changed, unless Search includes `st:hidden`.
 
 !!! guide "[Using Marker Type](/in-action/using-marker-type/)"
-
-!!! guide "[Operations](/user-guide/operations)"

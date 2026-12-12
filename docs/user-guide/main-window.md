@@ -62,7 +62,7 @@ Double-click a row (or choose Rename… from its context menu) to edit the New N
 - Leaving the field (Tab or a click outside) commits when the name is valid, otherwise keeps the old name.
 
 !!! info "Info"
-    Hand rename works on any visible row, checked or not. It will not rename a row the filter or search is hiding, or a locked caption. A multi-line caption needs one typed line per text block — use Option-Return for a new line. See [Captions](#captions) below.
+    Hand rename works on any visible row, checked or not. It will not rename a row the filter or search is hiding, or a locked caption. A multi-line caption needs one typed line per text block — use Option-Return for a new line. See also [Captions](#captions) below.
 
 ### Duplicate names
 
@@ -92,7 +92,7 @@ The toolbar filter (and the Filter menu) shows All Items or one kind at a time. 
 | Captions | ++cmd+8++ | The on-screen text of [captions](#captions) | `kd:caption` |
 | Metadata | ++cmd+9++ | The Info fields of clips and media files ([Metadata](#metadata)) | `kd:metadata` |
 
-Within a kind, Search narrows further: `kd:audio` or `kd:still` within Clips, `kd:angle` within Multicam, `kd:reel` within Metadata. See [Search › Kind](/user-guide/search/#kind).
+Within a kind, Search narrows further: `kd:audio` or `kd:still` within Clips, `kd:angle` within Multicam, `kd:reel` within Metadata. See also [Search › Kind](/user-guide/search/#kind).
 
 !!! info "Info"
     A card's [Applies to](/user-guide/operations/#applies-to) and [Only when](/user-guide/operations/#only-when) fields only narrow further inside that card. They never reach rows the kind filter or search has already hidden.
@@ -146,7 +146,7 @@ File › Export Current Names… (++option+shift+cmd+e++) writes a CSV of the ro
 Final Cut Pro exports markers that sit outside the used part of a clip. Those markers are hidden in the timeline. **ReEntry Pro** leaves them out of the list, the kind counts, numbering, and renames unless Search includes `st:hidden`.
 
 !!! info "Info"
-    The open status mentions how many hidden markers were left out. See [Search › Status](/user-guide/search/#status).
+    The open status mentions how many hidden markers were left out. See also [Search › Status](/user-guide/search/#status).
 
 ## Clips and media types
 
@@ -172,7 +172,7 @@ The angles of each multicam clip (A, B, C, and so on) are listed under Multicam,
 Renaming an angle changes only its name. Clips in a project pick their angle by an internal ID, never by name, so nothing else changes.
 
 !!! info "Info"
-    An angle's name is not Final Cut Pro's Camera Angle Info field. When Final Cut Pro builds a multicam clip, it copies each angle's name into the Camera Angle of the clips inside that angle; after that, the two are separate. See [Metadata](#metadata).
+    An angle's name is not Final Cut Pro's Camera Angle Info field. When Final Cut Pro builds a multicam clip, it copies each angle's name into the Camera Angle of the clips inside that angle; after that, the two are separate. See also [Metadata](#metadata).
 
 ## Captions
 
@@ -188,7 +188,7 @@ Metadata (++cmd+9++) lists Final Cut Pro Info fields for clips: Notes, Reel, Sce
 The clips inside a multicam clip's angles are Final Cut Pro's own copies of the browser clips, with Info fields of their own. Their rows say which multicam clip and angle they belong to, such as Camera Angle · Cam 1 · Interview › A, and Search `in:multicam` lists them alone. Changing a copy never changes the browser clip, and the other way round.
 
 !!! info "Info"
-    What you can fill depends on the clip and the XML version: for example, a multicam has no Notes, and older exports may list Notes only. An empty field shows No value in grey, or Inherits “…” when the media the clip plays has a value; filling it in gives the clip a value of its own. See [Search › Status](/user-guide/search/#status) and the Info tags under [Metadata Tags](/user-guide/metadata-tags).
+    What you can fill depends on the clip and the XML version: for example, a multicam has no Notes, and older exports may list Notes only. An empty field shows No value in grey, or Inherits “…” when the media the clip plays has a value; filling it in gives the clip a value of its own. See also [Search › Status](/user-guide/search/#status) and the Info tags under [Metadata Tags](/user-guide/metadata-tags).
 
 ## Cache
 

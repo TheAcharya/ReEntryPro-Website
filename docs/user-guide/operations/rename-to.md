@@ -25,15 +25,15 @@ It starts as the `Name` tag <span class="md-badge">Default</span>, the name as t
     `Name` is the in-progress name from the cards above. `Original Name` is the name as it was when the file was opened. Every other tag reads this row's own information, never another row's preview.
 
 !!! info "Info"
-    If any tag has no value for a row (for example No Project), that row keeps its whole name and a grey note says why. See [Missing tags](/user-guide/metadata-tags/#missing-tags).
+    If any tag has no value for a row (for example No Project), that row keeps its whole name and a grey note says why. See also [Metadata Tags › Missing tags](/user-guide/metadata-tags/#missing-tags).
 
 ### Applies to
 
-Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See [Applies to](/user-guide/operations/#applies-to).
+Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See also [Operations › Applies to](/user-guide/operations/#applies-to).
 
 ### Only when
 
-A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See [Only when](/user-guide/operations/#only-when).
+A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See also [Operations › Only when](/user-guide/operations/#only-when).
 
 <hr>
 
@@ -216,5 +216,3 @@ Applies to Clips · Only when `re:A001 an:A` · New name `Reel`, `_`, `Camera An
 | Clip | `A001`, `B` | `Wide` | `Wide` |
 
 !!! guide "[Using Rename To](/in-action/using-rename-to/)"
-
-!!! guide "[Operations](/user-guide/operations)"

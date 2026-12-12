@@ -23,18 +23,18 @@ The text to add after the name. Type text, insert [Metadata Tags](/user-guide/me
     What you type is always kept as typed, including spaces, brackets, slashes, and colons. Only a tag inserted with + is a tag; typing `[Project]` gives the text `[Project]`.
 
 !!! info "Info"
-    If a tag has no value for a row (for example No Timecode), that row keeps its name and a grey note says why. See [Missing tags](/user-guide/metadata-tags/#missing-tags).
+    If a tag has no value for a row (for example No Timecode), that row keeps its name and a grey note says why. See also [Metadata Tags › Missing tags](/user-guide/metadata-tags/#missing-tags).
 
 !!! info "Info"
     On a caption or note with several lines, the suffix goes at the end of the last line.
 
 ### Applies to
 
-Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See [Applies to](/user-guide/operations/#applies-to).
+Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See also [Operations › Applies to](/user-guide/operations/#applies-to).
 
 ### Only when
 
-A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See [Only when](/user-guide/operations/#only-when).
+A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See also [Operations › Only when](/user-guide/operations/#only-when).
 
 <hr>
 
@@ -210,5 +210,3 @@ Applies to Marker Notes · Only when `cl:A001_C002` · Suffix `␣· check`
 Marker Notes changes the note; tick Marker Names to change the marker's name.
 
 !!! guide "[Using Suffix](/in-action/using-suffix/)"
-
-!!! guide "[Operations](/user-guide/operations)"

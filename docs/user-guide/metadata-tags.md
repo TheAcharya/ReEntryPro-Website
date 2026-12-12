@@ -224,10 +224,4 @@ A row without a project keeps its name but still takes a number. Set Only when t
 
 The marker without a scene is not tried, so it shows no No Scene note. Search `sc:*` would hide that row from every card instead.
 
-!!! guide "[Operations](/user-guide/operations)"
-
-!!! guide "[Rename To](/user-guide/operations/rename-to)"
-
-!!! guide "[Prefix](/user-guide/operations/prefix)"
-
-!!! guide "[Suffix](/user-guide/operations/suffix)"
+See also [Operations](/user-guide/operations), [Rename To](/user-guide/operations/rename-to), [Prefix](/user-guide/operations/prefix), and [Suffix](/user-guide/operations/suffix).

@@ -46,11 +46,11 @@ Off <span class="md-badge">Default</span>. When off, the pattern `take` also mat
 
 ### Applies to
 
-Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See [Applies to](/user-guide/operations/#applies-to).
+Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See also [Operations › Applies to](/user-guide/operations/#applies-to).
 
 ### Only when
 
-A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See [Only when](/user-guide/operations/#only-when).
+A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See also [Operations › Only when](/user-guide/operations/#only-when).
 
 <hr>
 
@@ -541,5 +541,3 @@ Include a name that should not change, like `Interview` above, so the chat avoid
     If the card shows Invalid regular expression, paste the pattern back into the chat with that message and ask it to fix the pattern for NSRegularExpression.
 
 !!! guide "[Using Regular Expression](/in-action/using-regular-expression/)"
-
-!!! guide "[Operations](/user-guide/operations)"

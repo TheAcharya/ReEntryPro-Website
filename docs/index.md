@@ -26,7 +26,7 @@ The advanced batch renaming application crafted for [Final Cut Pro](https://www.
 - Change marker types in bulk, such as To Do to Completed
 - Save and Load reusable operation stacks for repeatable workflows across projects
 - Drag and drop `.fcpxml` / `.fcpxmld` files, or drag timelines and libraries directly from Final Cut Pro
-- Lossless saving: your original file is never touched, and every save goes to a fresh copy for Final Cut Pro
+- Lossless saving that never touches your original file, writing every change to a fresh copy for Final Cut Pro
 - Written in Apple Swift language and SwiftUI framework
 - No hidden costs, no subscriptions, no in-app purchases
 - Available on the Mac App Store
@@ -49,7 +49,7 @@ The advanced batch renaming application crafted for [Final Cut Pro](https://www.
 - Marker Names
 - Marker Notes
 - Projects
-- Clips (Video, Audio, Stills & Layered Graphics)
+- Clips (Video, Audio & Stills)
 - Compound Clips
 - Multicam (Clips & Angles)
 - Synchronized Clips
