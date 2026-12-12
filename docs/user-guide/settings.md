@@ -35,6 +35,11 @@ Opens **ReEntry Pro**'s support folder in Finder, where saved operations and log
 
 ## Notifications
 
+![](/assets/rp-notifications-settings.png)
+/// caption
+Notifications Settings
+///
+
 ### Allow Notifications
 
 By <span class="md-badge">Default</span>, notifications are on.
@@ -43,18 +48,15 @@ When enabled, a macOS banner appears after a successful [Send to Final Cut Pro](
 
 ### Open macOS Notification Settings
 
-![](/assets/rp-notifications-settings.png)
+![](/assets/rp-general-settings-notifications_macOS.png)
 /// caption
-Notifications Settings
+macOS Notification Settings
 ///
 
 Select Open macOS Notification Settings to manage banners for **ReEntry Pro** in System Settings.
 
 !!! info "Info"
-    The in-app [status bar](/user-guide/main-window/#status-bar-and-footer) always shows results, including failures. Notifications are only the extra banner for Send. There is no switch to hide the status bar.
+    If macOS has blocked notifications, turn them on for **ReEntry Pro** in System Settings. **ReEntry Pro** appears there after you allow notifications the first time.
 
 !!! info "Info"
-    Apply, Save, Undo, and other actions stay on the status bar only — they never post a macOS notification.
-
-!!! info "Info"
-    If macOS has blocked notifications, turn them on for **ReEntry Pro** in System Settings. The status bar still shows each result.
+    The [status bar](/user-guide/main-window/#status-bar-and-footer) always shows every result, including failures, and there is no switch to hide it. Send is the only action that also posts a macOS notification; Apply, Save, Undo, and the rest stay on the status bar.
