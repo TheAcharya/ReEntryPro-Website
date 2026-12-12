@@ -1,0 +1,3895 @@
+
+
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="ReEntry Pro allows users to batch rename markers, clips, and metadata from Final Cut Pro.">
+      
+      
+        <meta name="author" content="The Acharya">
+      
+      
+        <link rel="canonical" href="http://reentrypro.theacharya.co/troubleshooting/">
+      
+      
+      
+      
+        <link rel="prev" href="../faq/">
+      
+      
+        <link rel="next" href="../press-kit-media/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../static/favicon.ico">
+      <meta name="generator" content="zensical-0.1.6">
+    
+    
+      
+        <title>Troubleshooting - ReEntry Pro</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.66234c7e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+      
+  
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+    
+      
+      
+    
+  
+  
+  <style>:root{--md-admonition-icon--download:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M11.25%209.331V.75a.75.75%200%200%201%201.5%200v8.58l1.949-2.11A.75.75%200%201%201%2015.8%208.237l-3.25%203.52a.75.75%200%200%201-1.102%200l-3.25-3.52A.75.75%200%201%201%209.3%207.22z%22/%3E%3Cpath%20d%3D%22M2.5%203.75v11.5c0%20.138.112.25.25.25h18.5a.25.25%200%200%200%20.25-.25V3.75a.25.25%200%200%200-.25-.25h-5.5a.75.75%200%200%201%200-1.5h5.5c.966%200%201.75.784%201.75%201.75v11.5A1.75%201.75%200%200%201%2021.25%2017h-6.204c.171%201.375.805%202.652%201.769%203.757A.752.752%200%200%201%2016.25%2022h-8.5a.75.75%200%200%201-.566-1.243c.965-1.105%201.599-2.382%201.77-3.757H2.75A1.75%201.75%200%200%201%201%2015.25V3.75C1%202.784%201.784%202%202.75%202h5.5a.75.75%200%200%201%200%201.5h-5.5a.25.25%200%200%200-.25.25M10.463%2017c-.126%201.266-.564%202.445-1.223%203.5h5.52c-.66-1.055-1.098-2.234-1.223-3.5Z%22/%3E%3C/svg%3E');--md-admonition-icon--file:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3%203a2%202%200%200%201%202-2h9.982a2%202%200%200%201%201.414.586l4.018%204.018A2%202%200%200%201%2021%207.018V21a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2Zm2-.5a.5.5%200%200%200-.5.5v18a.5.5%200%200%200%20.5.5h14a.5.5%200%200%200%20.5-.5V8.5h-4a2%202%200%200%201-2-2v-4Zm10%200v4a.5.5%200%200%200%20.5.5h4a.5.5%200%200%200-.146-.336l-4.018-4.018A.5.5%200%200%200%2015%202.5%22/%3E%3C/svg%3E');--md-admonition-icon--guide:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M1.513%201.96a1.37%201.37%200%200%201%201.499-.21l19.335%209.215a1.147%201.147%200%200%201%200%202.07L3.012%2022.25a1.374%201.374%200%200%201-1.947-1.46L2.49%2012%201.065%203.21a1.38%201.38%200%200%201%20.448-1.25m2.375%2010.79-1.304%208.042L21.031%2012%202.584%203.208l1.304%208.042h7.362a.75.75%200%200%201%200%201.5Z%22/%3E%3C/svg%3E');--md-admonition-icon--video:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M0%204.75C0%203.784.784%203%201.75%203h20.5c.966%200%201.75.784%201.75%201.75v14.5A1.75%201.75%200%200%201%2022.25%2021H1.75A1.75%201.75%200%200%201%200%2019.25Zm1.75-.25a.25.25%200%200%200-.25.25v14.5c0%20.138.112.25.25.25h20.5a.25.25%200%200%200%20.25-.25V4.75a.25.25%200%200%200-.25-.25Z%22/%3E%3Cpath%20d%3D%22M9%2015.584V8.416a.5.5%200%200%201%20.77-.42l5.576%203.583a.5.5%200%200%201%200%20.842L9.77%2016.005a.5.5%200%200%201-.77-.42Z%22/%3E%3C/svg%3E');--md-admonition-icon--zip:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M5%202.5a.5.5%200%200%200-.5.5v18a.5.5%200%200%200%20.5.5h1.75a.75.75%200%200%201%200%201.5H5a2%202%200%200%201-2-2V3a2%202%200%200%201%202-2h9.982a2%202%200%200%201%201.414.586l4.018%204.018A2%202%200%200%201%2021%207.018V21a2%202%200%200%201-2%202h-2.75a.75.75%200%200%201%200-1.5H19a.5.5%200%200%200%20.5-.5V7.018a.5.5%200%200%200-.146-.354l-4.018-4.018a.5.5%200%200%200-.354-.146z%22/%3E%3Cpath%20d%3D%22M11.5%2015.75a.75.75%200%200%201%20.75-.75h1a.75.75%200%200%201%200%201.5h-1a.75.75%200%200%201-.75-.75m.75-3.75a.75.75%200%200%200%200%201.5h1a.75.75%200%200%200%200-1.5zm-.75-2.25a.75.75%200%200%201%20.75-.75h1a.75.75%200%200%201%200%201.5h-1a.75.75%200%200%201-.75-.75M12.25%206a.75.75%200%200%200%200%201.5h1a.75.75%200%200%200%200-1.5zm-.75-2.25a.75.75%200%200%201%20.75-.75h1a.75.75%200%200%201%200%201.5h-1a.75.75%200%200%201-.75-.75M9.75%2013.5a.75.75%200%200%200%200%201.5h1a.75.75%200%200%200%200-1.5zM9%2011.25a.75.75%200%200%201%20.75-.75h1a.75.75%200%200%201%200%201.5h-1a.75.75%200%200%201-.75-.75m.75-3.75a.75.75%200%200%200%200%201.5h1a.75.75%200%200%200%200-1.5zM9%205.25a.75.75%200%200%201%20.75-.75h1a.75.75%200%200%201%200%201.5h-1A.75.75%200%200%201%209%205.25M11%2017h1a2%202%200%200%201%202%202v4.25a.75.75%200%200%201-.75.75h-3.5a.75.75%200%200%201-.75-.75V19a2%202%200%200%201%202-2m-.5%202v3.5h2V19a.5.5%200%200%200-.5-.5h-1a.5.5%200%200%200-.5.5%22/%3E%3C/svg%3E');}</style>
+
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  <meta name="apple-itunes-app" content="app-id=6746703981">
+<meta name="msvalidate.01" content="325120C12888C61306930ACDFB17A57E" />
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KZ798JW4');</script>
+<!-- End Google Tag Manager -->
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K2T0V57023"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-K2T0V57023');
+</script>
+
+  <meta property="og:type" content="website" />
+<meta property="og:title" content="Troubleshooting" />
+<meta property="og:description" content="ReEntry Pro allows users to batch rename markers, clips, and metadata from Final Cut Pro." />
+<meta property="og:image" content="http://reentrypro.theacharya.co/assets/images/social/troubleshooting.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="http://reentrypro.theacharya.co/troubleshooting/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Troubleshooting" />
+<meta property="twitter:description" content="ReEntry Pro allows users to batch rename markers, clips, and metadata from Final Cut Pro." />
+<meta property="twitter:image" content="http://reentrypro.theacharya.co/assets/images/social/troubleshooting.png" />
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+  <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KZ798JW4"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+  
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="ReEntry Pro" class="md-header__button md-logo" aria-label="ReEntry Pro" data-md-component="logo">
+      
+  <img src="../static/logo.png" alt="ReEntry Pro">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ReEntry Pro
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Troubleshooting
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="None" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+    </div>
+  </nav>
+  
+</header>
+    
+
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="ReEntry Pro" class="md-nav__button md-logo" aria-label="ReEntry Pro" data-md-component="logo">
+      
+  <img src="../static/logo.png" alt="ReEntry Pro">
+
+    </a>
+    ReEntry Pro
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11.03 2.59a1.5 1.5 0 0 1 1.94 0l7.5 6.363a1.5 1.5 0 0 1 .53 1.144V19.5a1.5 1.5 0 0 1-1.5 1.5h-5.75a.75.75 0 0 1-.75-.75V14h-2v6.25a.75.75 0 0 1-.75.75H4.5A1.5 1.5 0 0 1 3 19.5v-9.403c0-.44.194-.859.53-1.144ZM12 3.734l-7.5 6.363V19.5h5v-6.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v6.25h5v-9.403Z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Welcome
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Case Study
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Case Study
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case-study/final-cut-pro-enigma/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 3a2 2 0 0 1 2-2h9.982a2 2 0 0 1 1.414.586l4.018 4.018A2 2 0 0 1 21 7.018V21a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm2-.5a.5.5 0 0 0-.5.5v18a.5.5 0 0 0 .5.5h14a.5.5 0 0 0 .5-.5V8.5h-4a2 2 0 0 1-2-2v-4Zm10 0v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 0-.146-.336l-4.018-4.018A.5.5 0 0 0 15 2.5"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Final Cut Pro's Enigma
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../case-study/what-is-sound-lock/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 3a2 2 0 0 1 2-2h9.982a2 2 0 0 1 1.414.586l4.018 4.018A2 2 0 0 1 21 7.018V21a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm2-.5a.5.5 0 0 0-.5.5v18a.5.5 0 0 0 .5.5h14a.5.5 0 0 0 .5-.5V8.5h-4a2 2 0 0 1-2-2v-4Zm10 0v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 0-.146-.336l-4.018-4.018A.5.5 0 0 0 15 2.5"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  What is Sound Lock?
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prologue/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.172 6.75h-1.861l-4.566 4.564a1.874 1.874 0 1 1-1.06-1.06l4.565-4.565V3.828a.94.94 0 0 1 .275-.664l1.73-1.73a.25.25 0 0 1 .25-.063c.089.026.155.1.173.191l.46 2.301 2.3.46c.09.018.164.084.19.173a.25.25 0 0 1-.062.249l-1.731 1.73a.94.94 0 0 1-.663.275"/><path d="M2.625 12A9.375 9.375 0 0 0 12 21.375 9.375 9.375 0 0 0 21.375 12c0-.898-.126-1.766-.361-2.587A.75.75 0 0 1 22.455 9c.274.954.42 1.96.42 3 0 6.006-4.869 10.875-10.875 10.875S1.125 18.006 1.125 12 5.994 1.125 12 1.125c1.015-.001 2.024.14 3 .419a.75.75 0 1 1-.413 1.442A9.4 9.4 0 0 0 12 2.625 9.375 9.375 0 0 0 2.625 12"/><path d="M7.125 12a4.874 4.874 0 1 0 9.717-.569.748.748 0 0 1 1.047-.798c.251.112.42.351.442.625a6.373 6.373 0 0 1-10.836 5.253 6.376 6.376 0 0 1 5.236-10.844.75.75 0 1 1-.17 1.49A4.876 4.876 0 0 0 7.125 12"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Prologue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  User Guide
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  User Guide
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/overview/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 7.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0m-3 3.75a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 .75.75v4.25h.75a.75.75 0 0 1 0 1.5h-3a.75.75 0 0 1 0-1.5h.75V12h-.75a.75.75 0 0 1-.75-.75"/><path d="M12 1c6.075 0 11 4.925 11 11s-4.925 11-11 11S1 18.075 1 12 5.925 1 12 1M2.5 12a9.5 9.5 0 0 0 9.5 9.5 9.5 9.5 0 0 0 9.5-9.5A9.5 9.5 0 0 0 12 2.5 9.5 9.5 0 0 0 2.5 12"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Overview
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/main-window/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 3.75C0 2.784.784 2 1.75 2h20.5c.966 0 1.75.784 1.75 1.75v16.5A1.75 1.75 0 0 1 22.25 22H1.75A1.75 1.75 0 0 1 0 20.25ZM22.5 7h-21v13.25c0 .138.112.25.25.25h20.5a.25.25 0 0 0 .25-.25Zm-10-3.5v2h10V3.75a.25.25 0 0 0-.25-.25ZM7 3.5v2h4v-2Zm-5.25 0a.25.25 0 0 0-.25.25V5.5h4v-2Z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Main Window
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/search/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.25 2a8.25 8.25 0 0 1 6.34 13.53l5.69 5.69a.749.749 0 0 1-.326 1.275.75.75 0 0 1-.734-.215l-5.69-5.69A8.25 8.25 0 1 1 10.25 2M3.5 10.25a6.75 6.75 0 1 0 13.5 0 6.75 6.75 0 0 0-13.5 0"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Search
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/operations/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.75 5.5h11.5a.75.75 0 0 1 0 1.5H8.75a.75.75 0 0 1 0-1.5m0 6h11.5a.75.75 0 0 1 0 1.5H8.75a.75.75 0 0 1 0-1.5m0 6h11.5a.75.75 0 0 1 0 1.5H8.75a.75.75 0 0 1 0-1.5M5 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0M4 7a1 1 0 1 1 0-2 1 1 0 0 1 0 2m0 12a1 1 0 1 1 0-2 1 1 0 0 1 0 2"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Operations
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/metadata-tags/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.75 6.5a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5"/><path d="M2.5 1h8.44a1.5 1.5 0 0 1 1.06.44l10.25 10.25a1.5 1.5 0 0 1 0 2.12l-8.44 8.44a1.5 1.5 0 0 1-2.12 0L1.44 12A1.5 1.5 0 0 1 1 10.94V2.5A1.5 1.5 0 0 1 2.5 1m0 1.5v8.44l10.25 10.25 8.44-8.44L10.94 2.5Z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Metadata Tags
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_6" id="__nav_4_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  Operations
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4_6">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  Operations
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/operations/find-replace/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M1 21.25V4a1.75 1.75 0 0 1 1.75-1.75h7.51a.75.75 0 0 1 0 1.5H2.75A.25.25 0 0 0 2.5 4v17.25a.25.25 0 0 0 .25.25H20a.25.25 0 0 0 .25-.25V13a.75.75 0 0 1 1.5 0v8.25c0 .464-.184.909-.513 1.237A1.75 1.75 0 0 1 20 23H2.75A1.75 1.75 0 0 1 1 21.25"/><path d="M19.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.25.929a.751.751 0 0 1-.928-.927l.929-3.25c.082-.287.235-.547.445-.758zm-7.55 9.67a.24.24 0 0 0-.063.108l-.558 1.953 1.953-.558a.25.25 0 0 0 .108-.064L19.19 6.25l-1.44-1.44Zm8.964-8.61a.25.25 0 0 0-.177-.073.25.25 0 0 0-.177.073L18.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 .073-.177.25.25 0 0 0-.073-.177Z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Find & Replace
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/operations/regular-expression/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.47 7.22a.75.75 0 1 1 1.06 1.06L6.31 10.5l2.22 2.22a.75.75 0 1 1-1.06 1.06l-2.75-2.75a.75.75 0 0 1 0-1.06zm5 0a.75.75 0 0 1 1.06 0l2.75 2.75a.75.75 0 0 1 0 1.06l-2.75 2.75a.75.75 0 1 1-1.06-1.06l2.22-2.22-2.22-2.22a.75.75 0 0 1 0-1.06"/><path fill-rule="evenodd" d="M10.5 0C16.299 0 21 4.701 21 10.5c0 2.63-.97 5.031-2.566 6.873l4.346 4.347a.75.75 0 1 1-1.06 1.06l-4.347-4.346A10.46 10.46 0 0 1 10.5 21C4.701 21 0 16.299 0 10.5S4.701 0 10.5 0m0 1.5a9 9 0 1 0 0 18 9 9 0 0 0 0-18"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Regular Expression
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/operations/trim/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21.553 6.064A.75.75 0 0 1 22 6.75v10.5a.75.75 0 0 1-1.256.554l-5.75-5.25a.75.75 0 0 1 0-1.108l5.75-5.25a.75.75 0 0 1 .809-.132M2.447 17.936A.75.75 0 0 1 2 17.25V6.75a.75.75 0 0 1 1.256-.554l5.75 5.25a.75.75 0 0 1 0 1.108l-5.75 5.25a.75.75 0 0 1-.809.132M7.387 12 3.5 8.45v7.1L7.388 12Zm9.226 0 3.887 3.55v-7.1L16.612 12ZM12 2.75a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1a.75.75 0 0 1 .75-.75m0 4a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1a.75.75 0 0 1 .75-.75m0 8a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1a.75.75 0 0 1 .75-.75m0 4a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1a.75.75 0 0 1 .75-.75m0-8a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1a.75.75 0 0 1 .75-.75"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Trim
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/operations/prefix/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12.78 18.78a.75.75 0 0 1-1.06 0l-6.25-6.25a.75.75 0 0 1 0-1.06l6.25-6.25a.749.749 0 1 1 1.06 1.06l-4.969 4.97H22.25a.75.75 0 0 1 0 1.5H7.811l4.969 4.97a.75.75 0 0 1 0 1.06M2.75 3.75a.75.75 0 0 1 .75.75v15a.75.75 0 0 1-1.5 0v-15a.75.75 0 0 1 .75-.75"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Prefix
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/operations/suffix/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11.22 5.22a.75.75 0 0 1 1.06 0l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.749.749 0 1 1-1.06-1.06l4.969-4.97H1.75a.75.75 0 0 1 0-1.5h14.439L11.22 6.28a.75.75 0 0 1 0-1.06m10.03-1.47a.75.75 0 0 1 .75.75v15a.75.75 0 0 1-1.5 0v-15a.75.75 0 0 1 .75-.75"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Suffix
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/operations/rename-to/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.263 2.177a1.75 1.75 0 0 1 2.474 0l2.586 2.586a1.75 1.75 0 0 1 0 2.474L19.53 10.03l-.012.013L8.69 20.378a1.75 1.75 0 0 1-.699.409l-5.523 1.68a.75.75 0 0 1-.747-.188.75.75 0 0 1-.188-.747l1.673-5.5a1.75 1.75 0 0 1 .466-.756L14.476 4.963ZM4.708 16.361a.26.26 0 0 0-.067.108l-1.264 4.154 4.177-1.271a.25.25 0 0 0 .1-.059l10.273-9.806-2.94-2.939zM19 8.44l2.263-2.262a.25.25 0 0 0 0-.354l-2.586-2.586a.25.25 0 0 0-.354 0L16.061 5.5Z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Rename To
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/operations/change-case/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.414 15H3.586l-1.631 4.505a.75.75 0 1 1-1.41-.51l5.08-14.03a1.463 1.463 0 0 1 2.75 0l5.08 14.03a.75.75 0 1 1-1.411.51Zm4.532-5.098c.913-1.683 2.703-2.205 4.284-2.205 1.047 0 2.084.312 2.878.885.801.577 1.392 1.455 1.392 2.548v8.12a.75.75 0 0 1-1.5 0v-.06l-.044.025c-.893.52-2.096.785-3.451.785-1.051 0-2.048-.315-2.795-.948-.76-.643-1.217-1.578-1.217-2.702 0-.919.349-1.861 1.168-2.563.81-.694 2-1.087 3.569-1.087H22v-1.57c0-.503-.263-.967-.769-1.332-.513-.37-1.235-.6-2.001-.6-1.319 0-2.429.43-2.966 1.42a.75.75 0 0 1-1.318-.716M9.87 13.5 7 5.572 4.13 13.5Zm12.13.7h-2.77c-1.331 0-2.134.333-2.593.726a1.82 1.82 0 0 0-.644 1.424c0 .689.267 1.203.686 1.557.43.365 1.065.593 1.826.593 1.183 0 2.102-.235 2.697-.581.582-.34.798-.74.798-1.134Z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Change Case
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/operations/number-sequence/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13.003 7.754a.75.75 0 0 1 .75-.75h5.232a.75.75 0 0 1 .53 1.28l-2.776 2.777c.55.097 1.057.253 1.492.483.905.477 1.504 1.284 1.504 2.418 0 .966-.471 1.75-1.172 2.27-.687.511-1.587.77-2.521.77-1.367 0-2.274-.528-2.667-.756a.75.75 0 0 1 .755-1.297c.331.193.953.553 1.912.553.673 0 1.243-.188 1.627-.473.37-.275.566-.635.566-1.067 0-.5-.219-.836-.703-1.091-.538-.284-1.375-.443-2.471-.443a.75.75 0 0 1-.53-1.28l2.643-2.644h-3.421a.75.75 0 0 1-.75-.75M7.88 15.215a1.4 1.4 0 0 0-1.446.83.75.75 0 0 1-1.37-.61 2.9 2.9 0 0 1 2.986-1.71c.589.06 1.139.323 1.557.743.434.446.685 1.058.685 1.778 0 1.641-1.254 2.437-2.12 2.986-.538.341-1.18.694-1.495 1.273H9.75a.75.75 0 0 1 0 1.5h-4a.75.75 0 0 1-.75-.75c0-1.799 1.337-2.63 2.243-3.21 1.032-.659 1.55-1.031 1.55-1.8 0-.355-.116-.584-.26-.732a1.07 1.07 0 0 0-.652-.298Zm.234-13.121a.75.75 0 0 1 .386.656V9h1.252a.75.75 0 0 1 0 1.5H5.75a.75.75 0 0 1 0-1.5H7V4.103l-.853.533a.749.749 0 1 1-.795-1.272l2-1.25a.75.75 0 0 1 .762-.02"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Number Sequence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/operations/marker-type/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 3.75C5 2.784 5.784 2 6.75 2h10.5c.966 0 1.75.784 1.75 1.75v17.5a.75.75 0 0 1-1.218.586L12 17.21l-5.781 4.625A.75.75 0 0 1 5 21.25Zm1.75-.25a.25.25 0 0 0-.25.25v15.94l5.031-4.026a.75.75 0 0 1 .938 0L17.5 19.69V3.75a.25.25 0 0 0-.25-.25Z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Marker Type
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/operations/from-list/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 3a2 2 0 0 1 2-2h9.982a2 2 0 0 1 1.414.586l4.018 4.018A2 2 0 0 1 21 7.018V21a2 2 0 0 1-2 2H4.75a.75.75 0 0 1 0-1.5H19a.5.5 0 0 0 .5-.5V8.5h-4a2 2 0 0 1-2-2v-4H5a.5.5 0 0 0-.5.5v6.25a.75.75 0 0 1-1.5 0Zm12-.5v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 0-.146-.336l-4.018-4.018A.5.5 0 0 0 15 2.5"/><path d="M4.53 12.24a.75.75 0 0 1-.039 1.06l-2.639 2.45 2.64 2.45a.75.75 0 1 1-1.022 1.1l-3.23-3a.75.75 0 0 1 0-1.1l3.23-3a.75.75 0 0 1 1.06.04m3.979 1.06a.75.75 0 1 1 1.02-1.1l3.231 3a.75.75 0 0 1 0 1.1l-3.23 3a.75.75 0 1 1-1.021-1.1l2.639-2.45-2.64-2.45Z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  From List
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/settings/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0m-1.5 0a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0"/><path d="M12 1q.4 0 .797.028c.763.055 1.345.617 1.512 1.304l.352 1.45c.019.078.09.171.225.221q.37.134.728.302c.13.061.246.044.315.002l1.275-.776c.603-.368 1.411-.353 1.99.147q.604.524 1.128 1.129c.501.578.515 1.386.147 1.99l-.776 1.274c-.042.069-.058.185.002.315q.168.357.303.728c.048.135.142.205.22.225l1.45.352c.687.167 1.249.749 1.303 1.512q.057.797 0 1.594c-.054.763-.616 1.345-1.303 1.512l-1.45.352c-.078.019-.171.09-.221.225q-.134.372-.302.728c-.061.13-.044.246-.002.315l.776 1.275c.368.603.353 1.411-.147 1.99q-.524.605-1.129 1.128c-.578.501-1.386.515-1.99.147l-1.274-.776c-.069-.042-.185-.058-.314.002a9 9 0 0 1-.729.303c-.135.048-.205.142-.225.22l-.352 1.45c-.167.687-.749 1.249-1.512 1.303q-.797.057-1.594 0c-.763-.054-1.345-.616-1.512-1.303l-.352-1.45c-.019-.078-.09-.171-.225-.221a8 8 0 0 1-.728-.302c-.13-.061-.246-.044-.315-.002l-1.275.776c-.603.368-1.411.353-1.99-.147q-.605-.524-1.128-1.129c-.501-.578-.515-1.386-.147-1.99l.776-1.274c.042-.069.058-.185-.002-.314a9 9 0 0 1-.303-.729c-.048-.135-.142-.205-.22-.225l-1.45-.352c-.687-.167-1.249-.749-1.304-1.512a11 11 0 0 1 0-1.594c.055-.763.617-1.345 1.304-1.512l1.45-.352c.078-.019.171-.09.221-.225q.134-.372.302-.728c.061-.13.044-.246.002-.315l-.776-1.275c-.368-.603-.353-1.411.147-1.99q.524-.605 1.129-1.128c.578-.501 1.386-.515 1.99-.147l1.274.776c.069.042.185.058.315-.002q.357-.168.728-.303c.135-.048.205-.142.225-.22l.352-1.45c.167-.687.749-1.249 1.512-1.304Q11.598 1 12 1m-.69 1.525c-.055.004-.135.05-.161.161l-.353 1.45a1.83 1.83 0 0 1-1.172 1.277 7 7 0 0 0-.6.249 1.83 1.83 0 0 1-1.734-.074l-1.274-.776c-.098-.06-.186-.036-.228 0a10 10 0 0 0-.976.976c-.036.042-.06.131 0 .228l.776 1.274c.314.529.342 1.18.074 1.734a7 7 0 0 0-.249.6 1.83 1.83 0 0 1-1.278 1.173l-1.45.351c-.11.027-.156.107-.16.162a10 10 0 0 0 0 1.38c.004.055.05.135.161.161l1.45.353a1.83 1.83 0 0 1 1.277 1.172q.111.306.249.6c.268.553.24 1.204-.074 1.733l-.776 1.275c-.06.098-.036.186 0 .228q.453.523.976.976c.042.036.131.06.228 0l1.274-.776a1.83 1.83 0 0 1 1.734-.075q.294.14.6.25a1.83 1.83 0 0 1 1.173 1.278l.351 1.45c.027.11.107.156.162.16a10 10 0 0 0 1.38 0c.055-.004.135-.05.161-.161l.353-1.45a1.83 1.83 0 0 1 1.172-1.278 7 7 0 0 0 .6-.248 1.83 1.83 0 0 1 1.733.074l1.275.776c.098.06.186.036.228 0q.523-.453.976-.976c.036-.042.06-.131 0-.228l-.776-1.275a1.83 1.83 0 0 1-.075-1.733q.14-.294.25-.6a1.83 1.83 0 0 1 1.278-1.173l1.45-.351c.11-.027.156-.107.16-.162a10 10 0 0 0 0-1.38c-.004-.055-.05-.135-.161-.161l-1.45-.353c-.626-.152-1.08-.625-1.278-1.172a7 7 0 0 0-.248-.6 1.83 1.83 0 0 1 .074-1.734l.776-1.274c.06-.098.036-.186 0-.228a10 10 0 0 0-.976-.976c-.042-.036-.131-.06-.228 0l-1.275.776a1.83 1.83 0 0 1-1.733.074 7 7 0 0 0-.6-.249 1.84 1.84 0 0 1-1.173-1.278l-.351-1.45c-.027-.11-.107-.156-.162-.16a10 10 0 0 0-1.38 0"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Settings
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../user-guide/keyboard-shortcuts/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12.75 8a.75.75 0 0 0-1.5 0v2.701l-2.34-1.35a.75.75 0 0 0-.75 1.298L10.5 12l-2.34 1.35a.75.75 0 1 0 .75 1.3l2.34-1.35V16a.75.75 0 0 0 1.5 0v-2.701l2.34 1.35a.75.75 0 0 0 .75-1.298L13.5 12l2.34-1.35a.75.75 0 0 0-.75-1.3l-2.34 1.351z"/><path d="M2 3.75C2 2.784 2.784 2 3.75 2h16.5c.966 0 1.75.784 1.75 1.75v16.5A1.75 1.75 0 0 1 20.25 22H3.75A1.75 1.75 0 0 1 2 20.25zm1.75-.25a.25.25 0 0 0-.25.25v16.5c0 .138.112.25.25.25h16.5a.25.25 0 0 0 .25-.25V3.75a.25.25 0 0 0-.25-.25z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Keyboard Shortcuts
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  In Action
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  In Action
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../in-action/using-find-replace/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 4.75C0 3.784.784 3 1.75 3h20.5c.966 0 1.75.784 1.75 1.75v14.5A1.75 1.75 0 0 1 22.25 21H1.75A1.75 1.75 0 0 1 0 19.25Zm1.75-.25a.25.25 0 0 0-.25.25v14.5c0 .138.112.25.25.25h20.5a.25.25 0 0 0 .25-.25V4.75a.25.25 0 0 0-.25-.25Z"/><path d="M9 15.584V8.416a.5.5 0 0 1 .77-.42l5.576 3.583a.5.5 0 0 1 0 .842L9.77 16.005a.5.5 0 0 1-.77-.42Z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Using Find & Replace
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../in-action/using-regular-expression/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 4.75C0 3.784.784 3 1.75 3h20.5c.966 0 1.75.784 1.75 1.75v14.5A1.75 1.75 0 0 1 22.25 21H1.75A1.75 1.75 0 0 1 0 19.25Zm1.75-.25a.25.25 0 0 0-.25.25v14.5c0 .138.112.25.25.25h20.5a.25.25 0 0 0 .25-.25V4.75a.25.25 0 0 0-.25-.25Z"/><path d="M9 15.584V8.416a.5.5 0 0 1 .77-.42l5.576 3.583a.5.5 0 0 1 0 .842L9.77 16.005a.5.5 0 0 1-.77-.42Z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Using Regular Expression
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../in-action/using-trim/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 4.75C0 3.784.784 3 1.75 3h20.5c.966 0 1.75.784 1.75 1.75v14.5A1.75 1.75 0 0 1 22.25 21H1.75A1.75 1.75 0 0 1 0 19.25Zm1.75-.25a.25.25 0 0 0-.25.25v14.5c0 .138.112.25.25.25h20.5a.25.25 0 0 0 .25-.25V4.75a.25.25 0 0 0-.25-.25Z"/><path d="M9 15.584V8.416a.5.5 0 0 1 .77-.42l5.576 3.583a.5.5 0 0 1 0 .842L9.77 16.005a.5.5 0 0 1-.77-.42Z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Using Trim
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../in-action/using-prefix/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 4.75C0 3.784.784 3 1.75 3h20.5c.966 0 1.75.784 1.75 1.75v14.5A1.75 1.75 0 0 1 22.25 21H1.75A1.75 1.75 0 0 1 0 19.25Zm1.75-.25a.25.25 0 0 0-.25.25v14.5c0 .138.112.25.25.25h20.5a.25.25 0 0 0 .25-.25V4.75a.25.25 0 0 0-.25-.25Z"/><path d="M9 15.584V8.416a.5.5 0 0 1 .77-.42l5.576 3.583a.5.5 0 0 1 0 .842L9.77 16.005a.5.5 0 0 1-.77-.42Z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Using Prefix
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../in-action/using-suffix/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 4.75C0 3.784.784 3 1.75 3h20.5c.966 0 1.75.784 1.75 1.75v14.5A1.75 1.75 0 0 1 22.25 21H1.75A1.75 1.75 0 0 1 0 19.25Zm1.75-.25a.25.25 0 0 0-.25.25v14.5c0 .138.112.25.25.25h20.5a.25.25 0 0 0 .25-.25V4.75a.25.25 0 0 0-.25-.25Z"/><path d="M9 15.584V8.416a.5.5 0 0 1 .77-.42l5.576 3.583a.5.5 0 0 1 0 .842L9.77 16.005a.5.5 0 0 1-.77-.42Z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Using Suffix
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../in-action/using-rename-to/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 4.75C0 3.784.784 3 1.75 3h20.5c.966 0 1.75.784 1.75 1.75v14.5A1.75 1.75 0 0 1 22.25 21H1.75A1.75 1.75 0 0 1 0 19.25Zm1.75-.25a.25.25 0 0 0-.25.25v14.5c0 .138.112.25.25.25h20.5a.25.25 0 0 0 .25-.25V4.75a.25.25 0 0 0-.25-.25Z"/><path d="M9 15.584V8.416a.5.5 0 0 1 .77-.42l5.576 3.583a.5.5 0 0 1 0 .842L9.77 16.005a.5.5 0 0 1-.77-.42Z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Using Rename To
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../in-action/using-change-case/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 4.75C0 3.784.784 3 1.75 3h20.5c.966 0 1.75.784 1.75 1.75v14.5A1.75 1.75 0 0 1 22.25 21H1.75A1.75 1.75 0 0 1 0 19.25Zm1.75-.25a.25.25 0 0 0-.25.25v14.5c0 .138.112.25.25.25h20.5a.25.25 0 0 0 .25-.25V4.75a.25.25 0 0 0-.25-.25Z"/><path d="M9 15.584V8.416a.5.5 0 0 1 .77-.42l5.576 3.583a.5.5 0 0 1 0 .842L9.77 16.005a.5.5 0 0 1-.77-.42Z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Using Change Case
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../in-action/using-number-sequence/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 4.75C0 3.784.784 3 1.75 3h20.5c.966 0 1.75.784 1.75 1.75v14.5A1.75 1.75 0 0 1 22.25 21H1.75A1.75 1.75 0 0 1 0 19.25Zm1.75-.25a.25.25 0 0 0-.25.25v14.5c0 .138.112.25.25.25h20.5a.25.25 0 0 0 .25-.25V4.75a.25.25 0 0 0-.25-.25Z"/><path d="M9 15.584V8.416a.5.5 0 0 1 .77-.42l5.576 3.583a.5.5 0 0 1 0 .842L9.77 16.005a.5.5 0 0 1-.77-.42Z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Using Number Sequence
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../in-action/using-marker-type/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 4.75C0 3.784.784 3 1.75 3h20.5c.966 0 1.75.784 1.75 1.75v14.5A1.75 1.75 0 0 1 22.25 21H1.75A1.75 1.75 0 0 1 0 19.25Zm1.75-.25a.25.25 0 0 0-.25.25v14.5c0 .138.112.25.25.25h20.5a.25.25 0 0 0 .25-.25V4.75a.25.25 0 0 0-.25-.25Z"/><path d="M9 15.584V8.416a.5.5 0 0 1 .77-.42l5.576 3.583a.5.5 0 0 1 0 .842L9.77 16.005a.5.5 0 0 1-.77-.42Z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Using Marker Type
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../in-action/using-from-list/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 4.75C0 3.784.784 3 1.75 3h20.5c.966 0 1.75.784 1.75 1.75v14.5A1.75 1.75 0 0 1 22.25 21H1.75A1.75 1.75 0 0 1 0 19.25Zm1.75-.25a.25.25 0 0 0-.25.25v14.5c0 .138.112.25.25.25h20.5a.25.25 0 0 0 .25-.25V4.75a.25.25 0 0 0-.25-.25Z"/><path d="M9 15.584V8.416a.5.5 0 0 1 .77-.42l5.576 3.583a.5.5 0 0 1 0 .842L9.77 16.005a.5.5 0 0 1-.77-.42Z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Using From List
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10.97 8.265a1.45 1.45 0 0 0-.487.57.75.75 0 0 1-1.341-.67c.2-.402.513-.826.997-1.148C10.627 6.69 11.244 6.5 12 6.5c.658 0 1.369.195 1.934.619a2.45 2.45 0 0 1 1.004 2.006c0 1.033-.513 1.72-1.027 2.215-.19.183-.399.358-.579.508l-.147.123a4 4 0 0 0-.435.409v1.37a.75.75 0 1 1-1.5 0v-1.473c0-.237.067-.504.247-.736.22-.28.486-.517.718-.714l.183-.153.001-.001c.172-.143.324-.27.47-.412.368-.355.569-.676.569-1.136a.95.95 0 0 0-.404-.806C12.766 8.118 12.384 8 12 8c-.494 0-.814.121-1.03.265M13 17a1 1 0 1 1-2 0 1 1 0 0 1 2 0"/><path d="M12 1c6.075 0 11 4.925 11 11s-4.925 11-11 11S1 18.075 1 12 5.925 1 12 1M2.5 12a9.5 9.5 0 0 0 9.5 9.5 9.5 9.5 0 0 0 9.5-9.5A9.5 9.5 0 0 0 12 2.5 9.5 9.5 0 0 0 2.5 12"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  FAQ
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.875 2.292a.1.1 0 0 0-.032.018A7.24 7.24 0 0 0 4.75 8.25a7.25 7.25 0 0 0 3.654 6.297c.57.327.982.955.941 1.682v.002l-.317 6.058a.75.75 0 1 1-1.498-.078l.317-6.062v-.004c.006-.09-.047-.215-.188-.296A8.75 8.75 0 0 1 3.25 8.25a8.74 8.74 0 0 1 3.732-7.169 1.55 1.55 0 0 1 1.709-.064c.484.292.809.835.809 1.46v4.714a.25.25 0 0 0 .119.213l2.25 1.385c.08.05.182.05.262 0l2.25-1.385a.25.25 0 0 0 .119-.213V2.478c0-.626.325-1.169.81-1.461a1.55 1.55 0 0 1 1.708.064 8.74 8.74 0 0 1 3.732 7.17 8.75 8.75 0 0 1-4.41 7.598c-.14.081-.193.206-.188.296v.004l.318 6.062a.75.75 0 1 1-1.498.078l-.317-6.058v-.002c-.041-.727.37-1.355.94-1.682A7.25 7.25 0 0 0 19.25 8.25a7.24 7.24 0 0 0-3.093-5.94.1.1 0 0 0-.032-.018l-.01-.001c-.003 0-.014 0-.031.01-.036.022-.084.079-.084.177V7.19c0 .608-.315 1.172-.833 1.49l-2.25 1.385a1.75 1.75 0 0 1-1.834 0l-2.25-1.384A1.75 1.75 0 0 1 8 7.192V2.477c0-.098-.048-.155-.084-.176a.1.1 0 0 0-.031-.011z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7.875 2.292a.1.1 0 0 0-.032.018A7.24 7.24 0 0 0 4.75 8.25a7.25 7.25 0 0 0 3.654 6.297c.57.327.982.955.941 1.682v.002l-.317 6.058a.75.75 0 1 1-1.498-.078l.317-6.062v-.004c.006-.09-.047-.215-.188-.296A8.75 8.75 0 0 1 3.25 8.25a8.74 8.74 0 0 1 3.732-7.169 1.55 1.55 0 0 1 1.709-.064c.484.292.809.835.809 1.46v4.714a.25.25 0 0 0 .119.213l2.25 1.385c.08.05.182.05.262 0l2.25-1.385a.25.25 0 0 0 .119-.213V2.478c0-.626.325-1.169.81-1.461a1.55 1.55 0 0 1 1.708.064 8.74 8.74 0 0 1 3.732 7.17 8.75 8.75 0 0 1-4.41 7.598c-.14.081-.193.206-.188.296v.004l.318 6.062a.75.75 0 1 1-1.498.078l-.317-6.058v-.002c-.041-.727.37-1.355.94-1.682A7.25 7.25 0 0 0 19.25 8.25a7.24 7.24 0 0 0-3.093-5.94.1.1 0 0 0-.032-.018l-.01-.001c-.003 0-.014 0-.031.01-.036.022-.084.079-.084.177V7.19c0 .608-.315 1.172-.833 1.49l-2.25 1.385a1.75 1.75 0 0 1-1.834 0l-2.25-1.384A1.75 1.75 0 0 1 8 7.192V2.477c0-.098-.048-.155-.084-.176a.1.1 0 0 0-.031-.011z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Troubleshooting
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-access-the-logs-in-reentry-pro" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How to access the logs in ReEntry Pro?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#drop-a-final-cut-pro-xml-file-or-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Drop a Final Cut Pro XML file or library
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#this-file-could-not-be-opened" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        This file could not be opened
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#no-matching-items-nothing-to-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        No matching items / nothing to show
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hidden-markers-are-missing-from-the-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Hidden markers are missing from the list
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#empty-metadata-fields-are-missing-from-the-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Empty Metadata fields are missing from the list
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#events-titles-or-keywords-are-not-in-the-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Events, titles, or keywords are not in the list
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-clip-shows-the-plain-clips-icon" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A clip shows the plain Clips icon
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-metadata-field-cannot-be-filled" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A Metadata field cannot be filled
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#search-ignored-my-words-after-a-short-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Search ignored my words after a short code
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#searching-for-either-value-or-any-value-is-not-working" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Searching for either value, or any value, is not working
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#searching-for-angles-does-not-find-camera-angle-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Searching for angles does not find Camera Angle rows
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-operation-didnt-change-this-row" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        An operation didn’t change this row
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-metadata-tag-has-no-value-for-this-row" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A Metadata Tag has no value for this row
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#name-cannot-be-empty-contains-invalid-characters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Name cannot be empty / contains invalid characters
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#invalid-regular-expression" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Invalid regular expression
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-regular-expression-matched-at-every-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A regular expression matched at every line
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#match-case-is-greyed-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Match case is greyed out
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#number-sequence-skipped-numbers-or-restarted-oddly" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Number Sequence skipped numbers or restarted oddly
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#marker-type-could-not-be-matched-to-the-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Marker type could not be matched to the file
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#same-name-as-other-projects-or-clips" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Same name as other projects or clips
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#caption-has-mixed-styling-text-could-not-be-matched" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Caption has mixed styling / text could not be matched
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#caption-needs-several-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Caption needs several lines
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#selected-items-will-not-be-renamed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Selected items will not be renamed
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#no-changes-to-save" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        No Changes to Save
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#applies-to-left-clips-alone-or-markers-alone" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Applies to left clips alone (or markers alone)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#search-and-only-when-seem-to-do-the-same-thing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Search and Only when seem to do the same thing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#only-when-matched-the-wrong-rows-no-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Only when matched the wrong rows / no rows
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#only-when-used-new-name-from-a-card-above" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Only when used New Name from a card above
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#search-hides-rows-that-other-cards-still-need" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Search hides rows that other cards still need
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#empty-metadata-hidden-markers-never-appear-for-only-when" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Empty Metadata / hidden markers never appear for Only when
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saved-operation-ignored-my-search-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Saved operation ignored my Search filter
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cannot-rename-a-row-by-hand" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cannot rename a row by hand
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#option-return-does-not-add-a-new-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Option-Return does not add a new line
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#undo-does-not-undo-what-i-expected" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Undo does not undo what I expected
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-operation-is-greyed-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Add Operation is greyed out
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-last-card-cannot-be-removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The last card cannot be removed
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saved-operations-load-and-the-preference-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Saved operations, Load, and the preference folder
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-list-left-a-row-unchanged" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From List left a row unchanged
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-lists-status-line-is-orange" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From List's status line is orange
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cannot-import-this-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cannot Import This File
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#my-spreadsheet-changed-the-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        My spreadsheet changed the names
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#export-current-names-is-unavailable" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Export Current Names is unavailable
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#export-rename-report-is-unavailable" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Export Rename Report is unavailable
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apply-save-or-send-is-unavailable" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Apply, Save, or Send is unavailable
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#buttons-greyed-out-while-a-task-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Buttons greyed out while a task runs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apply-the-preview-too" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Apply the Preview Too?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saving-works-with-one-timeline-or-library-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Saving works with one timeline or library open
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose-another-name-or-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Choose another name or folder
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bundle-save-needs-final-cut-xml-110-or-newer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bundle save needs Final Cut XML 1.10 or newer
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-final-cut-xml-structure-could-not-be-matched" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The Final Cut XML structure could not be matched
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#save-or-send-failed-with-a-disk-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Save or Send failed with a disk error
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#renamed-items-that-havent-been-saved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Renamed items that haven’t been saved
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-cut-pro-is-not-installed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Final Cut Pro is not installed
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#send-did-not-import-what-i-expected" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Send did not import what I expected
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-cut-pro-still-shows-the-old-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Final Cut Pro still shows the old names
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-cut-pro-still-shows-the-old-camera-angle-in-a-multicam-clip" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Final Cut Pro still shows the old Camera Angle in a multicam clip
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-cut-pro-shows-fcpxml-warnings-on-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Final Cut Pro shows FCPXML warnings on import
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notifications-do-not-appear-after-send" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Notifications do not appear after Send
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cache-copies-and-clean-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cache copies and Clean Cache
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../press-kit-media/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 1.75v14.5a.75.75 0 0 1-.399.662c-.384.204-.783-.035-1.139-.248l-.003-.002c-.09-.054-.177-.107-.261-.15a15.5 15.5 0 0 0-2-.849c-1.738-.607-4.321-1.223-7.703-1.251a1 1 0 0 1 .005.088c0 2.279.494 4.279.906 5.547.368 1.131-.438 2.453-1.732 2.453H7.661c-.696 0-1.36-.42-1.6-1.129C5.684 20.255 5 17.811 5 14.75v-.457A5.5 5.5 0 0 1 6.5 3.5h3.75c3.505 0 6.175-.61 7.955-1.21a16 16 0 0 0 2.002-.82 9 9 0 0 0 .49-.262q.072-.041.142-.085A.751.751 0 0 1 22 1.75M10.5 12.912c3.564.029 6.313.678 8.193 1.335.737.258 1.34.517 1.807.74V2.993c-.467.216-1.073.467-1.815.718-1.878.634-4.624 1.26-8.185 1.288ZM6.5 5a4 4 0 0 0 0 8H9V5Zm0 9.75c0 2.847.638 5.123.982 6.141.018.051.074.109.179.109h2.013c.087 0 .179-.043.249-.147a.4.4 0 0 0 .057-.343C9.537 19.148 9 16.986 9 14.5H6.5Z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Press Kit & Media
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../epilogue/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20.322.75h1.176a1.75 1.75 0 0 1 1.75 1.749v1.177a10.75 10.75 0 0 1-2.925 7.374l-1.228 1.304a24 24 0 0 1-1.596 1.542v5.038c0 .615-.323 1.184-.85 1.5l-4.514 2.709a.75.75 0 0 1-1.12-.488l-.963-4.572a1.3 1.3 0 0 1-.14-.129L8.04 15.96l-1.994-1.873a1.3 1.3 0 0 1-.129-.14l-4.571-.963a.75.75 0 0 1-.49-1.12l2.71-4.514c.316-.527.885-.85 1.5-.85h5.037a24 24 0 0 1 1.542-1.594l1.304-1.23A10.75 10.75 0 0 1 20.321.75Zm-6.344 4.018v-.001l-1.304 1.23a22.3 22.3 0 0 0-3.255 3.851l-2.193 3.29 1.859 1.744.034.034 1.743 1.858 3.288-2.192a22.3 22.3 0 0 0 3.854-3.257l1.228-1.303a9.25 9.25 0 0 0 2.517-6.346V2.5a.25.25 0 0 0-.25-.25h-1.177a9.25 9.25 0 0 0-6.344 2.518M6.5 21c-1.209 1.209-3.901 1.445-4.743 1.49a.24.24 0 0 1-.18-.067.24.24 0 0 1-.067-.18c.045-.842.281-3.534 1.49-4.743.9-.9 2.6-.9 3.5 0s.9 2.6 0 3.5m-.592-8.588L8.17 9.017q.346-.519.717-1.017H5.066a.25.25 0 0 0-.214.121l-2.167 3.612ZM16 15.112q-.5.372-1.018.718l-3.393 2.262.678 3.223 3.612-2.167a.25.25 0 0 0 .121-.214ZM17.5 8a1.5 1.5 0 1 1-3.001-.001A1.5 1.5 0 0 1 17.5 8"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Epilogue
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../release-notes/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M8.75 7a.75.75 0 0 0 0 1.5h7.5a.75.75 0 0 0 0-1.5zM7 11.75a.75.75 0 0 1 .75-.75h6.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1-.75-.75M9.75 15a.75.75 0 0 0 0 1.5h6.5a.75.75 0 0 0 0-1.5z"/><path d="M2 3.75C2 2.784 2.784 2 3.75 2h16.5c.966 0 1.75.784 1.75 1.75v16.5A1.75 1.75 0 0 1 20.25 22H3.75A1.75 1.75 0 0 1 2 20.25Zm1.75-.25a.25.25 0 0 0-.25.25v16.5c0 .138.112.25.25.25h16.5a.25.25 0 0 0 .25-.25V3.75a.25.25 0 0 0-.25-.25Z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Release Notes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../privacy/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12.75 2.75V4.5h1.975c.351 0 .694.106.984.303l1.697 1.154q.063.042.14.043h4.102a.75.75 0 0 1 0 1.5H20.07l3.366 7.68a.75.75 0 0 1-.23.896q-.15.111-.31.206a6 6 0 0 1-.79.399 7.35 7.35 0 0 1-2.856.569 7.3 7.3 0 0 1-2.855-.568 6 6 0 0 1-.79-.4 3 3 0 0 1-.307-.202l-.005-.004a.75.75 0 0 1-.23-.896l3.368-7.68h-.886c-.351 0-.694-.106-.984-.303l-1.697-1.154a.25.25 0 0 0-.14-.043H12.75v14.5h4.487a.75.75 0 0 1 0 1.5H6.763a.75.75 0 0 1 0-1.5h4.487V6H9.275a.25.25 0 0 0-.14.043L7.439 7.197c-.29.197-.633.303-.984.303h-.886l3.368 7.68a.75.75 0 0 1-.209.878c-.08.065-.16.126-.31.223a6 6 0 0 1-.792.433 6.9 6.9 0 0 1-2.876.62 6.9 6.9 0 0 1-2.876-.62 6 6 0 0 1-.792-.433 4 4 0 0 1-.309-.221.76.76 0 0 1-.21-.88L3.93 7.5H2.353a.75.75 0 0 1 0-1.5h4.102q.076 0 .141-.043l1.695-1.154c.29-.198.634-.303.985-.303h1.974V2.75a.75.75 0 0 1 1.5 0M2.193 15.198a5.4 5.4 0 0 0 2.557.635 5.4 5.4 0 0 0 2.557-.635L4.75 9.368Zm14.51-.024q.123.06.275.126c.53.223 1.305.45 2.272.45a5.85 5.85 0 0 0 2.547-.576L19.25 9.367Z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Privacy Policy
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../the-acharya/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 .25a.75.75 0 0 1 .673.418l3.058 6.197 6.839.994a.75.75 0 0 1 .415 1.279l-4.948 4.823 1.168 6.811a.751.751 0 0 1-1.088.791L12 18.347l-6.117 3.216a.75.75 0 0 1-1.088-.79l1.168-6.812-4.948-4.823a.75.75 0 0 1 .416-1.28l6.838-.993L11.328.668A.75.75 0 0 1 12 .25m0 2.445L9.44 7.882a.75.75 0 0 1-.565.41l-5.725.832 4.143 4.038a.75.75 0 0 1 .215.664l-.978 5.702 5.121-2.692a.75.75 0 0 1 .698 0l5.12 2.692-.977-5.702a.75.75 0 0 1 .215-.664l4.143-4.038-5.725-.831a.75.75 0 0 1-.565-.41z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  The Acharya
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../credits/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3.5 8a5.5 5.5 0 1 1 8.596 4.547 9.005 9.005 0 0 1 5.9 8.18.751.751 0 0 1-1.5.045 7.5 7.5 0 0 0-14.993 0 .75.75 0 0 1-1.499-.044 9.005 9.005 0 0 1 5.9-8.181A5.5 5.5 0 0 1 3.5 8M9 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8m8.29 4q-.221 0-.434.03a.75.75 0 1 1-.212-1.484 4.53 4.53 0 0 1 3.38 8.097 6.69 6.69 0 0 1 3.956 6.107.75.75 0 0 1-1.5 0 5.19 5.19 0 0 0-3.696-4.972l-.534-.16v-1.676l.41-.209A3.03 3.03 0 0 0 17.29 8"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Credits
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../disclaimers/" class="md-nav__link">
+        
+  
+  
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12.75 2.75V4.5h1.975c.351 0 .694.106.984.303l1.697 1.154q.063.042.14.043h4.102a.75.75 0 0 1 0 1.5H20.07l3.366 7.68a.75.75 0 0 1-.23.896q-.15.111-.31.206a6 6 0 0 1-.79.399 7.35 7.35 0 0 1-2.856.569 7.3 7.3 0 0 1-2.855-.568 6 6 0 0 1-.79-.4 3 3 0 0 1-.307-.202l-.005-.004a.75.75 0 0 1-.23-.896l3.368-7.68h-.886c-.351 0-.694-.106-.984-.303l-1.697-1.154a.25.25 0 0 0-.14-.043H12.75v14.5h4.487a.75.75 0 0 1 0 1.5H6.763a.75.75 0 0 1 0-1.5h4.487V6H9.275a.25.25 0 0 0-.14.043L7.439 7.197c-.29.197-.633.303-.984.303h-.886l3.368 7.68a.75.75 0 0 1-.209.878c-.08.065-.16.126-.31.223a6 6 0 0 1-.792.433 6.9 6.9 0 0 1-2.876.62 6.9 6.9 0 0 1-2.876-.62 6 6 0 0 1-.792-.433 4 4 0 0 1-.309-.221.76.76 0 0 1-.21-.88L3.93 7.5H2.353a.75.75 0 0 1 0-1.5h4.102q.076 0 .141-.043l1.695-1.154c.29-.198.634-.303.985-.303h1.974V2.75a.75.75 0 0 1 1.5 0M2.193 15.198a5.4 5.4 0 0 0 2.557.635 5.4 5.4 0 0 0 2.557-.635L4.75 9.368Zm14.51-.024q.123.06.275.126c.53.223 1.305.45 2.272.45a5.85 5.85 0 0 0 2.547-.576L19.25 9.367Z"/></svg>
+  
+  <span class="md-ellipsis">
+    
+  
+  Disclaimers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#how-to-access-the-logs-in-reentry-pro" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How to access the logs in ReEntry Pro?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#drop-a-final-cut-pro-xml-file-or-library" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Drop a Final Cut Pro XML file or library
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#this-file-could-not-be-opened" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        This file could not be opened
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#no-matching-items-nothing-to-show" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        No matching items / nothing to show
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hidden-markers-are-missing-from-the-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Hidden markers are missing from the list
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#empty-metadata-fields-are-missing-from-the-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Empty Metadata fields are missing from the list
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#events-titles-or-keywords-are-not-in-the-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Events, titles, or keywords are not in the list
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-clip-shows-the-plain-clips-icon" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A clip shows the plain Clips icon
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-metadata-field-cannot-be-filled" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A Metadata field cannot be filled
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#search-ignored-my-words-after-a-short-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Search ignored my words after a short code
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#searching-for-either-value-or-any-value-is-not-working" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Searching for either value, or any value, is not working
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#searching-for-angles-does-not-find-camera-angle-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Searching for angles does not find Camera Angle rows
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-operation-didnt-change-this-row" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        An operation didn’t change this row
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-metadata-tag-has-no-value-for-this-row" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A Metadata Tag has no value for this row
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#name-cannot-be-empty-contains-invalid-characters" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Name cannot be empty / contains invalid characters
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#invalid-regular-expression" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Invalid regular expression
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-regular-expression-matched-at-every-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        A regular expression matched at every line
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#match-case-is-greyed-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Match case is greyed out
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#number-sequence-skipped-numbers-or-restarted-oddly" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Number Sequence skipped numbers or restarted oddly
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#marker-type-could-not-be-matched-to-the-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Marker type could not be matched to the file
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#same-name-as-other-projects-or-clips" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Same name as other projects or clips
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#caption-has-mixed-styling-text-could-not-be-matched" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Caption has mixed styling / text could not be matched
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#caption-needs-several-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Caption needs several lines
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#selected-items-will-not-be-renamed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Selected items will not be renamed
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#no-changes-to-save" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        No Changes to Save
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#applies-to-left-clips-alone-or-markers-alone" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Applies to left clips alone (or markers alone)
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#search-and-only-when-seem-to-do-the-same-thing" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Search and Only when seem to do the same thing
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#only-when-matched-the-wrong-rows-no-rows" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Only when matched the wrong rows / no rows
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#only-when-used-new-name-from-a-card-above" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Only when used New Name from a card above
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#search-hides-rows-that-other-cards-still-need" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Search hides rows that other cards still need
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#empty-metadata-hidden-markers-never-appear-for-only-when" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Empty Metadata / hidden markers never appear for Only when
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saved-operation-ignored-my-search-filter" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Saved operation ignored my Search filter
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cannot-rename-a-row-by-hand" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cannot rename a row by hand
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#option-return-does-not-add-a-new-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Option-Return does not add a new line
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#undo-does-not-undo-what-i-expected" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Undo does not undo what I expected
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-operation-is-greyed-out" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Add Operation is greyed out
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-last-card-cannot-be-removed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The last card cannot be removed
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saved-operations-load-and-the-preference-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Saved operations, Load, and the preference folder
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-list-left-a-row-unchanged" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From List left a row unchanged
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#from-lists-status-line-is-orange" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        From List's status line is orange
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cannot-import-this-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cannot Import This File
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#my-spreadsheet-changed-the-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        My spreadsheet changed the names
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#export-current-names-is-unavailable" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Export Current Names is unavailable
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#export-rename-report-is-unavailable" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Export Rename Report is unavailable
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apply-save-or-send-is-unavailable" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Apply, Save, or Send is unavailable
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#buttons-greyed-out-while-a-task-runs" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Buttons greyed out while a task runs
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apply-the-preview-too" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Apply the Preview Too?
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#saving-works-with-one-timeline-or-library-open" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Saving works with one timeline or library open
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#choose-another-name-or-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Choose another name or folder
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bundle-save-needs-final-cut-xml-110-or-newer" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bundle save needs Final Cut XML 1.10 or newer
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-final-cut-xml-structure-could-not-be-matched" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The Final Cut XML structure could not be matched
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#save-or-send-failed-with-a-disk-error" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Save or Send failed with a disk error
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#renamed-items-that-havent-been-saved" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Renamed items that haven’t been saved
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-cut-pro-is-not-installed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Final Cut Pro is not installed
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#send-did-not-import-what-i-expected" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Send did not import what I expected
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-cut-pro-still-shows-the-old-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Final Cut Pro still shows the old names
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-cut-pro-still-shows-the-old-camera-angle-in-a-multicam-clip" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Final Cut Pro still shows the old Camera Angle in a multicam clip
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#final-cut-pro-shows-fcpxml-warnings-on-import" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Final Cut Pro shows FCPXML warnings on import
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#notifications-do-not-appear-after-send" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Notifications do not appear after Send
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cache-copies-and-clean-cache" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Cache copies and Clean Cache
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+
+<h1 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h1>
+<p>Below, you will find a comprehensive list of common issues users may encounter, accompanied by solutions to resolve them.</p>
+<p>If you are still stuck after following these steps, open the logs (<code>Help</code> → <code>Open Logs</code>) and retain the log files from the Logs folder when seeking further help.</p>
+<h2 id="how-to-access-the-logs-in-reentry-pro">How to access the logs in ReEntry Pro?<a class="headerlink" href="#how-to-access-the-logs-in-reentry-pro" title="Permanent link">&para;</a></h2>
+<p>To access the logs for <strong>ReEntry Pro</strong>, navigate to the <code>Help</code> menu and select <code>Open Logs</code>.</p>
+<p>This opens the Logs folder in Finder. Application activity is written to <code>reentry_log.txt</code>. When a document is opened or parsed, <strong>ReEntry Pro</strong> may also write <code>openfcpxmlkit_log.txt</code> in the same folder.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>Both files live under Application Support for <strong>ReEntry Pro</strong>. Share them only if you are comfortable doing so when requesting support — they may include timeline and file names from your machine.</p>
+</div>
+<p>See also <a href="/user-guide/settings/#open-preference-folder">Settings › Open Preference Folder</a>.</p>
+<h2 id="drop-a-final-cut-pro-xml-file-or-library">Drop a Final Cut Pro XML file or library<a class="headerlink" href="#drop-a-final-cut-pro-xml-file-or-library" title="Permanent link">&para;</a></h2>
+<p><strong>ReEntry Pro</strong> expects a timeline or library export — a <code>.fcpxml</code> / <code>.fcpxmld</code> file, or a timeline or library dragged from Final Cut Pro.</p>
+<p>You will see an alert such as <code>Drop a Final Cut Pro XML file or library export.</code> or <code>Drop a timeline or library from Final Cut Pro, or an .fcpxml / .fcpxmld file.</code> when the drop or pasteboard has nothing usable.</p>
+<ol>
+<li>Export XML from Final Cut Pro, or drag a timeline or library from Final Cut Pro onto the window.</li>
+<li>Or use <code>File</code> → <code>Open XML…</code> (<span class="keys"><kbd class="key-command">Cmd</kbd><span>+</span><kbd class="key-o">O</kbd></span>) / Choose File on the drop zone.</li>
+</ol>
+<p>See also <a href="/user-guide/main-window/#opening-a-document">Main Window › Opening a document</a>.</p>
+<h2 id="this-file-could-not-be-opened">This file could not be opened<a class="headerlink" href="#this-file-could-not-be-opened" title="Permanent link">&para;</a></h2>
+<p>If a file cannot be read as Final Cut Pro XML, <strong>ReEntry Pro</strong> shows an alert naming the file and reason. The status bar uses a failure tone.</p>
+<ol>
+<li>Re-export the timeline or library from Final Cut Pro.</li>
+<li>Confirm the file is not truncated or a non-XML document.</li>
+<li>Open the logs (<code>Help</code> → <code>Open Logs</code>) if it keeps failing.</li>
+</ol>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>When several files are opened together and some fail, successful documents stay open. The alert lists each failed file. The status bar may read <code>Opened N items · M file(s) could not be opened</code>.</p>
+</div>
+<h2 id="no-matching-items-nothing-to-show">No matching items / nothing to show<a class="headerlink" href="#no-matching-items-nothing-to-show" title="Permanent link">&para;</a></h2>
+<p>The list shows No matching items or the status bar says Nothing to show when Search or the kind filter hides every row. No item types selected means the filter has no kinds ticked.</p>
+<ol>
+<li>Clear the search field.</li>
+<li>Press <span class="keys"><kbd class="key-command">Cmd</kbd><span>+</span><kbd class="key-0">0</kbd></span> for All Items, or choose the kind you need (<span class="keys"><kbd class="key-command">Cmd</kbd><span>+</span><kbd class="key-1">1</kbd></span>–<span class="keys"><kbd class="key-command">Cmd</kbd><span>+</span><kbd class="key-9">9</kbd></span>).</li>
+</ol>
+<p>See also <a href="/user-guide/search">Search</a> and <a href="/user-guide/main-window/#kind-filter">Main Window › Kind filter</a>.</p>
+<h2 id="hidden-markers-are-missing-from-the-list">Hidden markers are missing from the list<a class="headerlink" href="#hidden-markers-are-missing-from-the-list" title="Permanent link">&para;</a></h2>
+<p>Final Cut Pro exports markers that sit outside the used part of a clip. Those markers are hidden in the timeline. <strong>ReEntry Pro</strong> leaves them out of the list, kind counts, numbering, and renames unless Search includes <code>st:hidden</code>.</p>
+<p>The open status may mention how many hidden marker rows were left out.</p>
+<p>Type <code>st:hidden</code> in Search when you need to see or rename them.</p>
+<p>See also <a href="/user-guide/search/#status">Search › Status</a> and <a href="/user-guide/main-window/#hidden-markers">Main Window › Hidden markers</a>.</p>
+<h2 id="empty-metadata-fields-are-missing-from-the-list">Empty Metadata fields are missing from the list<a class="headerlink" href="#empty-metadata-fields-are-missing-from-the-list" title="Permanent link">&para;</a></h2>
+<p>Empty Info fields (Reel, Scene, Take, and so on) stay out of the list unless Search includes <code>st:empty</code>.</p>
+<ol>
+<li>Press <span class="keys"><kbd class="key-command">Cmd</kbd><span>+</span><kbd class="key-9">9</kbd></span> for Metadata, or use All Items.</li>
+<li>Type <code>st:empty</code> (optionally with <code>kd:reel</code>, <code>kd:scene</code>, and so on).</li>
+</ol>
+<p>See also <a href="/user-guide/main-window/#metadata">Main Window › Metadata</a>.</p>
+<h2 id="events-titles-or-keywords-are-not-in-the-list">Events, titles, or keywords are not in the list<a class="headerlink" href="#events-titles-or-keywords-are-not-in-the-list" title="Permanent link">&para;</a></h2>
+<p><strong>ReEntry Pro</strong> does not list events, titles, generators, keywords, keyword or smart collections, folders, effects, transitions, or gaps, so they cannot be renamed here. Rename them in Final Cut Pro. See also <a href="/faq/#why-doesnt-reentry-pro-rename-events-titles-or-keywords">FAQ › Why doesn't ReEntry Pro rename events, titles, or keywords?</a></p>
+<h2 id="a-clip-shows-the-plain-clips-icon">A clip shows the plain Clips icon<a class="headerlink" href="#a-clip-shows-the-plain-clips-icon" title="Permanent link">&para;</a></h2>
+<p>A clip's icon shows its media type: video with audio, video only, audio only, still image, or layered graphic. A clip keeps the plain Clips icon, and Search <code>kd:audio</code>, <code>kd:still</code>, and the like do not find it, when the file does not describe its media, or when it holds a generator rather than media.</p>
+<p>It is still listed under Clips and can be renamed like any other clip. See also <a href="/user-guide/main-window/#clips-and-media-types">Main Window › Clips and media types</a>.</p>
+<h2 id="a-metadata-field-cannot-be-filled">A Metadata field cannot be filled<a class="headerlink" href="#a-metadata-field-cannot-be-filled" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A multicam clip has no Notes row</td>
+<td>Final Cut Pro's format gives a multicam clip no Notes field</td>
+</tr>
+<tr>
+<td>Only Notes is listed</td>
+<td>The file is older than Final Cut XML 1.2</td>
+</tr>
+<tr>
+<td>Camera Name is not on the clip</td>
+<td>Camera Name belongs to the media file, so it is listed once per media file</td>
+</tr>
+<tr>
+<td>The value is locked with <code>This value could not be matched to the file</code></td>
+<td><strong>ReEntry Pro</strong> could not locate it safely in the file, so it never changes it</td>
+</tr>
+<tr>
+<td>A value cannot be emptied</td>
+<td>A value is never cleared; rename it to something else instead</td>
+</tr>
+</tbody>
+</table>
+<p>Type <code>st:empty</code> in Search to list empty fields that can be filled. See also <a href="/user-guide/main-window/#metadata">Main Window › Metadata</a>.</p>
+<h2 id="search-ignored-my-words-after-a-short-code">Search ignored my words after a short code<a class="headerlink" href="#search-ignored-my-words-after-a-short-code" title="Permanent link">&para;</a></h2>
+<p>A short code keeps reading until the next code, so words after it become part of its value. <code>kd:reel A001</code> looks for a kind called “reel A001” and finds nothing.</p>
+<ul>
+<li>Put free words before codes: <code>A001 kd:reel</code>.</li>
+<li>Or quote the code's value: <code>kd:"reel" A001</code>.</li>
+</ul>
+<p>See also <a href="/user-guide/search/#words-before-codes">Search › Words before codes</a>.</p>
+<h2 id="searching-for-either-value-or-any-value-is-not-working">Searching for either value, or any value, is not working<a class="headerlink" href="#searching-for-either-value-or-any-value-is-not-working" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OR works inside one code or word; two separate codes must both match</td>
+<td><code>kd:reel kd:scene</code> finds nothing; write the two values in one code with a pipe between them</td>
+</tr>
+<tr>
+<td><code>*</code> means "has any value" only as a code's whole value</td>
+<td><code>sc:*</code>; on its own, <code>*</code> searches for an asterisk</td>
+</tr>
+<tr>
+<td>Inside quotes, the pipe and <code>*</code> are ordinary characters</td>
+<td>A quoted value is one value</td>
+</tr>
+</tbody>
+</table>
+<p>See also <a href="/user-guide/search/#either-one">Search › Either one</a> and <a href="/user-guide/search/#has-a-value">Search › Has a value</a>.</p>
+<h2 id="searching-for-angles-does-not-find-camera-angle-rows">Searching for angles does not find Camera Angle rows<a class="headerlink" href="#searching-for-angles-does-not-find-camera-angle-rows" title="Permanent link">&para;</a></h2>
+<p><code>kd:angle</code> finds multicam angles, listed under Multicam. Camera Angle is an Info field: find its rows with <code>kd:camera angle</code> or <code>kd:camera</code>, and search its values with <code>an:</code>.</p>
+<h2 id="an-operation-didnt-change-this-row">An operation didn’t change this row<a class="headerlink" href="#an-operation-didnt-change-this-row" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The card is switched off</td>
+<td>Turn its switch on</td>
+</tr>
+<tr>
+<td><a href="/user-guide/operations/#applies-to">Applies to</a> leaves out that kind</td>
+<td>Tick the kind, or choose All Items</td>
+</tr>
+<tr>
+<td><a href="/user-guide/operations/#only-when">Only when</a> does not match the row</td>
+<td>Write it against the Current Name; it is tested before any card runs</td>
+</tr>
+<tr>
+<td>The row is not ticked, or the kind filter or Search hides it</td>
+<td>Tick it, press <span class="keys"><kbd class="key-command">Cmd</kbd><span>+</span><kbd class="key-0">0</kbd></span>, or clear Search</td>
+</tr>
+<tr>
+<td>A Metadata Tag has no value for the row</td>
+<td>A grey note such as No Project says which; see also <a href="#a-metadata-tag-has-no-value-for-this-row">A Metadata Tag has no value for this row</a></td>
+</tr>
+<tr>
+<td>The card's text is not in the name</td>
+<td>For Find &amp; Replace and Regular Expression, nothing matched</td>
+</tr>
+</tbody>
+</table>
+<h2 id="a-metadata-tag-has-no-value-for-this-row">A Metadata Tag has no value for this row<a class="headerlink" href="#a-metadata-tag-has-no-value-for-this-row" title="Permanent link">&para;</a></h2>
+<p>Under New Name you may see a grey note such as No Project, No Clip Name, or No Timecode. That card left the name alone rather than writing half a name.</p>
+<ol>
+<li>Remove or change the tag, or use tags that exist for that kind of row.</li>
+<li>Or accept the pass-through — it is not a blocking problem.</li>
+</ol>
+<p>See also <a href="/user-guide/metadata-tags/#missing-tags">Metadata Tags › Missing tags</a>.</p>
+<h2 id="name-cannot-be-empty-contains-invalid-characters">Name cannot be empty / contains invalid characters<a class="headerlink" href="#name-cannot-be-empty-contains-invalid-characters" title="Permanent link">&para;</a></h2>
+<p>If a preview would leave a name blank, or includes illegal control characters, that row is listed as a problem and skipped by Apply. Other selected rows still rename.</p>
+<p>Adjust the stack so names are not empty, or deselect the problem rows.</p>
+<h2 id="invalid-regular-expression">Invalid regular expression<a class="headerlink" href="#invalid-regular-expression" title="Permanent link">&para;</a></h2>
+<p>A <a href="/user-guide/operations/regular-expression">Regular Expression</a> card with a bad pattern marks affected rows with <code>Invalid regular expression</code> and stops for those rows.</p>
+<p>Fix the pattern, turn the card off, or deselect those rows. Use <a href="/user-guide/operations/find-replace">Find &amp; Replace</a> when you do not need a regular expression.</p>
+<h2 id="a-regular-expression-matched-at-every-line">A regular expression matched at every line<a class="headerlink" href="#a-regular-expression-matched-at-every-line" title="Permanent link">&para;</a></h2>
+<p>In a caption or note with several lines, <code>^</code> and <code>$</code> match at the start and end of each line, as in a text editor. To match the very start or end of the whole text, use <code>\A</code> and <code>\z</code> instead. <code>\s</code> also matches line breaks, so <code>\s+</code> can join a caption's lines — use <code>{2,}</code> to tidy runs of spaces.</p>
+<h2 id="match-case-is-greyed-out">Match case is greyed out<a class="headerlink" href="#match-case-is-greyed-out" title="Permanent link">&para;</a></h2>
+<p><code>Match case</code> on <a href="/user-guide/operations/find-replace">Find &amp; Replace</a> works only while <code>Case sensitive</code> is off. With <code>Case sensitive</code> on, only text in exactly the same letter case is found, so there is no other case to copy. Turn <code>Case sensitive</code> off to use Match case.</p>
+<h2 id="number-sequence-skipped-numbers-or-restarted-oddly">Number Sequence skipped numbers or restarted oddly<a class="headerlink" href="#number-sequence-skipped-numbers-or-restarted-oddly" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Why</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Some rows have no number</td>
+<td>Applies to, Only when, Search, or the kind filter leaves them out</td>
+<td>Widen them if those rows should be numbered</td>
+</tr>
+<tr>
+<td>A gap in the numbers</td>
+<td>A row whose Base name tag has no value (a grey note such as No Project) keeps its name but still takes a number</td>
+<td>Set Only when to that tag's code with <code>*</code>, such as <code>pj:*</code></td>
+</tr>
+<tr>
+<td>Numbers start again partway</td>
+<td><code>Restart for each project</code> is on</td>
+<td>Turn it off for one count across projects</td>
+</tr>
+<tr>
+<td>Numbers follow a different order</td>
+<td>Order is <code>File Order</code> or Timeline Order</td>
+<td>Choose the other order</td>
+</tr>
+</tbody>
+</table>
+<p>See also <a href="/user-guide/operations/number-sequence">Number Sequence</a>.</p>
+<h2 id="marker-type-could-not-be-matched-to-the-file">Marker type could not be matched to the file<a class="headerlink" href="#marker-type-could-not-be-matched-to-the-file" title="Permanent link">&para;</a></h2>
+<p>A <a href="/user-guide/operations/marker-type">Marker Type</a> card can only retarget markers Final Cut wrote as self-closing tags. Markers that cannot be matched safely stay as a problem: <code>Marker type could not be matched to the file</code>.</p>
+<p>Skip those markers, or change type only on ordinary Standard / To Do / Completed / Chapter markers.</p>
+<h2 id="same-name-as-other-projects-or-clips">Same name as other projects or clips<a class="headerlink" href="#same-name-as-other-projects-or-clips" title="Permanent link">&para;</a></h2>
+<p>When the preview would give a project the same name as another project in its event, a compound or multicam clip the same name as another of its kind, or a multicam angle the same name as another angle of the same multicam clip, changing rows show Final Cut's duplicate stripes and a Same name as N others note. Search <code>st:duplicate</code> lists them.</p>
+<p>This is a warning only. Apply still works — Final Cut Pro allows duplicate names. Change the preview if you want unique names.</p>
+<p>See also <a href="/user-guide/main-window/#duplicate-names">Main Window › Duplicate names</a>.</p>
+<h2 id="caption-has-mixed-styling-text-could-not-be-matched">Caption has mixed styling / text could not be matched<a class="headerlink" href="#caption-has-mixed-styling-text-could-not-be-matched" title="Permanent link">&para;</a></h2>
+<p>Captions with mixed styling, or captions whose on-screen text <strong>ReEntry Pro</strong> cannot safely locate in the file, stay locked. They appear as problems when a card would change them.</p>
+<ol>
+<li>Leave those captions alone, or rebuild them as plain text in Final Cut Pro and re-export.</li>
+<li>Deselect them before Apply if the rest of the stack is ready.</li>
+</ol>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>Operations cannot flatten mixed caption styling.</p>
+</div>
+<p>See also <a href="/user-guide/main-window/#captions">Main Window › Captions</a>.</p>
+<h2 id="caption-needs-several-lines">Caption needs several lines<a class="headerlink" href="#caption-needs-several-lines" title="Permanent link">&para;</a></h2>
+<p>A multi-block caption must keep one line per text block. The problems sheet may say <code>Caption needs N lines, one per text block</code>.</p>
+<p>Use an <a href="/user-guide/operations">operation</a> that keeps the same number of lines, or hand rename with one typed line per block (Option-Return for a new line). Empty lines are refused.</p>
+<h2 id="selected-items-will-not-be-renamed">Selected items will not be renamed<a class="headerlink" href="#selected-items-will-not-be-renamed" title="Permanent link">&para;</a></h2>
+<p>The status bar problems count opens a sheet listing selected rows that will not rename (locked captions, empty names, invalid patterns, and similar).</p>
+<p>When Apply, Save, or Send would rename some rows and skip others, <strong>ReEntry Pro</strong> may ask Proceed with Warnings?</p>
+<ul>
+<li>Fix or deselect the problem rows, then try again.</li>
+<li>Or proceed to rename the rows that can change. The status bar reports how many were applied and how many were skipped.</li>
+</ul>
+<h2 id="no-changes-to-save">No Changes to Save<a class="headerlink" href="#no-changes-to-save" title="Permanent link">&para;</a></h2>
+<p>You may see <code>The current operation would not change any selected names.</code> when Apply has nothing to do.</p>
+<ol>
+<li>Confirm the right rows are selected and visible (kind filter and <a href="/user-guide/search">Search</a>).</li>
+<li>Check that cards are on, and that <a href="/user-guide/operations/#applies-to">Applies to</a> includes those kinds.</li>
+<li>Adjust the stack until New Name differs from Current Name.</li>
+</ol>
+<h2 id="applies-to-left-clips-alone-or-markers-alone">Applies to left clips alone (or markers alone)<a class="headerlink" href="#applies-to-left-clips-alone-or-markers-alone" title="Permanent link">&para;</a></h2>
+<p>Applies to only narrows kinds for that card. If you ticked Marker Names, clips pass through unchanged. Marker Type has no Applies to — use Only when (<code>mk:chapter</code>) or Search / the kind filter instead.</p>
+<p>Number Sequence and From List (In Order) number or list only the rows they apply to, so a narrow Applies to also changes how many numbers are consumed.</p>
+<h2 id="search-and-only-when-seem-to-do-the-same-thing">Search and Only when seem to do the same thing<a class="headerlink" href="#search-and-only-when-seem-to-do-the-same-thing" title="Permanent link">&para;</a></h2>
+<p>They share short codes, but they are not interchangeable.</p>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Other rows vanished from the list</td>
+<td>You typed the code in Search, not Only when</td>
+</tr>
+<tr>
+<td>Other cards also stopped renaming those rows</td>
+<td>Search hides them from the whole stack</td>
+</tr>
+<tr>
+<td>One card skipped rows but the list still shows them</td>
+<td>That card’s Only when did not match (or Applies to excluded the kind)</td>
+</tr>
+<tr>
+<td>A saved operation “forgot” the filter</td>
+<td>Search is never saved; put the filter in Only when on the card</td>
+</tr>
+</tbody>
+</table>
+<p>Remember: Only when is tested on the Current Name before the stack runs — not on the New Name preview. A Find &amp; Replace that changes <code>TEMP</code> to <code>FINAL</code> does not make a later Only when <code>nm:FINAL</code> match that row in the same Apply.</p>
+<p>See also <a href="/user-guide/operations/#only-when">Operations › Only when</a> and <a href="/faq/#what-is-the-difference-between-search-and-only-when">FAQ › Search vs Only when</a>.</p>
+<h2 id="only-when-matched-the-wrong-rows-no-rows">Only when matched the wrong rows / no rows<a class="headerlink" href="#only-when-matched-the-wrong-rows-no-rows" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Confirm the query uses the same short codes as <a href="/user-guide/search">Search</a> (<code>mk:todo</code>, <code>sc:*</code>, <code>nm:temp|tmp</code>, and so on).</li>
+<li>Remember Only when sees the name before earlier cards run — write the condition against Current Name.</li>
+<li>Empty Only when means every row the card already reaches (after Applies to, selection, and Search).</li>
+<li>Press the <code>i</code> button beside Only when for the in-app cheat sheet.</li>
+</ol>
+<h2 id="only-when-used-new-name-from-a-card-above">Only when used New Name from a card above<a class="headerlink" href="#only-when-used-new-name-from-a-card-above" title="Permanent link">&para;</a></h2>
+<p>It does not. Only when always tests the Current Name (and the row’s other fields) as they are before the stack runs. If Find &amp; Replace turns <code>TEMP</code> into <code>FINAL</code>, a later Only when <code>nm:FINAL</code> still fails for that row in the same Apply. Put the condition on the original text, or Apply first, then run a second stack against the new Current Names.</p>
+<h2 id="search-hides-rows-that-other-cards-still-need">Search hides rows that other cards still need<a class="headerlink" href="#search-hides-rows-that-other-cards-still-need" title="Permanent link">&para;</a></h2>
+<p>For example, typing <code>mk:chapter</code> in Search leaves only chapter markers, and it hides every other row from every card. Clear Search (or widen it), then put <code>mk:chapter</code> in Only when on the card that should be chapter-only. Leave Only when empty on cards that should still touch every selected row.</p>
+<h2 id="empty-metadata-hidden-markers-never-appear-for-only-when">Empty Metadata / hidden markers never appear for Only when<a class="headerlink" href="#empty-metadata-hidden-markers-never-appear-for-only-when" title="Permanent link">&para;</a></h2>
+<p><code>st:empty</code> and <code>st:hidden</code> rows stay out of the list unless Search includes those codes. Type <code>st:empty</code> or <code>st:hidden</code> in Search first so the rows exist to select, then set Only when (for example <code>kd:reel st:empty</code>) on the card.</p>
+<h2 id="saved-operation-ignored-my-search-filter">Saved operation ignored my Search filter<a class="headerlink" href="#saved-operation-ignored-my-search-filter" title="Permanent link">&para;</a></h2>
+<p>Search is never stored with a saved operation. Put lasting filters in each card’s Only when (and Applies to), then Save the stack again.</p>
+<h2 id="cannot-rename-a-row-by-hand">Cannot rename a row by hand<a class="headerlink" href="#cannot-rename-a-row-by-hand" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The row is hidden by the kind filter or Search</td>
+<td>Show it: press <span class="keys"><kbd class="key-command">Cmd</kbd><span>+</span><kbd class="key-0">0</kbd></span> or clear Search</td>
+</tr>
+<tr>
+<td>The caption is locked (mixed styling)</td>
+<td>It cannot be renamed; see also <a href="#caption-has-mixed-styling-text-could-not-be-matched">Caption has mixed styling</a></td>
+</tr>
+<tr>
+<td>A caption with several text blocks has the wrong number of lines, or an empty line</td>
+<td>Type one line per block, with <span class="keys"><kbd class="key-option">Option</kbd><span>+</span><kbd class="key-enter">Enter</kbd></span> between them</td>
+</tr>
+<tr>
+<td>The typed name is empty or has invalid characters</td>
+<td>Type a name with visible characters</td>
+</tr>
+</tbody>
+</table>
+<p>See also <a href="/user-guide/main-window/#rename-by-hand">Main Window › Rename by hand</a>.</p>
+<h2 id="option-return-does-not-add-a-new-line">Option-Return does not add a new line<a class="headerlink" href="#option-return-does-not-add-a-new-line" title="Permanent link">&para;</a></h2>
+<p>Only captions can have several lines. When you rename any other row by hand, the name stays on one line and <span class="keys"><kbd class="key-option">Option</kbd><span>+</span><kbd class="key-enter">Enter</kbd></span> does nothing. Line breaks pasted into those rows become spaces.</p>
+<h2 id="undo-does-not-undo-what-i-expected">Undo does not undo what I expected<a class="headerlink" href="#undo-does-not-undo-what-i-expected" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Where you are</th>
+<th><span class="keys"><kbd class="key-command">Cmd</kbd><span>+</span><kbd class="key-z">Z</kbd></span> and <span class="keys"><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-command">Cmd</kbd><span>+</span><kbd class="key-z">Z</kbd></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The list, or anywhere outside a text field</td>
+<td>Undo and redo whole Applies and renames by hand, up to 100 each</td>
+</tr>
+<tr>
+<td>Typing in a field (Search, a card, Settings, Save Operation)</td>
+<td>Undo and redo the typing only; never a rename</td>
+</tr>
+</tbody>
+</table>
+<p>See also <a href="/user-guide/keyboard-shortcuts/#edit-menu">Keyboard Shortcuts › Edit Menu</a>.</p>
+<h2 id="add-operation-is-greyed-out">Add Operation is greyed out<a class="headerlink" href="#add-operation-is-greyed-out" title="Permanent link">&para;</a></h2>
+<p>A stack holds up to 50 cards. At 50, Add Operation dims; remove a card to add another. A saved operation with more than 50 cards still loads in full.</p>
+<h2 id="the-last-card-cannot-be-removed">The last card cannot be removed<a class="headerlink" href="#the-last-card-cannot-be-removed" title="Permanent link">&para;</a></h2>
+<p>A stack always keeps at least one card, so the last card has no remove button. To start again, press <code>Reset</code> on the card, change its operation type, or switch it off.</p>
+<h2 id="saved-operations-load-and-the-preference-folder">Saved operations, Load, and the preference folder<a class="headerlink" href="#saved-operations-load-and-the-preference-folder" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Saving a stack with a name that already exists asks before replacing.</li>
+<li>Load with unsaved card changes asks before replacing the live stack.</li>
+<li>Renaming in Settings refuses a name already in use.</li>
+<li>Delete in Settings asks for confirmation; the live sidebar stack is unchanged.</li>
+</ul>
+<p>Use Open Preference Folder (from Load, or from <code>Settings</code> → <code>Operations</code>) to back up <code>operations.json</code> before experimenting.</p>
+<p>See also <a href="/user-guide/operations/#saved-operations">Operations › Saved operations</a> and <a href="/user-guide/settings/#operations">Settings › Operations</a>.</p>
+<h2 id="from-list-left-a-row-unchanged">From List left a row unchanged<a class="headerlink" href="#from-list-left-a-row-unchanged" title="Permanent link">&para;</a></h2>
+<p>A <a href="/user-guide/operations/from-list">From List</a> card leaves a row alone when:</p>
+<table>
+<thead>
+<tr>
+<th>Cause</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In Order: the list ran out</td>
+<td>The row shows No list entry; add lines, or narrow the rows</td>
+</tr>
+<tr>
+<td>Pairs: no old name matches</td>
+<td>The old name must equal the whole name as the cards above left it</td>
+</tr>
+<tr>
+<td>Exported Current Names: the line no longer matches</td>
+<td>The row was renamed after the export, or ID or Current Name was edited in the sheet</td>
+</tr>
+<tr>
+<td>The new name is blank or the same as the current name</td>
+<td>Fill in New Name in the list</td>
+</tr>
+</tbody>
+</table>
+<p>Check the card's status line. For exported lists, edit only New Name in the spreadsheet — see also <a href="/user-guide/main-window/#export-current-names">Main Window › Export Current Names</a>.</p>
+<h2 id="from-lists-status-line-is-orange">From List's status line is orange<a class="headerlink" href="#from-lists-status-line-is-orange" title="Permanent link">&para;</a></h2>
+<p>The status line under Names turns orange when part of the list cannot be used. Each part names the cause:</p>
+<table>
+<thead>
+<tr>
+<th>Status says</th>
+<th>What it means</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N lines cannot be used</td>
+<td>A Pairs line has no old name or no separator, or an exported line has no ID</td>
+<td>Fix those lines, or set List to the type you meant</td>
+</tr>
+<tr>
+<td>N repeated (the first is used)</td>
+<td>The same old name (or ID) appears more than once</td>
+<td>Remove the extra lines; only the first is used</td>
+</tr>
+<tr>
+<td>N don't match their rows' current name</td>
+<td>Those rows were renamed after the export, or the Current Name column was edited</td>
+<td>Edit only New Name; export again if the rows have changed since</td>
+</tr>
+<tr>
+<td><code>An exported list needs its header row: ID, Current Name, New Name.</code></td>
+<td>List is set to Exported Current Names, but the header row is missing</td>
+<td>Keep the first row of the exported file, or set List to <code>Automatic</code></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>If a list is read as the wrong type — for example one name per line containing commas is read as Pairs — choose the type yourself in the List menu instead of Automatic.</p>
+</div>
+<h2 id="cannot-import-this-file">Cannot Import This File<a class="headerlink" href="#cannot-import-this-file" title="Permanent link">&para;</a></h2>
+<p>Import… on a <a href="/user-guide/operations/from-list">From List</a> card reads text files only. You may see:</p>
+<table>
+<thead>
+<tr>
+<th>Message</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>This file is not text ReEntry Pro can read. Save it from your spreadsheet as CSV UTF-8 or as tab-separated text.</code></td>
+<td>The file is a spreadsheet document (such as <code>.numbers</code> or <code>.xlsx</code>) or another non-text file</td>
+</tr>
+<tr>
+<td><code>This file is too large for a list. A list can be up to 20 MB.</code></td>
+<td>The file is larger than 20 MB</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>In Numbers, choose <code>File</code> → <code>Export To</code> → <code>CSV…</code>. In Excel, choose <code>File</code> → <code>Save As…</code> and pick CSV UTF-8.</li>
+<li>Import the <code>.csv</code> file. Tab-separated <code>.tsv</code> and plain <code>.txt</code> files work too.</li>
+<li>Or copy the cells in your spreadsheet and paste them straight into the card's Names field.</li>
+</ol>
+<h2 id="my-spreadsheet-changed-the-names">My spreadsheet changed the names<a class="headerlink" href="#my-spreadsheet-changed-the-names" title="Permanent link">&para;</a></h2>
+<p>Spreadsheet apps sometimes change what you type in New Name. They can drop leading zeros (<code>007</code> becomes <code>7</code>), turn values such as <code>1-2</code> into dates, show long numbers in scientific notation, or remove spaces at either end. <strong>ReEntry Pro</strong> imports exactly what the file contains, so a changed value becomes the new name.</p>
+<ol>
+<li>Before typing, select the New Name column and set its format to Text.</li>
+<li>Check a few names in the exported CSV with TextEdit before importing.</li>
+<li>Compare the New Name preview in <strong>ReEntry Pro</strong> before you Apply — nothing is written until you Apply and Save.</li>
+</ol>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>Names that start with <code>=</code>, <code>+</code>, or <code>@</code> are written with a leading apostrophe so a spreadsheet shows them as text rather than a formula. <strong>ReEntry Pro</strong> removes that apostrophe again on import, so such names come back exactly.</p>
+</div>
+<h2 id="export-current-names-is-unavailable">Export Current Names is unavailable<a class="headerlink" href="#export-current-names-is-unavailable" title="Permanent link">&para;</a></h2>
+<p><code>File</code> → <code>Export Current Names…</code> (<span class="keys"><kbd class="key-option">Option</kbd><span>+</span><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-command">Cmd</kbd><span>+</span><kbd class="key-e">E</kbd></span>) exports the rows in the list right now. It stays unavailable when the list is empty — no document is open, or the kind filter and Search hide every row — and while a task is running.</p>
+<p>Press <span class="keys"><kbd class="key-command">Cmd</kbd><span>+</span><kbd class="key-0">0</kbd></span> and clear Search to export every row, or choose a kind first to export only that kind.</p>
+<h2 id="export-rename-report-is-unavailable">Export Rename Report is unavailable<a class="headerlink" href="#export-rename-report-is-unavailable" title="Permanent link">&para;</a></h2>
+<p><code>File</code> → <code>Export Rename Report…</code> (<span class="keys"><kbd class="key-shift">Shift</kbd><span>+</span><kbd class="key-command">Cmd</kbd><span>+</span><kbd class="key-e">E</kbd></span>) is available only after you have applied changes. The CSV lists applied renames only — matching what Save and Send write.</p>
+<p>Apply first, then export.</p>
+<h2 id="apply-save-or-send-is-unavailable">Apply, Save, or Send is unavailable<a class="headerlink" href="#apply-save-or-send-is-unavailable" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Reason</th>
+<th>Apply</th>
+<th>Save</th>
+<th>Send</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No document is open</td>
+<td>Unavailable</td>
+<td>Unavailable</td>
+<td>Unavailable</td>
+</tr>
+<tr>
+<td>A task is running (the status bar shows progress)</td>
+<td>Unavailable</td>
+<td>Unavailable</td>
+<td>Unavailable</td>
+</tr>
+<tr>
+<td>No selected, visible row would change</td>
+<td>Unavailable</td>
+<td>Unavailable unless names were applied earlier</td>
+<td>Unavailable unless names were applied earlier</td>
+</tr>
+<tr>
+<td>More than one timeline or library is open</td>
+<td></td>
+<td>Asks you to clear the others</td>
+<td></td>
+</tr>
+<tr>
+<td>Final Cut Pro is not installed</td>
+<td></td>
+<td></td>
+<td>Unavailable</td>
+</tr>
+</tbody>
+</table>
+<p>Read the button tooltip for the exact reason. Wait for the status bar to finish if a task is running.</p>
+<p>See also <a href="/user-guide/main-window/#apply-save-and-send">Main Window › Apply, Save, and Send</a>.</p>
+<h2 id="buttons-greyed-out-while-a-task-runs">Buttons greyed out while a task runs<a class="headerlink" href="#buttons-greyed-out-while-a-task-runs" title="Permanent link">&para;</a></h2>
+<p>While Opening, Applying, or Saving, the status bar shows progress. Apply, Save, Send, Clear, and Clean Cache wait until the task finishes.</p>
+<p>Wait for the status bar to clear, then try again.</p>
+<h2 id="apply-the-preview-too">Apply the Preview Too?<a class="headerlink" href="#apply-the-preview-too" title="Permanent link">&para;</a></h2>
+<p>After an earlier Apply, if the preview shows further new names (for example after you cleared Search), Save or Send asks whether to apply that preview too.</p>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apply and Save / Apply and Send</td>
+<td>Applies the waiting preview, then writes</td>
+</tr>
+<tr>
+<td>Save Applied Only / Send Applied Only</td>
+<td>Writes only what you already applied</td>
+</tr>
+<tr>
+<td>Cancel</td>
+<td>Nothing changes</td>
+</tr>
+</tbody>
+</table>
+<h2 id="saving-works-with-one-timeline-or-library-open">Saving works with one timeline or library open<a class="headerlink" href="#saving-works-with-one-timeline-or-library-open" title="Permanent link">&para;</a></h2>
+<p>Save works with a single open document. With several open, <strong>ReEntry Pro</strong> asks you to clear the others first.</p>
+<p>Clear extra documents, then Save — or use Send to Final Cut Pro, which can send several renamed documents at once.</p>
+<h2 id="choose-another-name-or-folder">Choose another name or folder<a class="headerlink" href="#choose-another-name-or-folder" title="Permanent link">&para;</a></h2>
+<p><strong>ReEntry Pro</strong> never replaces the file or library you opened. Save refuses a destination that is, holds, or sits inside the opened document, with a message such as <code>Choose another name or folder. ReEntry Pro never replaces the file it opened.</code></p>
+<p>Pick a new name (suggested names add <code>-ReEntry Pro</code>) or another folder.</p>
+<h2 id="bundle-save-needs-final-cut-xml-110-or-newer">Bundle save needs Final Cut XML 1.10 or newer<a class="headerlink" href="#bundle-save-needs-final-cut-xml-110-or-newer" title="Permanent link">&para;</a></h2>
+<p>Saving as an <code>.fcpxmld</code> bundle requires Final Cut XML 1.10 or newer. Older exports must be saved as <code>.fcpxml</code>, or re-exported from a newer Final Cut Pro.</p>
+<h2 id="the-final-cut-xml-structure-could-not-be-matched">The Final Cut XML structure could not be matched<a class="headerlink" href="#the-final-cut-xml-structure-could-not-be-matched" title="Permanent link">&para;</a></h2>
+<p>Some documents open for browsing but cannot be saved safely. Save or Send fails with a message such as <code>The Final Cut XML structure could not be matched to its text, so it cannot be saved safely.</code></p>
+<p><strong>ReEntry Pro</strong> only writes when it can match every renamed value back to the original bytes. When that match fails, it refuses rather than risk a corrupt file.</p>
+<ol>
+<li>Do not rely on Save for that document.</li>
+<li>Re-export from Final Cut Pro and open the new export.</li>
+<li>Keep the logs if the problem continues.</li>
+</ol>
+<h2 id="save-or-send-failed-with-a-disk-error">Save or Send failed with a disk error<a class="headerlink" href="#save-or-send-failed-with-a-disk-error" title="Permanent link">&para;</a></h2>
+<p>If the destination cannot be written (permissions, full disk, and similar), <strong>ReEntry Pro</strong> shows an alert with the failure text.</p>
+<ol>
+<li>Choose another folder or free space on the volume.</li>
+<li>Confirm you are not trying to replace the opened file.</li>
+<li>Open the logs if it keeps failing.</li>
+</ol>
+<h2 id="renamed-items-that-havent-been-saved">Renamed items that haven’t been saved<a class="headerlink" href="#renamed-items-that-havent-been-saved" title="Permanent link">&para;</a></h2>
+<p>Quitting, closing the main window, or Clear asks first when you have applied names or marker types that have not yet been saved or sent.</p>
+<ul>
+<li>Cancel, then Save or Send, if you want to keep the applied names.</li>
+<li>Quit or Clear only if you are happy to discard applied names in the open document. The original file on disk is never modified.</li>
+</ul>
+<h2 id="final-cut-pro-is-not-installed">Final Cut Pro is not installed<a class="headerlink" href="#final-cut-pro-is-not-installed" title="Permanent link">&para;</a></h2>
+<p>Send to Final Cut Pro needs Final Cut Pro on this Mac. If it is missing, Send stays unavailable and may alert <code>Final Cut Pro is not installed. Save the XML and import it on a Mac that has Final Cut Pro.</code></p>
+<p>Install Final Cut Pro, or Save the XML and import it elsewhere.</p>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>You can still open, rename, Apply, and Save without Final Cut Pro. Only Send stays unavailable.</p>
+</div>
+<h2 id="send-did-not-import-what-i-expected">Send did not import what I expected<a class="headerlink" href="#send-did-not-import-what-i-expected" title="Permanent link">&para;</a></h2>
+<p>Send writes a renamed copy into the app cache and opens it in Final Cut Pro. Only documents that actually have renamed items are sent, so Final Cut Pro does not import an unchanged timeline again.</p>
+<ol>
+<li>Check the New Name column shows the names you expect. Send includes the preview; after an earlier Apply it asks Apply the Preview Too? first.</li>
+<li><code>File</code> → <code>Show Cache</code> to inspect recent Send copies.</li>
+<li>Avoid Clean Cache (<span class="keys"><kbd class="key-command">Cmd</kbd><span>+</span><kbd class="key-k">K</kbd></span>) for a short time after Send — recent Send copies are kept briefly so Final Cut Pro can finish importing.</li>
+</ol>
+<p>See also <a href="/user-guide/main-window/#cache">Main Window › Cache</a>.</p>
+<h2 id="final-cut-pro-still-shows-the-old-names">Final Cut Pro still shows the old names<a class="headerlink" href="#final-cut-pro-still-shows-the-old-names" title="Permanent link">&para;</a></h2>
+<p><strong>ReEntry Pro</strong> never changes your Final Cut Pro library. New names reach Final Cut Pro only when you import the renamed copy.</p>
+<ol>
+<li>Save the XML and import that saved file in Final Cut Pro (<code>File</code> → <code>Import</code> → <code>XML…</code>), or use Send to Final Cut Pro. Save and Send include the New Name preview.</li>
+<li>Look at the renamed copy, not the original: Final Cut Pro imports it beside the original project or clip.</li>
+<li>Check you imported the new file (its suggested name ends in -ReEntry Pro), not the original export.</li>
+<li>If Save or Send asked Apply the Preview Too? and you chose Save Applied Only or Send Applied Only, the later preview was not included.</li>
+</ol>
+<h2 id="final-cut-pro-still-shows-the-old-camera-angle-in-a-multicam-clip">Final Cut Pro still shows the old Camera Angle in a multicam clip<a class="headerlink" href="#final-cut-pro-still-shows-the-old-camera-angle-in-a-multicam-clip" title="Permanent link">&para;</a></h2>
+<p>The clips inside a multicam clip's angles are Final Cut Pro's own copies of the browser clips, with Info fields of their own. Final Cut Pro copies each angle's name into their Camera Angle when it builds the multicam clip. Changing the browser clip's Camera Angle leaves those copies as they are.</p>
+<ol>
+<li>Type <code>kd:camera angle in:multicam</code> in Search. The rows say which multicam clip and angle they belong to, such as Camera Angle · Cam 1 · Interview › A.</li>
+<li>Rename those rows, then Save or Send.</li>
+</ol>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>A multicam angle's own name (A, B, C) is separate again: it is listed under Multicam and found with <code>kd:angle</code>. See also <a href="/faq/#what-is-the-difference-between-a-multicam-angle-and-camera-angle">FAQ › Multicam angle and Camera Angle</a>.</p>
+</div>
+<h2 id="final-cut-pro-shows-fcpxml-warnings-on-import">Final Cut Pro shows FCPXML warnings on import<a class="headerlink" href="#final-cut-pro-shows-fcpxml-warnings-on-import" title="Permanent link">&para;</a></h2>
+<p>When Final Cut Pro imports the renamed file, it may list warnings about the XML. These usually come from the original timeline or library: <strong>ReEntry Pro</strong> changes only the names you chose and leaves every other character as Final Cut Pro wrote it.</p>
+<ol>
+<li>In Final Cut Pro, export an FCPXML from the original library or timeline.</li>
+<li>Import that export back into Final Cut Pro, without opening it in <strong>ReEntry Pro</strong>.</li>
+<li>If the same warnings appear, they come from the original library or timeline. Fix them there, or import the renamed file and review the items Final Cut Pro mentions.</li>
+<li>If the original imports with no warnings but the renamed file shows them, contact support with both files and the logs (<code>Help</code> → <code>Open Logs</code>).</li>
+</ol>
+<h2 id="notifications-do-not-appear-after-send">Notifications do not appear after Send<a class="headerlink" href="#notifications-do-not-appear-after-send" title="Permanent link">&para;</a></h2>
+<p>Under <code>Settings</code> → <code>Notifications</code>:</p>
+<ol>
+<li>Confirm <code>Allow Notifications</code> is on.</li>
+<li>Press <code>Open macOS Notification Settings</code> and allow notifications for <strong>ReEntry Pro</strong>.</li>
+<li>Remember that <strong>ReEntry Pro</strong> may only appear in Notification Settings after the first authorisation prompt.</li>
+<li>Send again.</li>
+</ol>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>The in-app <a href="/user-guide/main-window/#status-bar-and-footer">status bar</a> always shows results, including failures. Notifications are only the extra banner for a successful Send.</p>
+</div>
+<h2 id="cache-copies-and-clean-cache">Cache copies and Clean Cache<a class="headerlink" href="#cache-copies-and-clean-cache" title="Permanent link">&para;</a></h2>
+<p><code>File</code> → <code>Show Cache</code> reveals temporary copies and Send files. <code>File</code> → <code>Clean Cache</code> (<span class="keys"><kbd class="key-command">Cmd</kbd><span>+</span><kbd class="key-k">K</kbd></span>) removes cache items that are not in use.</p>
+<ul>
+<li>Clean stays unavailable while a task is running.</li>
+<li>Open documents and recent Send copies are kept.</li>
+<li>At launch, items older than one day are cleared automatically.</li>
+</ul>
+<div class="admonition info">
+<p class="admonition-title">Info</p>
+<p>Status messages may say the cache is already empty, how many items were cleaned, or how many were kept in use.</p>
+</div>
+
+
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-circle-arrow-up" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 12-4-4-4 4M12 16V8"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../faq/" class="md-footer__link md-footer__link--prev" aria-label="Previous: FAQ">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                FAQ
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../press-kit-media/" class="md-footer__link md-footer__link--next" aria-label="Next: Press Kit &amp; Media">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Press Kit & Media
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; Copyright 2027 <a href="https://tech.theacharya.co" rel="noopener" target="_blank">The Acharya</a>. All rights reserved. · <a href="/licence/">Licence</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["announce.dismiss","content.code.annotate","content.code.copy","content.code.select","content.footnote.tooltips","content.tabs.link","content.tooltips","navigation.footer","navigation.indexes","navigation.path","navigation.top","navigation.tracking","search.highlight"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.6e080b7b.min.js"></script>
+      
+      
+        <script src="../javascripts/videojs.js"></script>
+      
+        <script src="../javascripts/app-switcher.js"></script>
+      
+        <script src="../javascripts/app-store-chip.js"></script>
+      
+    
+  </body>
+</html>
