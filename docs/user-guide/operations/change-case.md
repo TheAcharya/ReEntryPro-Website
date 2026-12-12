@@ -9,127 +9,211 @@ icon: octicons/typography-24
 Change Case
 ///
 
-Change the letter case of the whole name.
-
-!!! info "Info"
-    Change Case rewrites the **entire** Current Name (each caption line separately for camelCase/snake_case). For one word inside a longer name, use [Find & Replace](/user-guide/operations/find-replace) or [Regular Expression](/user-guide/operations/regular-expression).
-
-!!! guide "[Using Change Case](/in-action/using-change-case.md/)"
+Change the letter case of the whole name: all capitals, all lower case, capitals at the start of each word, or joined camelCase and snake_case.
 
 <hr>
 
-## Case Type
+## Parameters
 
+### Case type
+
+How the letters change.
 
 ![](/assets/rp-operations-07-1.png)
 /// caption
-Case Type
+Case type
 ///
 
 | Option | Result |
 |--------|--------|
-| [UPPERCASE](#uppercase) | Every letter upper case |
-| [lowercase](#lowercase) | Every letter lower case <span class="md-badge">Default</span> |
-| [Title Case](#title-case) | Capitalises the first letter of each word; leaves the rest of each word as it is |
-| [camelCase](#camelcase) | Words joined with an upper-case letter at each boundary; no spaces |
-| [snake_case](#snake_case) | Words joined with underscores; letters lower case |
-
-camelCase and snake_case run **per line** on multi-line captions and notes so each line is joined on its own.
-
-### UPPERCASE
-
-Suppose the Current Name is `wide shot v2`. Choose **UPPERCASE**. The New Name becomes `WIDE SHOT V2`.
-
-Accented letters follow the same rules: `Café` becomes `CAFÉ`.
+| [UPPERCASE](#uppercase) | Every letter in capitals |
+| [lowercase](#lowercase) | Every letter in lower case <span class="md-badge">Default</span> |
+| [Title Case](#title-case) | A capital at the start of each word; the rest of each word as it is |
+| [camelCase](#camelcase) | Words joined, each new word starting with a capital, no spaces |
+| [snake_case](#snake_case) | Words joined with underscores, all in lower case |
 
 !!! info "Info"
-    Digits and punctuation stay as they are — only letters change case. A full stop in the name is part of the title, not a file extension separator.
+    Change Case always works on the whole name. To change the case of one word, use [Find & Replace](/user-guide/operations/find-replace) with Match case, or [Regular Expression](/user-guide/operations/regular-expression).
 
-### lowercase
+#### UPPERCASE
 
-Suppose the Current Name is `Wide Shot V2`. Choose **lowercase**. The New Name becomes `wide shot v2`. Accented letters follow the same rules: `CAFÉ` becomes `café`.
+Every letter becomes a capital, accented letters included. Digits and punctuation stay as they are.
+
+#### lowercase
+
+Every letter becomes lower case, accented letters included.
+
+#### Title Case
+
+The first letter of each word becomes a capital. The rest of each word is left as it is, so capitals already in a word stay:
+
+- A word in capitals stays in capitals (`WIDE SHOT` stays `WIDE SHOT`).
+- A hyphen starts a new word (`b-roll` → `B-Roll`); an apostrophe does not (`don't` → `Don't`).
+- A word that starts with a digit keeps it (`take 01a` → `Take 01a`).
+- Camera names such as `A001_C002` are left alone, and spacing is kept.
 
 !!! info "Info"
-    **lowercase** is the <span class="md-badge">Default</span> Case Type. Put it above **Title Case** when you need a conventional title shape from an all-caps name — see [Title Case after lowercase](#title-case-after-lowercase).
+    For a conventional title from a name in capitals, put a lowercase card above Title Case. See [Title Case from capitals](#title-case-from-capitals).
+
+#### camelCase
+
+Spaces, hyphens, underscores, and full stops split words. The words are joined with no spaces; the first starts in lower case and each later word starts with a capital.
+
+#### snake_case
+
+Spaces, hyphens, and full stops split words, and so does a change from lower to upper case (`myClip`). The words are joined with underscores, all in lower case. Underscores at the ends are removed.
+
+!!! info "Info"
+    On a caption or note with several lines, camelCase and snake_case join the words of each line on its own and keep the line breaks.
+
+### Applies to
+
+Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See [Applies to](/user-guide/operations/#applies-to).
+
+### Only when
+
+A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See [Only when](/user-guide/operations/#only-when).
+
+<hr>
+
+## Examples
+
+### Basic
+
+#### Every case type
+
+| Case type | Current Name | New Name |
+|-----------|--------------|----------|
+| UPPERCASE | `wide shot v2` | `WIDE SHOT V2` |
+| lowercase | `Wide Shot V2` | `wide shot v2` |
+| Title Case | `wide shot v2` | `Wide Shot V2` |
+| camelCase | `wide shot v2` | `wideShotV2` |
+| snake_case | `wide shot v2` | `wide_shot_v2` |
+
+#### Accented letters
+
+| Case type | Current Name | New Name |
+|-----------|--------------|----------|
+| UPPERCASE | `Café` | `CAFÉ` |
+| lowercase | `CAFÉ` | `café` |
 
 ### Title Case
 
-Suppose the Current Name is `wide shot v2`. Choose **Title Case**. The New Name becomes `Wide Shot V2`.
+#### Capitals already in the name
 
-Mid-word capitals are kept as they are. A Current Name of `WIDE SHOT` stays `WIDE SHOT`; `BBC interview` becomes `BBC Interview`; `iPhone clip` becomes `IPhone Clip`. Camera-style names such as `A001_C002` are left alone. A hyphen starts a new word (`b-roll` → `B-Roll`), but an apostrophe does not (`don't stop` → `Don't Stop`). Digits do not open a word (`take 01a` → `Take 01a`). Spacing is kept, so `  two  spaces ` becomes `  Two  Spaces `.
+Case type Title Case
 
-!!! info "Info"
-    Roll codes like `A001_C002` are treated as a single token — Title Case will not split them into `A001_ C002`. For forced lower roll codes, use **lowercase** instead.
+| Current Name | New Name |
+|--------------|----------|
+| `WIDE SHOT` | `WIDE SHOT` |
+| `BBC interview` | `BBC Interview` |
+| `iPhone clip` | `IPhone Clip` |
+| `A001_C002` | `A001_C002` |
 
-#### Title Case after lowercase
+Capitals inside a word are kept.
 
-Title Case keeps mid-word capitals, so all-caps words stay loud. To force a conventional title shape, put a **lowercase** card above **Title Case** in the stack. Suppose the Current Name is `BBC INTERVIEW`. After lowercase it is `bbc interview`; after Title Case it becomes `Bbc Interview`.
+#### Hyphens, apostrophes, digits, and spaces
 
-!!! info "Info"
-    Stack order: cards above run first. Put Change Case **below** [Trim](/user-guide/operations/trim) or [Prefix](/user-guide/operations/prefix) when separators and stems should be fixed before casing.
+Case type Title Case
 
-### camelCase
+| Current Name | New Name |
+|--------------|----------|
+| `b-roll` | `B-Roll` |
+| `don't stop` | `Don't Stop` |
+| `take 01a` | `Take 01a` |
+| `␣␣two␣␣spaces␣` | `␣␣Two␣␣Spaces␣` |
 
-Suppose the Current Name is `wide shot v2`. Choose **camelCase**. Spaces are removed and each new word is capitalised, so the New Name is `wideShotV2`.
+`␣` marks a space.
 
-Hyphens, underscores, and full stops also split words: `hello-world_name.v2` becomes `helloWorldNameV2`. A single word is lower-cased only, so `Hello` becomes `hello`.
+### camelCase and snake_case
 
-!!! info "Info"
-    camelCase joins words per caption **line** — a two-line caption becomes two camelCase lines, not one merged string.
+#### Mixed separators
 
-### snake_case
+| Case type | Current Name | New Name |
+|-----------|--------------|----------|
+| camelCase | `hello-world_name.v2` | `helloWorldNameV2` |
+| camelCase | `Hello` | `hello` |
+| snake_case | `Hello-World.Name` | `hello_world_name` |
+| snake_case | `myClip` | `my_clip` |
+| snake_case | `__Hello__` | `hello` |
 
-Suppose the Current Name is `wide shot v2`. Choose **snake_case**. The New Name becomes `wide_shot_v2`.
+### In the stack
 
-Mixed separators are normalised the same way: `Hello-World.Name` becomes `hello_world_name`. A bump from lower to upper case inserts an underscore, so `myClip` becomes `my_clip`. Leading and trailing underscores are trimmed, so `__Hello__` becomes `hello`.
+#### Title Case from capitals
 
-!!! info "Info"
-    snake_case can rewrite existing camelCase (`myClip` → `my_clip`) — run **lowercase** first if you need predictable word boundaries on messy source names.
+Card 1: lowercase · Card 2: Title Case
 
-## Applies to and Only when
+| Current Name | After card 1 | New Name |
+|--------------|--------------|----------|
+| `BBC INTERVIEW` | `bbc interview` | `Bbc Interview` |
 
-Change Case obeys the same **Applies to** and **Only when** rules as other name cards. Examples below use different Case Types and Search short codes.
+Title Case keeps capitals, so lower-case the name first.
 
-### Applies to: marker names only
+### With Applies to and Only when
 
-Suppose markers are named `Fix COLOUR` and a clip is named `Fix COLOUR`. Tick **Marker Names** under **Applies to**, choose **snake_case**, and leave **Only when** empty. Marker New Names become `fix_colour`; the clip name stays `Fix COLOUR` because the card does not apply to clips.
+#### Marker names only
 
-!!! info "Info"
-    [Applies to](/user-guide/operations/#applies-to) chooses row **kind** — same visible name on a clip and marker can diverge when only one kind is ticked.
+Applies to Marker Names · Case type snake_case
 
-### Only when: scene 13A clips and markers
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Marker | `Fix COLOUR` | `fix_colour` |
+| Clip | `Fix COLOUR` | `Fix COLOUR` |
 
-Suppose rows in scene `13A` include `Wide SHOT` and rows elsewhere include `Wide SHOT`. Set **Only when** to `sc:13A`, choose **Title Case**, and leave **Applies to** on All Items. Matching rows become `Wide Shot`; the same text on rows without Scene `13A` is unchanged.
+#### One scene
 
-!!! info "Info"
-    [Only when](/user-guide/operations/#only-when) `sc:13A` filters by Scene metadata, not by the letters `13A` inside the name — use `nm:` or `cn:` when the scene text only lives in Current Name.
+Only when `sc:13A` · Case type Title Case
 
-### Only when: English captions
+| Row | Scene | Current Name | New Name |
+|-----|-------|--------------|----------|
+| Clip | `13A` | `wide shot` | `Wide Shot` |
+| Clip | `14B` | `wide shot` | `wide shot` |
 
-Set **Only when** to `lg:english kd:caption`, tick **Captions** under **Applies to**, and choose **UPPERCASE**. English caption New Names go all caps; other languages and marker or clip rows pass through this card.
+`sc:13A` reads the Scene Info field, not the letters in the name.
 
-!!! info "Info"
-    `lg:english` plus **Applies to** **Captions** avoids uppercasing marker or clip rows in the same selection. Locked captions that cannot be renamed are skipped like other cards.
+#### English captions
 
-### Applies to clips with Only when: has any scene
+Applies to Captions · Only when `lg:english` · Case type UPPERCASE
 
-Tick **Clips** under **Applies to**, set **Only when** to `sc:*`, and choose **lowercase**. Clips that have a Scene value are lower-cased; clips with an empty Scene (`-sc:*`) and all non-clip kinds keep their Current Names.
+| Row | Language | Current Name | New Name |
+|-----|----------|--------------|----------|
+| Caption | English | `Hello there` | `HELLO THERE` |
+| Caption | French | `Bonjour` | `Bonjour` |
 
-!!! info "Info"
-    `sc:*` means any non-empty Scene; `-sc:*` on another card targets clips missing Scene — mirror the [Prefix](/user-guide/operations/prefix) empty-scene example for two-pass workflows.
+#### Clips that have a scene
 
-### Only when: hidden markers
+Applies to Clips · Only when `sc:*` · Case type lowercase
 
-Put `st:hidden` in Search so hidden markers appear in the list, select them, set **Only when** to `st:hidden kd:marker`, leave **Applies to** on All Items (or tick **Marker Names**), and choose **UPPERCASE**. Only those hidden marker names go all caps; ordinary visible markers keep their Current Names even if they are also selected.
+| Row | Scene | Current Name | New Name |
+|-----|-------|--------------|----------|
+| Clip | `13A` | `WIDE` | `wide` |
+| Clip | *(none)* | `WIDE` | `WIDE` |
 
-!!! info "Info"
-    Hidden rows need `st:hidden` in [Search](/user-guide/search) **and** matching **Only when** — Search alone does not change which rows a saved operation touches.
+#### Hidden markers
 
-### Only when: multicam in the browser
+Show hidden markers with `st:hidden` in [Search](/user-guide/search).
 
-Tick **Multicam** under **Applies to**, set **Only when** to `kd:multicam in:browser`, and choose **snake_case**. Browser multicam clip names convert; timeline multicam instances and other kinds pass through this card.
+Only when `st:hidden kd:marker` · Case type UPPERCASE
 
-!!! info "Info"
-    `in:browser` limits casing to browser multicam sources — timeline angles with the same label keep their Current Names unless you widen **Only when**.
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Hidden marker | `sting` | `STING` |
+| Marker | `sting` | `sting` |
+
+Hidden markers are outside the used part of their clip, so Final Cut Pro does not show them. Search lists them; Only when decides which rows the card changes.
+
+#### Multicam clips in the browser
+
+Applies to Multicam · Only when `in:browser -kd:angle` · Case type snake_case
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Multicam clip in the browser | `Interview Day 1` | `interview_day_1` |
+| Multicam angle | `Cam A` | `Cam A` |
+| Multicam clip on a timeline | `Interview Day 1` | `Interview Day 1` |
+
+Multicam angles are listed under Multicam too, so `-kd:angle` leaves them out.
+
+!!! guide "[Using Change Case](/in-action/using-change-case/)"
 
 !!! guide "[Operations](/user-guide/operations)"

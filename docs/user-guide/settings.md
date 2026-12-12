@@ -9,11 +9,11 @@ icon: octicons/gear-24
 Operations Settings
 ///
 
-Open **ReEntry Pro › Settings…** (++cmd+,++). **ReEntry Pro** Settings has two tabs: **Operations** and **Notifications**. Each tab includes a `?` help button.
+Open ReEntry Pro › Settings… (++cmd+,++). **ReEntry Pro** Settings has two tabs: Operations and Notifications. Each tab includes a `?` help button.
 
 ## Operations
 
-The Operations tab lists every **saved operation** by **Name** and **Steps**. Save and Load for the live stack live in the [operations sidebar](/user-guide/operations/#saved-operations), not here. Settings is where you tidy names and remove stacks you no longer need.
+The Operations tab lists every saved operation by Name and Steps. Save and Load for the live stack live in the [operations sidebar](/user-guide/operations/#saved-operations), not here. Settings is where you tidy names and remove stacks you no longer need.
 
 ### Rename
 
@@ -48,7 +48,7 @@ When enabled, a macOS banner appears after a successful [Send to Final Cut Pro](
 Notifications Settings
 ///
 
-Select **Open macOS Notification Settings** to manage banners for **ReEntry Pro** in System Settings.
+Select Open macOS Notification Settings to manage banners for **ReEntry Pro** in System Settings.
 
 !!! info "Info"
     The in-app [status bar](/user-guide/main-window/#status-bar-and-footer) always shows results, including failures. Notifications are only the extra banner for Send. There is no switch to hide the status bar.

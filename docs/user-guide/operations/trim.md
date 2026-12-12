@@ -9,232 +9,375 @@ icon: octicons/mirror-24
 Trim
 ///
 
-Trim removes part of a name. Choose a **Trim type** on the card; the controls below it change to match.
-
-!!! info "Info"
-    A new Trim card starts on **Crop** <span class="md-badge">Default</span>. Reset restores defaults for the **current** type.
-
-!!! guide "[Using Trim](/in-action/using-trim.md/)"
+Remove part of the name: everything from a piece of text onwards, spaces, a range of characters, a number of characters from the ends, or a set of characters you choose.
 
 <hr>
 
-## Trim Type
+## Parameters
+
+### Trim type
+
+What Trim removes. The fields below it change to match the type you choose.
 
 ![](/assets/rp-operations-03-1.png)
 /// caption
-Trim Type
+Trim type
 ///
 
-| Type | Purpose |
+| Type | Removes |
 |------|---------|
-| [Crop](#crop) | Cut at the first place a piece of text is found |
-| [Spaces](#spaces) | Strip spaces from the ends or everywhere |
-| [Character Range](#character-range) | Remove a span of characters by position |
-| [First & Last Character](#first-last-character) | Drop a count of characters from the start, end, or both |
-| [Custom Characters](#custom-characters) | Strip a set of characters you specify |
+| [Crop](#crop) | Everything after (or from) the first place a piece of text is found <span class="md-badge">Default</span> |
+| [Spaces](#spaces) | Spaces at the ends, or everywhere |
+| [Character Range](#character-range) | The characters between two positions |
+| [First & Last Character](#first-last-character) | A number of characters from the start, the end, or both |
+| [Custom Characters](#custom-characters) | The characters you list, at the ends or everywhere |
+
+!!! info "Info"
+    Reset puts back the defaults of the type that is chosen; it does not change the type.
+
+#### Crop
+
+Cuts the name at the first place the Text is found.
+
+| Field | What it does |
+|-------|--------------|
+| Text | The text to cut at. Matched exactly as typed, not as a pattern |
+| Case sensitive | Off <span class="md-badge">Default</span>. When off, `_backup` also finds `_BACKUP` |
+| Position | Before <span class="md-badge">Default</span> keeps what is in front of the text and removes the text and everything after it. After keeps everything up to and including the text and removes the rest |
+
+!!! info "Info"
+    Crop always uses the first match. A name without the text, or an empty Text, is left alone. Only letter case can be ignored: `e` never matches `é`.
+
+#### Spaces
+
+Removes spaces. Tabs and other blank characters count as spaces.
+
+| Position | Removes |
+|----------|---------|
+| First | Spaces at the start |
+| Last | Spaces at the end |
+| Both | Spaces at both ends <span class="md-badge">Default</span> |
+| All | Every space, including those between words |
+
+#### Character Range
+
+Removes the characters from From through To, both included.
+
+| Field | What it does |
+|-------|--------------|
+| From | The first character to remove. `1` <span class="md-badge">Default</span> |
+| To | The last character to remove. `1` <span class="md-badge">Default</span> |
+
+Positions run from `-250` to `250`. Positive numbers count from the start, so `1` is the first character (`0` also means the first). Negative numbers count from the end, so `-1` is the last character.
+
+!!! info "Info"
+    The arrows move one character at a time and stop at the ends; typing a number can move From past To, and the other end follows. A range that lies wholly outside the name removes nothing. When From and To count from different ends, check the New Name: on a short name they may not overlap, and nothing is removed.
+
+#### First & Last Character
+
+Removes a number of characters from the ends.
+
+| Field | What it does |
+|-------|--------------|
+| Count | How many characters, from `1` to `250`. `1` <span class="md-badge">Default</span> |
+| Position | First <span class="md-badge">Default</span> removes them from the start, Last from the end, Both from each end |
+
+!!! info "Info"
+    An emoji or an accented letter counts as one character. A count longer than the name removes all of it; the row then shows the problem Name cannot be empty.
+
+#### Custom Characters
+
+Removes the characters you list.
+
+| Field | What it does |
+|-------|--------------|
+| Custom Characters | The characters to remove, typed together, such as `_-`. Empty means a space |
+| Position | First, Last, Both <span class="md-badge">Default</span>, or All, as for Spaces |
+
+Each character in the list is removed on its own; `_-` removes underscores and hyphens in any order.
+
+!!! info "Info"
+    On a caption or note with several lines, Spaces and Custom Characters work on each line and keep the line breaks. Crop, Character Range, and First & Last Character work on the whole text.
+
+### Applies to
+
+Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See [Applies to](/user-guide/operations/#applies-to).
+
+### Only when
+
+A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See [Only when](/user-guide/operations/#only-when).
+
+<hr>
+
+## Examples
 
 ### Crop
 
-Crop looks for the **Text** in the name and cuts relative to the **first** place it is found. Matching is literal (not a regular expression) and ignores letter case unless you turn **Case sensitive** on.
+#### Before the text
 
-| Position | Keeps |
-|------|--------|
-| **Before** | Everything in front of the text. The text and everything after it are removed. <span class="md-badge">Default</span> |
-| **After** | Everything up to and including the text. What follows is removed. |
+Trim type Crop · Text `_BACKUP` · Position Before
 
-#### Before the match
+| Current Name | New Name |
+|--------------|----------|
+| `Interview_BACKUP_v3` | `Interview` |
 
-Suppose the Current Name is `Interview_BACKUP_v3`. Choose **Crop**, set **Text** to `_BACKUP`, and leave **Position** on **Before**. Everything from `_BACKUP` onwards is removed, so the New Name is `Interview`.
+The text and everything after it are removed.
 
-The cut uses the first match only. If the Current Name is `Take_FINAL_v2` and **Text** is `_` with **Position** **Before**, the New Name is `Take`.
+#### At the first match only
 
-!!! info "Info"
-    Crop always uses the **first** occurrence of the text, unlike [Find & Replace](/user-guide/operations/find-replace), which can also use the last or every occurrence. For a trailing segment, try **After** with a unique anchor or use **Character Range**.
+Trim type Crop · Text `_` · Position Before
 
-#### After the match
+| Current Name | New Name |
+|--------------|----------|
+| `Take_FINAL_v2` | `Take` |
 
-Suppose the Current Name is `Interview_BACKUP_v3`. Choose **Crop**, set **Text** to `_BACKUP`, and set **Position** to **After**. The match and everything before it are kept, so the New Name is `Interview_BACKUP`.
+The name is cut at the first underscore.
 
-If the Current Name is `Take_FINAL_v2`, **Text** is `_`, and **Position** is **After**, the New Name is `Take_`.
+#### After the text
 
-!!! info "Info"
-    **After** keeps the matched text and everything before it, then drops the rest — so `Take_` can end with a delimiter. **Before** is the usual choice for stripping a suffix from the match onwards.
+Trim type Crop · Text `_BACKUP` · Position After
+
+| Current Name | New Name |
+|--------------|----------|
+| `Interview_BACKUP_v3` | `Interview_BACKUP` |
+| `Take_FINAL_v2` (with Text `_`) | `Take_` |
+
+The text is kept, so the name can end with it.
 
 #### Text not found
 
-Suppose the Current Name is `Scene12`. Choose **Crop**, set **Text** to `x`, and leave **Position** on **Before**. The text is not in the name, so nothing is cut and the New Name stays `Scene12`.
+Trim type Crop · Text `x` · Position Before
 
-!!! info "Info"
-    The cut never lands inside a character. If the text is missing, or the field is empty, the name is unchanged. Only letter case can be ignored — `e` never matches `é`.
+| Current Name | New Name |
+|--------------|----------|
+| `Scene12` | `Scene12` |
+
+Nothing is cut when the text is not in the name.
 
 ### Spaces
 
-| Position | Effect |
-|----------|--------|
-| **First** | Remove leading spaces |
-| **Last** | Remove trailing spaces |
-| **Both** | Remove leading and trailing spaces <span class="md-badge">Default</span> |
-| **All** | Remove every space, including in the middle |
+#### Both ends
 
-Spaces and Custom Characters also run **per line** on multi-line captions and notes (line breaks stay). The ends of the whole name are trimmed first when Position is not All. Tabs, returns, and other whitespace count as spaces for this type.
+Trim type Spaces · Position Both
 
-#### Ends only
+| Current Name | New Name |
+|--------------|----------|
+| `␣␣Wide Shot␣␣` | `Wide Shot` |
+| `␣␣A␣␣B␣␣` | `A␣␣B` |
 
-Suppose the Current Name is `  Wide Shot  ` (spaces at both ends). Choose **Spaces** and leave **Position** on Both. Only the ends are cleaned, so the New Name is `Wide Shot`.
+`␣` marks a space. Spaces between words are kept.
 
-Spaces in the middle are kept. For a Current Name of `  A  B  `, Position Both yields `A  B`.
+#### One end
 
-!!! info "Info"
-    **Spaces** runs per line on multi-line captions and notes; line breaks stay. Tabs and other whitespace count as spaces for this type.
+Trim type Spaces
+
+| Position | Current Name | New Name |
+|----------|--------------|----------|
+| First | `␣␣Wide␣␣` | `Wide␣␣` |
+| Last | `␣␣Wide␣␣` | `␣␣Wide` |
 
 #### Everywhere
 
-Suppose the Current Name is `  Wide Shot  `. Choose **Spaces** and set **Position** to All. Every space is removed, so the New Name is `WideShot`.
+Trim type Spaces · Position All
 
-The same setting turns `Marker 1` into `Marker1`, and `Take 1 - Final_v2.mov` into `Take1-Final_v2.mov` (hyphens and underscores stay).
+| Current Name | New Name |
+|--------------|----------|
+| `␣␣Wide Shot␣␣` | `WideShot` |
+| `Take 1 - Final_v2.mov` | `Take1-Final_v2.mov` |
+
+Hyphens and underscores stay; only spaces go.
 
 !!! info "Info"
-    Position **All** is aggressive on titles that rely on spaces — pair with [Prefix](/user-guide/operations/prefix) or a later [Find & Replace](/user-guide/operations/find-replace) if you only wanted to tidy ends.
+    All also joins words that rely on spaces. If you only meant to tidy the ends, use Both.
 
 ### Character Range
 
-Removes the characters from **From** through **To**, both included. Positions run from **-250** to **250**.
-
-- `1` is the first character (`0` also means the first).
-- Positive numbers count forward from the start.
-- Negative numbers count from the end (`-1` is the last character).
-
-The arrows move one character and stop at the ends. Typing a number can switch ends. A range wholly outside the name removes nothing.
-
-!!! info "Info"
-    Always check the New Name preview when From and To count from different ends — some combinations remove nothing. On a short name, a range such as `3` to `-2` can leave the name unchanged rather than cutting the wrong half.
-
 #### From the start
 
-Suppose the Current Name is `ABCDEF`. Choose **Character Range**, set **From** to `1` and **To** to `2`. The first two characters are removed, so the New Name is `CDEF`.
+Trim type Character Range · From `1` · To `2`
 
-For a Current Name of `XX_Wide_YY`, From `1` and To `3` remove `XX_`, so the New Name is `Wide_YY`.
+| Current Name | New Name |
+|--------------|----------|
+| `ABCDEF` | `CDEF` |
+| `XX_Wide_YY` (with To `3`) | `Wide_YY` |
 
-!!! info "Info"
-    **From** and **To** are inclusive. Position `1` is the first character; `-1` is the last. Always confirm the New Name preview when mixing positive and negative ends.
+#### In the middle
+
+Trim type Character Range · From `2` · To `4`
+
+| Current Name | New Name |
+|--------------|----------|
+| `ABCDEF` | `AEF` |
+
+Characters 2, 3, and 4 are removed.
 
 #### From the end
 
-Suppose the Current Name is `ABCDEF`. Choose **Character Range**, set **From** to `-2` and **To** to `-1`. The last two characters are removed, so the New Name is `ABCD`.
+Trim type Character Range · From `-2` · To `-1`
 
-!!! info "Info"
-    Dropping fixed counts from the end is often faster with **First & Last Character** **Last** — Character Range helps when the cut is not “N from an end”.
+| Current Name | New Name |
+|--------------|----------|
+| `ABCDEF` | `ABCD` |
 
-#### Outside or empty range
+The last two characters are removed.
 
-Suppose the Current Name is `ABC`. Choose **Character Range** with **From** `3` and **To** `-2`. On this short name the mixed ends do not form a removable span, so the New Name stays `ABC`.
+#### Counting from both ends
 
-If the Current Name is `AB` and you set From `8` and To `11`, the range lies wholly outside the name, so nothing is removed. Always confirm the New Name column before you Apply.
+Trim type Character Range · From `3` · To `-2`
+
+| Current Name | New Name |
+|--------------|----------|
+| `ABCDEF` | `ABF` |
+| `ABC` | `ABC` |
+
+On `ABCDEF` the range is the third to the second-last character. On `ABC` the two ends do not overlap, so nothing is removed.
+
+#### Outside the name
+
+Trim type Character Range · From `8` · To `11`
+
+| Current Name | New Name |
+|--------------|----------|
+| `AB` | `AB` |
+
+The range is past the end of the name, so nothing is removed.
 
 ### First & Last Character
 
-Removes a **count** of characters from the start, the end, or both.
+#### From the start
 
-| Position | Effect |
-|----------|--------|
-| **First** | Drop N characters from the start <span class="md-badge">Default</span> |
-| **Last** | Drop N characters from the end |
-| **Both** | Drop N from the start and N from the end |
+Trim type First & Last Character · Count `2` · Position First
 
-Each emoji or letter counts as one character. **Count** runs from `1` to `250`.
+| Current Name | New Name |
+|--------------|----------|
+| `xxWideShotyy` | `WideShotyy` |
+| `Scene 01` | `ene 01` |
 
-#### Drop from the start
+#### From the end
 
-Suppose the Current Name is `xxWideShotyy`. Choose **First & Last Character**, set **Count** to `2`, and leave **Position** on First. The first two characters are dropped, so the New Name is `WideShotyy`.
+Trim type First & Last Character · Count `2` · Position Last
 
-For a Current Name of `Scene 01` with Count `2` and Position First, the New Name is `ene 01`.
+| Current Name | New Name |
+|--------------|----------|
+| `xxWideShotyy` | `xxWideShot` |
+| `Take␣🎬` (with Count `1`) | `Take␣` |
 
-!!! info "Info"
-    Emoji and combining marks count as one character each — same rules as **Character Range**.
+The emoji counts as one character; the space before it stays.
 
-#### Drop from the end
+#### From both ends
 
-Suppose the Current Name is `xxWideShotyy`. Choose **First & Last Character**, set **Count** to `2`, and set **Position** to Last. The last two characters are dropped, so the New Name is `xxWideShot`.
+Trim type First & Last Character · Count `2` · Position Both
 
-Emoji count as one character. For a Current Name of `Take 🎬` with Count `1` and Position Last, the New Name is `Take ` (the trailing space remains).
+| Current Name | New Name |
+|--------------|----------|
+| `xxWideShotyy` | `WideShot` |
 
-#### Drop from both ends
-
-Suppose the Current Name is `xxWideShotyy`. Choose **First & Last Character**, set **Count** to `2`, and set **Position** to Both. Two characters leave each end, so the New Name is `WideShot`.
-
-!!! info "Info"
-    **Both** removes **Count** from the start and again from the end — not “everything between two indices”. To peel only the front, as in `__Wide__TEMP` → `Wide__TEMP`, use **First** (see the **Only when** example in this page’s filtering section).
+Two characters come off each end.
 
 ### Custom Characters
 
-Provide a character set (empty means space) and choose where to strip those characters: First, Last, Both <span class="md-badge">Default</span>, or All.
+#### Both ends
 
-#### Ends of a set
+Trim type Custom Characters · Custom Characters `_` · Position Both
 
-Suppose the Current Name is `__Wide__Shot__`. Choose **Custom Characters**, set **Custom Characters** to `_`, and leave **Position** on Both. Underscores only leave the ends, so the New Name is `Wide__Shot`.
+| Current Name | New Name |
+|--------------|----------|
+| `__Wide__Shot__` | `Wide__Shot` |
+| `..Take..` (with `.`) | `Take` |
 
-For a Current Name of `roll__-` with character set `_-` and Position Last, trailing underscores and hyphens are stripped, so the New Name is `roll`. For `..Take..` with `.` and Position Both, the New Name is `Take`.
+#### One end, several characters
 
-#### Everywhere in the set
+Trim type Custom Characters · Custom Characters `_-` · Position Last
 
-Suppose the Current Name is `__Wide__Shot__`. Choose **Custom Characters**, set **Custom Characters** to `_`, and set **Position** to All. Every underscore is removed, so the New Name is `WideShot`.
+| Current Name | New Name |
+|--------------|----------|
+| `roll__-` | `roll` |
 
-The same idea turns `***Cue***` with `*` and All into `Cue`, and `A_B-C__D` with `_-` and All into `ABCD`.
+Underscores and hyphens are removed from the end, in any order.
 
-!!! info "Info"
-    Characters in the set are stripped one at a time per position rule — **All** on `_-` removes every underscore and hyphen, not “runs” as a unit.
+#### Everywhere
 
-#### Empty set means space
+Trim type Custom Characters · Position All
 
-Suppose the Current Name is `  Title  `. Choose **Custom Characters**, leave **Custom Characters** empty (which means space), and leave **Position** on Both. Leading and trailing spaces are removed, so the New Name is `Title`.
+| Custom Characters | Current Name | New Name |
+|-------------------|--------------|----------|
+| `_` | `__Wide__Shot__` | `WideShot` |
+| `*` | `***Cue***` | `Cue` |
+| `_-` | `A_B-C__D` | `ABCD` |
 
-!!! info "Info"
-    An empty character set means space — similar to **Spaces** **Both**, but Custom Characters also lets **All** or a mixed set such as `_-`.
+#### Empty means a space
 
-## Applies to and Only when
+Trim type Custom Characters · Custom Characters empty · Position Both
 
-Trim obeys the same **Applies to** and **Only when** rules as other name cards. Examples below use different Trim types and Search short codes.
+| Current Name | New Name |
+|--------------|----------|
+| `␣␣Title␣␣` | `Title` |
 
-### Crop with Only when: temp-style marker names
+### With Applies to and Only when
 
-Suppose a To Do marker is named `Pickup__TEMP` and a Chapter marker is `Pickup__FINAL`. Choose **Crop**, set **Text** to `__`, set **Position** to **Before**, set **Only when** to `nm:temp|tmp mk:todo`, and leave **Applies to** on All Items. Only the To Do row whose name matches the temp query is cropped to `Pickup`; the Chapter marker is unchanged.
+#### Crop temp-style To Do markers
 
-!!! info "Info"
-    [Only when](/user-guide/operations/#only-when) combines with `mk:` and `nm:` — saved operations keep these filters; use [Search](/user-guide/search) only while editing the list.
+Only when `nm:temp|tmp mk:todo` · Trim type Crop · Text `__` · Position Before
 
-### Spaces with Applies to: captions
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| To Do marker | `Pickup__TEMP` | `Pickup` |
+| Chapter marker | `Pickup__FINAL` | `Pickup__FINAL` |
 
-Suppose caption text blocks show `  Hello  ` and a clip is named `  Wide  `. Tick **Captions** under **Applies to**, choose **Spaces**, set **Position** to Both, and leave **Only when** empty. Caption ends are trimmed; the clip name keeps its leading and trailing spaces because the card does not apply to clips.
+#### Spaces on captions only
 
-!!! info "Info"
-    [Applies to](/user-guide/operations/#applies-to) **Captions** edits caption name fields only — clip names beside them in the same selection are untouched.
+Applies to Captions · Trim type Spaces · Position Both
 
-### Character Range with Only when: one clip’s markers
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Caption | `␣␣Hello␣␣` | `Hello` |
+| Clip | `␣␣Wide␣␣` | `␣␣Wide␣␣` |
 
-Suppose markers on clip `Nature_Broll` include `XX_Wide` and markers elsewhere include `XX_CU`. Choose **Character Range**, set **From** to `1` and **To** to `3`, set **Only when** to `cl:Nature kd:marker`, and tick **Marker Names** under **Applies to**. Matching markers lose their first three characters (`Wide`); other kinds and markers on other clips pass through.
+Clips are outside Applies to, so they keep their spaces.
 
-!!! info "Info"
-    `cl:` matches the clip name on that row — useful when the same marker label appears on many clips.
+#### One clip's markers
 
-### First & Last Character with Only when: names containing TEMP
+Applies to Marker Names · Only when `cl:Broll_01` · Trim type Character Range · From `1` · To `3`
 
-Suppose some rows are named `__Wide__TEMP` and others `__Wide__FINAL`. Choose **First & Last Character**, set **Count** to `2`, set **Position** to First, and set **Only when** to `nm:temp|tmp`. Matching rows drop their first two characters (`__Wide__TEMP` becomes `Wide__TEMP`); rows whose Current Name does not match the temp query are left alone. With **Position** Both, `__Wide__TEMP` would also lose `MP` from the end and become `Wide__TE`.
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Marker on Broll_01 | `XX_Wide` | `Wide` |
+| Marker on another clip | `XX_CU` | `XX_CU` |
 
-!!! info "Info"
-    `nm:temp|tmp` filters rows before trim runs — `Wide__FINAL` never enters this card even if it shares the same underscores as a temp row.
+`cl:` matches the clip a marker sits on.
 
-### Custom Characters with Applies to and Only when
+#### Names containing TEMP
 
-Suppose markers on the timeline include `**TODO**_Fix` (To Do) and `**DONE**_Fix` (Completed), plus a Chapter marker `**CH**_Open`. Tick **Marker Names** under **Applies to**, set **Only when** to `-mk:chapter`, choose **Custom Characters**, set **Custom Characters** to `*`, and set **Position** to All. Non-Chapter markers lose asterisks (`TODO_Fix`, `DONE_Fix`); Chapter markers stay in scope for **Applies to** but fail **Only when**, so they keep their asterisks.
+Only when `nm:temp|tmp` · Trim type First & Last Character · Count `2` · Position First
 
-!!! info "Info"
-    A leading `-` on a code excludes that match (`-mk:chapter`). [Marker Type](/user-guide/operations/marker-type) has no **Applies to** — Trim still needs **Marker Names** ticked for marker rows.
+| Current Name | New Name |
+|--------------|----------|
+| `__Wide__TEMP` | `Wide__TEMP` |
+| `__Wide__FINAL` | `__Wide__FINAL` |
 
-### Crop with Only when: reel and take
+With Position Both, `__Wide__TEMP` would also lose `MP` and become `Wide__TE`.
 
-Suppose clips on reel `A001` include `A001_T1_Wide` (Take `1`) and `A001_T2_Wide` (Take `2`). Choose **Crop**, set **Text** to `_`, set **Position** to **Before**, set **Only when** to `re:A001 tk:1`, and tick **Clips** under **Applies to**. Only the Take `1` clip on that reel is cropped before the first underscore; Take `2` and clips on other reels pass through.
+#### Every marker except chapters
 
-!!! info "Info"
-    **Before** the first `_` on `A001_T1_Wide` yields `A001` — combine with another card ([Prefix](/user-guide/operations/prefix), [Rename To](/user-guide/operations/rename-to)) if you needed `Wide` instead of the reel token.
+Applies to Marker Names · Only when `-mk:chapter` · Trim type Custom Characters · Custom Characters `*` · Position All
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| To Do marker | `**TODO**_Fix` | `TODO_Fix` |
+| Completed marker | `**DONE**_Fix` | `DONE_Fix` |
+| Chapter marker | `**CH**_Open` | `**CH**_Open` |
+
+A `-` before a code leaves out what it matches.
+
+#### One reel and take
+
+Applies to Clips · Only when `re:A001 tk:1` · Trim type Crop · Text `_` · Position Before
+
+| Row | Take | Current Name | New Name |
+|-----|------|--------------|----------|
+| Clip on reel A001 | `1` | `A001_T1_Wide` | `A001` |
+| Clip on reel A001 | `2` | `A001_T2_Wide` | `A001_T2_Wide` |
+
+!!! guide "[Using Trim](/in-action/using-trim/)"
 
 !!! guide "[Operations](/user-guide/operations)"

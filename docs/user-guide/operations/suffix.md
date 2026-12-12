@@ -9,117 +9,206 @@ icon: octicons/move-to-end-24
 Suffix
 ///
 
-Add text at the **end** of the name. The field accepts plain text, [Metadata Tags](/user-guide/metadata-tags), or both.
+Add text to the end of the name. The text can mix what you type with [Metadata Tags](/user-guide/metadata-tags).
+
+<hr>
 
 ## Parameters
 
-| Field | What it does |
-|-------|----------------|
-| **Suffix** | Text and optional tags appended after the current name |
+### Suffix
+
+The text to add after the name. Type text, insert [Metadata Tags](/user-guide/metadata-tags) with the + button, or both. Empty adds nothing.
 
 !!! info "Info"
-    Suffix appends to the in-progress name from cards above — same stack rule as [Prefix](/user-guide/operations/prefix). For a full pattern rebuild, [Rename To](/user-guide/operations/rename-to) is often clearer than stacking Prefix and Suffix.
+    What you type is always kept as typed, including spaces, brackets, slashes, and colons. Only a tag inserted with + is a tag; typing `[Project]` gives the text `[Project]`.
 
-!!! guide "[Using Suffix](/in-action/using-suffix.md/)"
+!!! info "Info"
+    If a tag has no value for a row (for example No Timecode), that row keeps its name and a grey note says why. See [Missing tags](/user-guide/metadata-tags/#missing-tags).
+
+!!! info "Info"
+    On a caption or note with several lines, the suffix goes at the end of the last line.
+
+### Applies to
+
+Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See [Applies to](/user-guide/operations/#applies-to).
+
+### Only when
+
+A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See [Only when](/user-guide/operations/#only-when).
 
 <hr>
 
 ## Examples
 
-### Fixed suffix
+### Basic
 
-Suppose the Current Name is `Wide`. Type `_v2` into the **Suffix** field. The New Name becomes `Wide_v2`.
+#### Fixed text
 
-### Marker type as suffix
+Suffix `_v2`
 
-Suppose the Current Name is `Pickup audio` on a To Do marker. Type ` (` into **Suffix**, insert the `Marker Type` Metadata Tag, then type `)`. The New Name becomes `Pickup audio (To Do)`.
+| Current Name | New Name |
+|--------------|----------|
+| `Wide` | `Wide_v2` |
 
-!!! info "Info"
-    `Marker Type` in the suffix is display text — use [Marker Type](/user-guide/operations/marker-type) below Suffix when you need to change the actual type in Final Cut Pro.
+#### Special characters
 
-### Timecode stamp
+Suffix `/B:C`
 
-Suppose the Current Name is `Reaction` and that row’s Timecode is `01:02:15:08`. Type ` @` into **Suffix**, then insert the `Timecode` Metadata Tag. The New Name becomes `Reaction @01:02:15:08`.
+| Current Name | New Name |
+|--------------|----------|
+| `A.1` | `A.1/B:C` |
 
-!!! info "Info"
-    `Timecode` comes from the row’s play position — browser-only rows may show **No Timecode** and skip the suffix; see [Metadata Tags](/user-guide/metadata-tags/#missing-tags).
+Slashes and colons are kept as typed.
 
-### Special characters
+### Tags
 
-Suppose the Current Name is `A.1`. Type `/B:C` into **Suffix**. Those characters are kept as typed, so the New Name is `A.1/B:C`.
+Tags come from the + button; each one is explained in [Metadata Tags](/user-guide/metadata-tags).
 
-!!! info "Info"
-    Slashes and colons in **Suffix** are literal — they are not path or tag syntax unless you insert a real Metadata Tag chip.
+#### Marker type
 
-### Empty suffix
+Suffix `␣(`, the `Marker Type` tag, then `)` (`␣` marks a space)
 
-Suppose the Current Name is `Interview` and the **Suffix** field is empty. The card adds nothing, so the New Name stays `Interview`.
+| Current Name | Marker type | New Name |
+|--------------|-------------|----------|
+| `Pickup audio` | To Do | `Pickup audio (To Do)` |
 
-### Typed brackets stay literal
+The tag adds the type's name as text. To change the type itself, use [Marker Type](/user-guide/operations/marker-type).
 
-Anything you type is ordinary text — it is never turned into a Metadata Tag. Suppose the Current Name is `Take`. If you type ` [Project]` into **Suffix**, the New Name is `Take [Project]` with those brackets left as literal characters.
+#### Timecode
 
-### Two Suffix cards in the stack
+Suffix `␣@`, then the `Timecode` tag
 
-Cards run from top to bottom. Suppose the Current Name is `Take`. Add one Suffix card with ` 1`, then another below it with ` 2`. After both run, the New Name is `Take 1 2`.
+| Current Name | Timecode | New Name |
+|--------------|----------|----------|
+| `Reaction` | `01:02:15:08` | `Reaction @01:02:15:08` |
 
-!!! info "Info"
-    The **lower** Suffix card appends outermost — order is `Take` → add ` 1` → add ` 2`. Pair with [Number Sequence](/user-guide/operations/number-sequence) when you need unique numbers instead of fixed text.
+Timecode is where the row plays on its project's timeline.
 
-### Suffix with Marker Type
+### Edge cases
 
-You can rename and change type in one Apply. Put a Suffix card with ` ✓` above a [Marker Type](/user-guide/operations/marker-type) card set From **To Do** → **Completed**. For a Current Name of `Fix colour`, the New Name becomes `Fix colour ✓` and the New Name column also shows a green **To Do → Completed** type line.
+#### Empty Suffix
 
-!!! info "Info"
-    The order of the two cards does not matter: Suffix changes the name and Marker Type changes the type. Set **Only when** to `mk:todo` on the Suffix card so Chapter and Standard markers in the selection do not gain the tick.
+Suffix empty
 
-### Missing tag
+| Current Name | New Name |
+|--------------|----------|
+| `Interview` | `Interview` |
 
-Suppose the Current Name is `Reaction` and the row has no Timecode. If **Suffix** is ` @` plus the `Timecode` tag, the card cannot build a complete suffix. The New Name stays `Reaction`, and a grey note such as **No Timecode** appears under it.
+#### Typed brackets stay as text
 
-!!! info "Info"
-    Partial tags fail the whole suffix — the row stays at its Current Name until every required tag resolves. See [Metadata Tags](/user-guide/metadata-tags/#missing-tags).
+Suffix `␣[Project]`
 
-### Applies to: captions with Only when: dialogue role
+| Current Name | New Name |
+|--------------|----------|
+| `Take` | `Take [Project]` |
 
-Suppose dialogue captions are named `Line 1` and narration captions are `Line 2`. Tick **Captions** under **Applies to**, set **Only when** to `rl:dialogue`, and type `_DX` into **Suffix**. Dialogue caption New Names become `Line 1_DX`; narration captions and all non-caption rows pass through unchanged.
+#### Missing tag
 
-!!! info "Info"
-    [Applies to](/user-guide/operations/#applies-to) **Captions** with `rl:dialogue` limits suffixes to dialogue lines. On a caption with several lines, the suffix goes at the end of the last line.
+Suffix `␣@`, then the `Timecode` tag
 
-### Only when: to-do markers in a project
+| Current Name | Timecode | New Name |
+|--------------|----------|----------|
+| `Reaction` | *(none, a browser clip)* | `Reaction` · No Timecode |
 
-Suppose project `Scene 13` has To Do marker `Fix colour` and Completed marker `Fix gate`. Set **Only when** to `mk:todo pj:Scene 13`, type ` (pending)` into **Suffix**, and leave **Applies to** on All Items. Only matching To Do markers gain the suffix; Completed markers and markers in other projects are unchanged.
+The row keeps its name, with a grey note.
 
-!!! info "Info"
-    `pj:` scopes by project; `mk:todo` scopes by marker type — combine when the same suffix must not leak to Completed rows or other scenes.
+### In the stack
 
-### Applies to marker names with Only when: not chapter
+#### Two Suffix cards
 
-Tick **Marker Names** under **Applies to**, set **Only when** to `-mk:chapter`, and type ` ✓` into **Suffix**. Standard, To Do, and Completed markers append the tick; Chapter markers are excluded by **Only when** even though they are marker name rows.
+Card 1: Suffix `␣1` · Card 2: Suffix `␣2`
 
-!!! info "Info"
-    `-mk:chapter` excludes Chapter markers from the suffix — same exclusion pattern as completing to-dos without touching chapters on [Marker Type](/user-guide/operations/marker-type).
+| Current Name | After card 1 | New Name |
+|--------------|--------------|----------|
+| `Take` | `Take 1` | `Take 1 2` |
 
-### Only when: temp-style names on any kind
+Cards run from top to bottom, so the lower card's suffix ends up last. For unique numbers, use [Number Sequence](/user-guide/operations/number-sequence).
 
-Suppose clips and markers both include `Broll_TEMP`. Set **Only when** to `nm:temp|tmp`, type `_FINAL` into **Suffix**, and leave **Applies to** on All Items. Every row whose Current Name matches the temp query becomes `Broll_TEMP_FINAL`; `Broll_FINAL` without a matching name pattern is left alone.
+#### With Marker Type
 
-!!! info "Info"
-    `nm:temp|tmp` matches name text, not the word “final” in metadata — rows already named `Broll_FINAL` skip this card. For pair-style `TEMP` → `FINAL`, [From List](/user-guide/operations/from-list) **Pairs** or [Find & Replace](/user-guide/operations/find-replace) may be faster.
+Card 1: Suffix `␣✓` · Only when `mk:todo` · Card 2, [Marker Type](/user-guide/operations/marker-type): From To Do · To Completed
 
-### Only when: take and scene together
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| To Do marker | `Fix colour` | `Fix colour ✓` · To Do → Completed |
+| Chapter marker | `Part 1` | `Part 1` |
 
-Suppose markers and clips in Scene `13A` include Take `3` rows named `Reaction` and Take `4` rows also named `Reaction`. Set **Only when** to `sc:13A tk:3`, type `_T3` into **Suffix**, and leave **Applies to** on All Items. Matching Take `3` rows become `Reaction_T3`; Take `4` and rows outside Scene `13A` pass through.
+One Apply changes the name and the type. Only when stops chapters gaining the tick.
 
-!!! info "Info"
-    Duplicate Current Names on different takes need **Only when** (`sc:`, `tk:`) — Suffix alone would tag every `Reaction` in the selection.
+### With Applies to and Only when
 
-### Applies to Marker Notes with Only when: one clip
+#### Dialogue captions
 
-Suppose Marker Notes on clip `A001_C002` read `Need ADR` and notes on another clip read the same text. Tick **Marker Notes** under **Applies to**, set **Only when** to `cl:A001_C002`, and type ` · check` into **Suffix**. Only notes on that clip gain the suffix; identical notes elsewhere stay unchanged.
+Applies to Captions · Only when `rl:dialogue` · Suffix `_DX`
 
-!!! info "Info"
-    **Marker Notes** under [Applies to](/user-guide/operations/#applies-to) edits note fields, not marker **names** — use **Marker Names** when the suffix belongs on the marker title.
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Dialogue caption | `Line 1` | `Line 1_DX` |
+| Narration caption | `Line 2` | `Line 2` |
 
-!!! guide "[Prefix](/user-guide/operations/prefix) · [Metadata Tags](/user-guide/metadata-tags)"
+#### To Do markers in one project
+
+Only when `mk:todo pj:Scene 13` · Suffix `␣(pending)`
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| To Do marker in Scene 13 | `Fix colour` | `Fix colour (pending)` |
+| Completed marker in Scene 13 | `Fix gate` | `Fix gate` |
+
+#### Every marker except chapters
+
+Applies to Marker Names · Only when `-mk:chapter` · Suffix `␣✓`
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| To Do marker | `Fix wind` | `Fix wind ✓` |
+| Chapter marker | `Part 1` | `Part 1` |
+
+#### Temp-style names of any kind
+
+Only when `nm:temp|tmp` · Suffix `_FINAL`
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Clip | `Broll_TEMP` | `Broll_TEMP_FINAL` |
+| Marker | `Broll_TEMP` | `Broll_TEMP_FINAL` |
+| Clip | `Broll_FINAL` | `Broll_FINAL` |
+
+To replace `TEMP` rather than add to it, use [Find & Replace](/user-guide/operations/find-replace).
+
+#### One scene and take
+
+Only when `sc:13A tk:3` · Suffix `_T3`
+
+| Row | Scene, Take | Current Name | New Name |
+|-----|-------------|--------------|----------|
+| Clip | `13A`, `3` | `Reaction` | `Reaction_T3` |
+| Clip | `13A`, `4` | `Reaction` | `Reaction` |
+
+Rows with the same name are told apart by their Info fields.
+
+#### Audio clips
+
+Applies to Clips · Only when `kd:audio` · Suffix `_SFX`
+
+| Row | Media | Current Name | New Name |
+|-----|-------|--------------|----------|
+| Clip | Audio only | `Door slam` | `Door slam_SFX` |
+| Clip | Video with audio | `Wide` | `Wide` |
+
+`kd:audio` finds audio-only clips; `kd:still`, `kd:image`, and `kd:video` find the other media types.
+
+#### Marker notes on one clip
+
+Applies to Marker Notes · Only when `cl:A001_C002` · Suffix `␣· check`
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Note on A001_C002 | `Need ADR` | `Need ADR · check` |
+| Note on another clip | `Need ADR` | `Need ADR` |
+
+Marker Notes changes the note; tick Marker Names to change the marker's name.
+
+!!! guide "[Using Suffix](/in-action/using-suffix/)"
+
+!!! guide "[Operations](/user-guide/operations)"

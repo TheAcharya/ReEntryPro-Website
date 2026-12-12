@@ -9,130 +9,537 @@ icon: octicons/codescan-24
 Regular Expression
 ///
 
-Match names with a regular expression and rewrite the match. Captures use `$1`, `$2`, and so on — not `\1`.
+Find part of the name with a pattern and rewrite it. Use this when the text you want to change varies, such as any take number, or when you need to move parts of the name around.
+
+<hr>
 
 ## Parameters
 
-| Field | What it does |
-|-------|----------------|
-| **Pattern** | The regular expression |
-| **Replace with** | Replacement text; `$1` inserts the first capture group |
-| **Case sensitive** | Off <span class="md-badge">Default</span>. When off, matching ignores letter case |
+### Pattern
 
-`^` and `$` match at each line of a caption or note, as in a text editor.
+The regular expression to find. Every match in the name is replaced. An empty pattern does nothing.
 
 !!! info "Info"
-    Regular Expression does not read [Metadata Tags](/user-guide/metadata-tags). For tag-driven full renames use [Rename To](/user-guide/operations/rename-to); for a simple literal swap use [Find & Replace](/user-guide/operations/find-replace).
+    `^` and `$` match at the start and end of each line, so on a caption or note with several lines they work line by line, as in a text editor.
 
-!!! guide "[Using Regular Expression](/in-action/using-regular-expression.md/)"
+!!! warning "Warning"
+    A pattern that is not valid, such as an unclosed `(`, marks every row the card reaches with the problem Invalid regular expression. Those rows keep their names, and the cards below do not run on them, until the pattern is fixed.
+
+### Replace with
+
+The text to put in place of each match. Leave it empty to delete the match.
+
+| Write | Inserts |
+|-------|---------|
+| `$1`, `$2`, … | The text the first, second, … group in brackets captured |
+| `$0` | The whole match |
+| `\$` | A dollar sign |
+| `\\` | A backslash |
+| anything else | Itself, as typed |
+
+!!! info "Info"
+    Captures are `$1`, not `\1`. Replace with does not take [Metadata Tags](/user-guide/metadata-tags); to build a name from tags, use [Rename To](/user-guide/operations/rename-to).
+
+### Case sensitive
+
+Off <span class="md-badge">Default</span>. When off, the pattern `take` also matches `Take` and `TAKE`. When on, letter case must match.
+
+### Applies to
+
+Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See [Applies to](/user-guide/operations/#applies-to).
+
+### Only when
+
+A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See [Only when](/user-guide/operations/#only-when).
 
 <hr>
 
 ## Examples
 
-### Strip a trailing take number
+### Basic
 
-Suppose the Current Name is `WideShot_Take03`. Set **Pattern** to `_Take\d+$` and leave **Replace with** empty. The trailing take number is removed, so the New Name is `WideShot`.
+#### Remove a trailing take number
+
+Pattern `_Take\d+$` · Replace with empty
+
+| Current Name | New Name |
+|--------------|----------|
+| `WideShot_Take03` | `WideShot` |
+
+`\d+` is one or more digits, and `$` is the end of the name.
+
+#### Tidy a spaced take
+
+Pattern `take\s*(\d+)` · Replace with `Take_$1`
+
+| Current Name | New Name |
+|--------------|----------|
+| `CU take 7` | `CU Take_7` |
+
+`\s*` allows any number of spaces, and `$1` puts the captured number back.
+
+#### Wrap every number
+
+Pattern `\d+` · Replace with `[$0]`
+
+| Current Name | New Name |
+|--------------|----------|
+| `Take 12 v3` | `Take [12] v[3]` |
+
+`$0` is the whole match. Brackets in Replace with are ordinary characters; only `$` and `\` are special.
+
+### Captures
+
+#### Reuse a captured number
+
+Pattern `Clip_(\d+)` · Replace with `Shot_$1`
+
+| Current Name | New Name |
+|--------------|----------|
+| `Clip_12_Final` | `Shot_12_Final` |
+
+Only the matched part changes; `_Final` stays.
+
+#### Swap two parts
+
+Pattern `^(Scene\d+)_(.+)$` · Replace with `$2-$1`
+
+| Current Name | New Name |
+|--------------|----------|
+| `Scene12_Wide` | `Wide-Scene12` |
+
+Groups are numbered from the left, so `$1` is the scene and `$2` is the rest.
+
+#### Keep only the camera roll
+
+Pattern `^(A\d+_C\d+).*$` · Replace with `$1`
+
+| Current Name | New Name |
+|--------------|----------|
+| `A001_C002_Misc_Notes` | `A001_C002` |
+
+Everything after the roll is dropped, however long it is.
+
+### Letter case
+
+#### Case sensitive
+
+Pattern `clip` · Replace with `Shot`
+
+| Case sensitive | Current Name | New Name |
+|----------------|--------------|----------|
+| Off | `Clip` | `Shot` |
+| On | `Clip` | `Clip` |
+
+With Case sensitive on, `clip` does not match `Clip`.
+
+### Edge cases
+
+#### Empty pattern
+
+Pattern empty · Replace with `Sky`
+
+| Current Name | New Name |
+|--------------|----------|
+| `Testing` | `Testing` |
+
+An empty pattern matches nothing, so the name is unchanged.
+
+#### Invalid pattern
+
+Pattern `(` · Replace with `x`
+
+| Current Name | New Name |
+|--------------|----------|
+| `Testing` | `Testing` · Invalid regular expression |
+
+The row keeps its name and shows the problem until the pattern is fixed.
+
+### In the stack
+
+#### After a Prefix
+
+Card 1, [Prefix](/user-guide/operations/prefix): Prefix `A_` · Card 2, Regular Expression: Pattern `^A_` · Replace with `B_`
+
+| Current Name | After card 1 | New Name |
+|--------------|--------------|----------|
+| `Clip` | `A_Clip` | `B_Clip` |
+
+This card works on the name the cards above it left.
+
+### With Applies to and Only when
+
+#### Marker names on one clip
+
+Applies to Marker Names · Only when `cl:A001_C002` · Pattern `_notes$` · Replace with empty
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Marker on A001_C002 | `Take03_notes` | `Take03` |
+| Caption | `Take03_ITT` | `Take03_ITT` |
+
+`cl:` matches the clip a marker sits on.
+
+#### Completed markers only
+
+Only when `mk:completed` · Pattern `^Fix\s+` · Replace with `Done: `
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Completed marker | `Fix audio` | `Done: audio` |
+| To Do marker | `Fix colour` | `Fix colour` |
+
+`mk:` filters by marker type, not by words in the name.
+
+#### Dialogue captions in one scene
+
+Only when `rl:dialogue sc:13A` · Pattern `^13A_` · Replace with empty
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Dialogue caption, Scene 13A | `13A_Dialogue_01` | `Dialogue_01` |
+| Narration caption, Scene 13A | `13A_Narration_01` | `13A_Narration_01` |
+
+`rl:` filters by role and `sc:` by the Scene Info field.
+
+#### Extra spaces in English ITT captions
+
+Applies to Captions · Only when `lg:english cf:itt` · Pattern ` {2,}` (a space, then `{2,}`) · Replace with a single space
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| English ITT caption | `Hello   there` | `Hello there` |
+| French SRT caption | `Bonjour   là` | `Bonjour   là` |
 
 !!! info "Info"
-    `$` anchors to the end of each line in multi-line captions. An empty **Replace with** deletes the match — same effect as Find & Replace with an empty **Replace**, but pattern-based.
+    Use ` {2,}` rather than `\s+`. `\s` also matches line breaks, so it would join a caption's lines into one, and a caption with several text blocks would then show a problem.
 
-### Swap two parts
+#### One camera's takes
 
-Suppose the Current Name is `Scene12_Wide`. Set **Pattern** to `^(Scene\d+)_(.+)$` and **Replace with** to `$2-$1`. The two captured parts swap places, so the New Name is `Wide-Scene12`.
+Applies to Clips · Only when `cm:Alexa tk:2` · Pattern `_+$` · Replace with empty
 
-!!! info "Info"
-    Use `$1`, `$2` in **Replace with** — not `\1`. Parentheses in **Pattern** create capture groups in order from the left.
+| Row | Camera Name, Take | Current Name | New Name |
+|-----|-------------------|--------------|----------|
+| Clip | `Alexa`, `2` | `Wide__` | `Wide` |
+| Clip | `Alexa`, `1` | `Wide__` | `Wide__` |
 
-### Capture a middle number
+`_+$` removes any run of underscores at the end. Without a pattern, [Trim](/user-guide/operations/trim) Custom Characters does the same.
 
-Suppose the Current Name is `Clip_12_Final`. Set **Pattern** to `Clip_(\d+)` and **Replace with** to `Shot_$1`. The captured digits are reused, so the New Name is `Shot_12_Final`.
+#### Only when reads the name before the cards run
 
-!!! info "Info"
-    This pattern replaces one match span while leaving the rest of the name (`_Final`) in place — for rewrites on every number in the string, see the `$0` example below.
+Only when `cn:TEMP` · Pattern `TEMP` · Replace with `FINAL`
 
-### Normalise spaced takes
-
-Suppose the Current Name is `CU take 7`. Set **Pattern** to `take\s*(\d+)`, **Replace with** to `Take_$1`, and leave **Case sensitive** off. The spaced take becomes a fixed form, so the New Name is `CU Take_7`.
-
-!!! info "Info"
-    `\s` matches spaces, tabs, and line breaks. With **Case sensitive** off, `take` also matches `Take` and `TAKE` in the pattern.
-
-### Case sensitive miss
-
-Suppose the Current Name is `Clip`. Set **Pattern** to `clip`, **Replace with** to `Shot`, and turn **Case sensitive** on. The pattern does not match, so the New Name stays `Clip`. With **Case sensitive** off, the same Pattern and Replacement yield `Shot`.
+| Current Name | New Name |
+|--------------|----------|
+| `Wide_TEMP` | `Wide_FINAL` |
 
 !!! info "Info"
-    No match leaves the name unchanged — unlike an invalid pattern, which marks affected rows as problems and stops later cards for those rows.
+    In Only when, `cn:`, `nm:`, and `nn:` all read the Current Name (the name as opened, plus anything applied since), never the preview. A row that only shows `TEMP` because an earlier card added it does not match. In the list [Search](/user-guide/search), `nm:` and `nn:` also look at the New Name column.
 
-### Keep only the clip roll prefix
+<hr>
 
-Suppose the Current Name is `A001_C002_Misc_Notes`. Set **Pattern** to `^(A\d+_C\d+).*$` and **Replace with** to `$1`. Everything after the roll prefix is dropped, so the New Name is `A001_C002`.
+## Ready-made patterns
+
+Copy a Pattern and its Replace with into the card, then check the New Name column before you Apply. Each pattern was checked in ReEntry Pro with Case sensitive off, unless it says otherwise.
+
+### Remove
+
+#### A version number at the end
+
+```text title="Pattern"
+[_\s-]*v\d+$
+```
+
+Leave Replace with empty.
+
+| Current Name | New Name |
+|--------------|----------|
+| `Wide_v2` | `Wide` |
+| `Wide v12` | `Wide` |
+
+#### Text in brackets
+
+```text title="Pattern"
+\s*[\(\[][^\)\]]*[\)\]]
+```
+
+Leave Replace with empty.
+
+| Current Name | New Name |
+|--------------|----------|
+| `Interview (copy)` | `Interview` |
+| `Wide [B] take` | `Wide take` |
+
+#### Numbering at the start
+
+```text title="Pattern"
+^\d+[\s._-]*
+```
+
+Leave Replace with empty.
+
+| Current Name | New Name |
+|--------------|----------|
+| `01 - Wide` | `Wide` |
+
+#### A file extension
+
+```text title="Pattern"
+\.[A-Za-z0-9]{2,4}$
+```
+
+Leave Replace with empty.
+
+| Current Name | New Name |
+|--------------|----------|
+| `Take1.mov` | `Take1` |
+
+#### Separators at the end
+
+```text title="Pattern"
+[\s_.-]+$
+```
+
+Leave Replace with empty.
+
+| Current Name | New Name |
+|--------------|----------|
+| `Wide__␣` | `Wide` |
+
+#### A repeated word
+
+```text title="Pattern"
+\b(\w+)(\s+\1\b)+
+```
+
+```text title="Replace with"
+$1
+```
+
+| Current Name | New Name |
+|--------------|----------|
+| `Wide wide shot` | `Wide shot` |
+
+### Tidy
+
+#### Runs of spaces
+
+```text title="Pattern"
+[ ]{2,}
+```
+
+Type a single space in Replace with.
+
+| Current Name | New Name |
+|--------------|----------|
+| `Wide␣␣␣Shot` | `Wide Shot` |
+
+#### Underscores, hyphens, and full stops to spaces
+
+```text title="Pattern"
+[_.\-]+
+```
+
+Type a single space in Replace with.
+
+| Current Name | New Name |
+|--------------|----------|
+| `A001_C002-wide.v2` | `A001 C002 wide v2` |
+
+#### Pad single digits to two
+
+```text title="Pattern"
+(?<!\d)(\d)(?!\d)
+```
+
+```text title="Replace with"
+0$1
+```
+
+| Current Name | New Name |
+|--------------|----------|
+| `Take 7` | `Take 07` |
+| `Take 12` | `Take 12` |
+
+### Keep
+
+#### The camera roll
+
+```text title="Pattern"
+^([A-Z]\d{3}_C\d{3}).*$
+```
+
+```text title="Replace with"
+$1
+```
+
+| Current Name | New Name |
+|--------------|----------|
+| `A001_C002_Misc` | `A001_C002` |
+
+#### The first word
+
+```text title="Pattern"
+^(\S+).*$
+```
+
+```text title="Replace with"
+$1
+```
+
+| Current Name | New Name |
+|--------------|----------|
+| `Wide shot take 2` | `Wide` |
+
+#### Only the digits
+
+```text title="Pattern"
+\D+
+```
+
+Leave Replace with empty.
+
+| Current Name | New Name |
+|--------------|----------|
+| `Take 12 v3` | `123` |
+
+### Rearrange
+
+#### A trailing number to the front
+
+```text title="Pattern"
+^(.*?)[\s_-]*(\d+)$
+```
+
+```text title="Replace with"
+$2 $1
+```
+
+| Current Name | New Name |
+|--------------|----------|
+| `Wide 03` | `03 Wide` |
+
+#### Surname, first name
+
+```text title="Pattern"
+^([^,]+),\s*(.+)$
+```
+
+```text title="Replace with"
+$2 $1
+```
+
+| Current Name | New Name |
+|--------------|----------|
+| `Smith, Jane` | `Jane Smith` |
+
+#### Scene and take codes in full
+
+```text title="Pattern"
+^Sc(\d+)_T(\d+)$
+```
+
+```text title="Replace with"
+Scene $1 Take $2
+```
+
+| Current Name | New Name |
+|--------------|----------|
+| `Sc12_T3` | `Scene 12 Take 3` |
+
+#### A date with hyphens
+
+```text title="Pattern"
+(\d{4})(\d{2})(\d{2})
+```
+
+```text title="Replace with"
+$1-$2-$3
+```
+
+| Current Name | New Name |
+|--------------|----------|
+| `Shoot_20261212` | `Shoot_2026-12-12` |
+
+#### Split joined words
+
+Turn Case sensitive on.
+
+```text title="Pattern"
+([a-z])([A-Z])
+```
+
+```text title="Replace with"
+$1 $2
+```
+
+| Current Name | New Name |
+|--------------|----------|
+| `wideShotTwo` | `wide Shot Two` |
+
+!!! warning "Warning"
+    This pattern needs Case sensitive on. With it off, `[a-z]` also matches capitals, and `wideShotTwo` becomes `w id eS ho tT wo`.
+
+### Captions and notes
+
+#### Start each line with a dash
+
+```text title="Pattern"
+^
+```
+
+Type a hyphen and a space in Replace with.
+
+| Current Name | New Name |
+|--------------|----------|
+| `Line one` / `Line two` (two lines) | `- Line one` / `- Line two` |
+
+`^` matches at the start of every line.
+
+<hr>
+
+## Ask an AI chat for a pattern
+
+An AI chat such as ChatGPT, Claude, or Gemini can write a pattern from a few examples. Copy the prompt below, replace the example names with your own, and paste it into the chat. Then copy the answer into Pattern and Replace with.
+
+```text title="Prompt"
+I'm renaming items in ReEntry Pro, a Final Cut Pro renaming app. Its
+Regular Expression card uses Apple's NSRegularExpression (ICU syntax).
+
+How the card works:
+- It has two fields: Pattern and Replace with.
+- Every match in the name is replaced, not only the first.
+- Matching ignores letter case, unless its Case sensitive switch is on.
+  If the pattern depends on letter case, such as [a-z] versus [A-Z],
+  tell me to turn Case sensitive on.
+- ^ and $ match at the start and end of each line.
+- In Replace with, $1, $2 insert capture groups and $0 the whole match.
+  Write \$ for a dollar sign and \\ for a backslash. An empty Replace
+  with deletes the match.
+- Write the pattern without slashes around it and without flags such
+  as /g or /i.
+
+Here are some current names and the new names I want:
+
+Wide_Take03 → Wide
+CU_Take12 → CU
+Interview → Interview
+
+Reply with:
+1. Pattern (in its own code block)
+2. Replace with (in its own code block, or say it should be empty)
+3. Whether Case sensitive should be on or off
+4. Which of my names the pattern leaves unchanged, and why
+```
+
+Include a name that should not change, like `Interview` above, so the chat avoids a pattern that is too broad.
+
+!!! warning "Warning"
+    An AI chat can be wrong. Check the New Name column on several rows before you Apply. Nothing is written to a file until you Save or Send, and Apply can be undone with ++cmd+z++.
 
 !!! info "Info"
-    `^` … `$` on a short roll code is clearer than [Trim](/user-guide/operations/trim) **Character Range** when the tail length varies.
+    If the card shows Invalid regular expression, paste the pattern back into the chat with that message and ask it to fix the pattern for NSRegularExpression.
 
-### Wrap every number with `$0`
-
-Suppose the Current Name is `Take 12 v3`. Set **Pattern** to `\d+` and **Replace with** to `[$0]`. Every full match is wrapped in brackets, so the New Name is `Take [12] v[3]`.
-
-!!! info "Info"
-    `$0` is the entire match, not a capture group. Literal brackets in **Replace with** are fine — only `$` plus a digit is special.
-
-### After a Prefix in the stack
-
-Suppose the Current Name is `Clip`. Put a Prefix card with `A_` above Regular Expression so the name becomes `A_Clip` first. Then set **Pattern** to `^A_` and **Replace with** to `B_`. The New Name becomes `B_Clip`.
-
-!!! info "Info"
-    This card runs on the name from cards above it — same stack rule as [Prefix](/user-guide/operations/prefix) and [Find & Replace](/user-guide/operations/find-replace).
-
-### Empty pattern
-
-Suppose the Current Name is `Testing`. Leave **Pattern** empty and set **Replace with** to `Sky`. An empty pattern does nothing, so the New Name stays `Testing`.
-
-!!! info "Info"
-    An invalid pattern (for example an unclosed `(`) marks every row the card reaches with **Invalid regular expression**, and those rows keep their names until you fix it.
-
-### Applies to: marker names on one roll
-
-Suppose markers on roll `A001_C002` include `Take03_notes` and `Take04_notes`, and captions on the same timeline are named `Take03_ITT`. Tick **Marker Names** under **Applies to**, set **Only when** to `cl:A001_C002`, set **Pattern** to `_notes$`, and leave **Replace with** empty. Marker New Names lose the suffix (`Take03`, `Take04`); caption rows are out of scope for this card.
-
-!!! info "Info"
-    Combine [Applies to](/user-guide/operations/#applies-to) (`Marker Names`) with `cl:` on **Only when** when captions on the same clip should keep their names.
-
-### Only when: completed markers only
-
-Suppose markers include `Fix audio` (Completed) and `Fix colour` (To Do). Leave **Applies to** on All Items, set **Only when** to `mk:completed kd:marker`, set **Pattern** to `^Fix\s+`, and **Replace with** to `Done: `. Only Completed markers match; the To Do name stays `Fix colour`.
-
-!!! info "Info"
-    `mk:completed` filters by marker type metadata — not by words in the name. Tighten the list in [Search](/user-guide/search) first, then set the same codes on **Only when**.
-
-### Only when: strip scene prefix from dialogue roles
-
-Suppose role-tagged captions use names such as `13A_Dialogue_01` and `13A_Narration_01`. Set **Only when** to `rl:dialogue sc:13A`, set **Pattern** to `^13A_`, **Replace with** to empty, and leave **Case sensitive** off. Matching dialogue caption rows become `Dialogue_01`; narration rows and captions outside Scene `13A` are unchanged.
-
-!!! info "Info"
-    For caption prefixes, **Only when** (`rl:`, `sc:`) often beats a broader pattern — narration lines keep `13A_` even when they share the same scene code in the name.
-
-### Applies to captions with Only when: English ITT
-
-Tick **Captions** under **Applies to**, set **Only when** to `lg:english cf:itt`, set **Pattern** to ` {2,}` (a space, then `{2,}`), and set **Replace with** to a single space. Runs of two or more spaces in matching English ITT captions become one; markers, clips, SRT captions, and other languages pass through this card.
-
-!!! info "Info"
-    Use ` {2,}` rather than `\s+`: `\s` also matches line breaks, so it would join a caption's lines into one (and a caption with several text blocks would then be a problem). Locked captions that cannot be renamed are skipped, as with any card.
-
-### Only when: camera name and take
-
-Tick **Clips** under **Applies to**, set **Only when** to `cm:Alexa tk:2`, set **Pattern** to `_+$`, and leave **Replace with** empty. Trailing underscores are stripped only on Alexa Take `2` clips; other cameras and takes keep their Current Names.
-
-!!! info "Info"
-    `_+$` needs regex — [Trim](/user-guide/operations/trim) **Custom Characters** on `_` is the non-regex alternative when every trailing underscore should go.
-
-### Only when: current-name-only query
-
-Leave **Applies to** on All Items, set **Only when** to `cn:TEMP`, set **Pattern** to `TEMP`, and **Replace with** to `FINAL`. **Only when** reads each row as it is before the cards run, so rows whose Current Name has `TEMP` match. Rows that only show `TEMP` in New Name, because an earlier card added it, do not.
-
-!!! info "Info"
-    In **Only when**, `cn:`, `nm:`, and `nn:` all read the **Current Name** (the name as opened, plus any earlier Apply), never the preview. In the list [Search](/user-guide/search), `nm:` and `nn:` also look at the New Name column.
+!!! guide "[Using Regular Expression](/in-action/using-regular-expression/)"
 
 !!! guide "[Operations](/user-guide/operations)"

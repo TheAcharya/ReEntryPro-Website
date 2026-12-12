@@ -9,65 +9,73 @@ icon: octicons/search-24
 Search
 ///
 
-The search field above the item list narrows which rows you see — and therefore which rows the [operation stack](/user-guide/operations) can rename. Press the `i` button in the field for a compact cheat sheet inside the app.
+The search field above the item list narrows which rows you see, and therefore which rows the [operation stack](/user-guide/operations) can rename. Press the `i` button in the field for the same guide inside the app.
+
+This page starts with plain words, then each short code in turn, then ways to combine them, and ends with recipes and common tasks.
 
 !!! info "Info"
-    Only rows the search is currently showing can be renamed by Apply (alongside selection and the kind filter). Hidden rows keep their ticks for later.
+    Only rows the search is showing can be renamed by Apply, together with the selection and the kind filter. Rows it hides keep their ticks for later.
 
 !!! info "Info"
-    Each card also has [Only when](/user-guide/operations/#only-when) — the same short-code syntax, but it only narrows that one card and never hides rows from the list. Search is not saved with an operation; Only when is.
+    Each card also has [Only when](/user-guide/operations/#only-when), which uses the same syntax. Search decides which rows the whole stack can touch, and hides the rest; Only when decides which rows one card touches, hides nothing, and is saved with the operation.
 
-## Free text
+<hr>
 
-Type ordinary words to search across current or new name, kind, marker type, roles, project, and a caption's language and format.
+## Basics
 
-- Every word must match.
-- All words must match against the **same** name side — a word from the old name and a word from the new name do not add up.
-- Matching ignores case, accents, and full-width letters. Letters and digits alone still match (`todo` finds `To Do`).
-- A period is that character, not a wildcard. A free `*` is a literal asterisk — use `sc:*` (and similar) for “has any value”.
+### Type words
+
+Type ordinary words to search the current or new name, the kind, a clip's media type, the marker type, roles, the project, and a caption's language and format. Every word must match.
+
+| Search | Lists |
+|--------|-------|
+| `fix` | Every row with `fix` in its name, such as the marker `Fix colour` and its note |
+| `colour dialogue` | Rows with both words, such as `Fix colour` on a dialogue clip |
+| `todo` | To Do markers: the marker type counts as a word |
+| `audio` | Audio-only clips, and video clips with audio: the media type counts as a word |
 
 !!! info "Info"
-    Free words never search Info fields (Reel, Scene, Take, and so on). Use the short codes below.
+    Matching ignores letter case, accents, and full-width letters, and letters and digits alone still match: `todo` finds `To Do`, and `to do` does too. A full stop is a full stop, not a wildcard.
 
-### Example — free text
+### The words must match one name
 
-Suppose you want every row that mentions both a wide shot and dialogue. Type `wide shot dialogue`. Rows whose searchable text includes all three words stay visible; everything else is hidden.
+All the words must be found with the same name, either the Current Name or the New Name.
 
-!!! info "Info"
-    Free text is a quick pass when you do not need field precision. Prefer `rl:dialogue` and `nm:wide` when roles and names must not be confused with project titles or languages.
+| Current Name | New Name | Search | Listed? |
+|--------------|----------|--------|---------|
+| `Wide_TEMP` | `Wide_FINAL` | `wide final` | Yes: both words are in the New Name |
+| `Wide_TEMP` | `Wide_FINAL` | `temp final` | No: `temp` is only in the Current Name, `final` only in the New Name |
+| `Fix colour` | `Fix colour` | `fix intro` | No: `intro` is not in this row |
 
-## Short codes
+### Use a short code
 
-A short code is two letters and a colon. Codes can be typed in any case.
+A short code is two letters and a colon. It searches one field, so the result is more precise than a free word. Codes work in any letter case: `kd:clip` and `KD:CLIP` are the same.
 
 | Code | Searches | Example |
 |------|----------|---------|
-| `nm:` | Current or new name | `nm:Wide Shot` |
-| `cn:` | Current name only | `cn:Scene 12` |
-| `nn:` | New name only | `nn:Take 3` |
-| `ev:` | Event | `ev:Day 03` |
-| `pj:` | Project (for a project row, the event it is in) | `pj:Scene 13` |
-| `cl:` | Clip — the clip a marker or note sits on, or a clip's own current name | `cl:A001_C002` |
-| `in:` | Where the row lives: `timeline` or `browser` | `in:timeline` |
-| `nt:` | Info Notes | `nt:pickup` |
-| `re:` | Reel | `re:A001` |
-| `sc:` | Scene | `sc:13A` |
-| `tk:` | Take | `tk:1` |
-| `an:` | Camera Angle | `an:A` |
-| `cm:` | Camera Name | `cm:Alexa` |
-| `kd:` | Kind | `kd:marker` |
-| `mk:` | Marker type | `mk:todo` |
-| `rl:` | Role (raw role text) | `rl:dialogue` |
-| `lg:` | Caption language | `lg:english` |
-| `cf:` | Caption format | `cf:srt` |
-| `st:` | Status | `st:changed` |
+| `nm:` | [Current or new name](#names) | `nm:Wide Shot` |
+| `cn:` | [Current name](#names) | `cn:Scene 12` |
+| `nn:` | [New name](#names) | `nn:Take 3` |
+| `ev:` | [Event](#event) | `ev:Day 03` |
+| `pj:` | [Project](#project) | `pj:Scene 13` |
+| `cl:` | [Clip](#clip) | `cl:A001_C002` |
+| `in:` | [Location](#location) | `in:timeline` |
+| `nt:` | [Notes](#info-fields) | `nt:pickup` |
+| `re:` | [Reel](#info-fields) | `re:A001` |
+| `sc:` | [Scene](#info-fields) | `sc:13A` |
+| `tk:` | [Take](#info-fields) | `tk:3` |
+| `an:` | [Camera angle](#info-fields) | `an:Wide` |
+| `cm:` | [Camera name](#info-fields) | `cm:Alexa` |
+| `kd:` | [Kind](#kind) | `kd:marker` |
+| `mk:` | [Marker type](#marker-type) | `mk:todo` |
+| `rl:` | [Role](#role) | `rl:dialogue` |
+| `lg:` | [Caption language](#caption-language-and-format) | `lg:english` |
+| `cf:` | [Caption format](#caption-language-and-format) | `cf:srt` |
+| `st:` | [Status](#status) | `st:changed` |
 
-!!! info "Info"
-    `nm:` matches either column; `cn:` locks to Current Name; `nn:` locks to New Name. Use `nn:TEMP` when you want rows whose **preview** still contains `TEMP` after the stack runs.
+### Values with spaces
 
-### Multi-word values
-
-A code keeps reading until the next code. You can also use quotes.
+A code reads until the next code, so a value can have spaces. Quotes do the same.
 
 ```text
 pj:Scene 13
@@ -75,223 +83,517 @@ pj:"Scene 13"
 ```
 
 !!! info "Info"
-    Quotes are useful when a value looks like another code or starts with `-`. Without quotes, `pj:Scene 13` still works because the next token is not a short code.
+    Because a code reads until the next code, put free words before codes. See [Words before codes](#words-before-codes).
 
-### Combine filters
+<hr>
 
-All clauses apply together (AND).
+## Names
 
-```text
-kd:marker mk:todo rl:dialogue
+```text title="Codes"
+nm:
+cn:
+nn:
 ```
 
+| Code | Searches |
+|------|----------|
+| `nm:` | The Current Name or the New Name |
+| `cn:` | The Current Name only |
+| `nn:` | The New Name only (the preview) |
+
+Each finds the text anywhere in the name.
+
+| Current Name | New Name | `nm:final` | `cn:final` | `nn:final` | `nn:temp` |
+|--------------|----------|------------|------------|------------|-----------|
+| `Wide_TEMP` | `Wide_FINAL` | Listed | Not listed | Listed | Not listed |
+
 !!! info "Info"
-    AND is the default between codes. To OR two kinds, put them in one code with `|` — `kd:reel|scene` — not as two separate codes.
+    `nn:TEMP` finds rows whose preview still contains `TEMP`, which shows where a card missed. `cn:TEMP` finds rows whose name in the open document has `TEMP`, whatever the preview does.
 
-### OR (`|`)
+<hr>
 
-Put `|` between values for OR within one code or free word.
+## Where a row is
 
-```text
-kd:reel|scene
-sc:1A|1B
-interview|broll
--mk:todo|chapter
+### Event
+
+```text title="Code"
+ev:
 ```
 
-Two separate codes are still AND, so `kd:reel kd:scene` lists nothing.
+The event the row is in.
+
+| Search | Lists |
+|--------|-------|
+| `ev:Day 03` | Every row in the event Day 03: clips, projects, and everything inside them |
 
 !!! info "Info"
-    `-mk:todo|chapter` excludes To Do **or** Chapter (both types leave the list). For “not chapter”, prefer `-mk:chapter` so To Dos stay visible.
+    A project dragged straight out of Final Cut Pro often has no event in the file, so `ev:` finds nothing there. File › Export XML in Final Cut Pro usually includes it.
 
-### Has any value (`*`)
+### Project
 
-A code with `*` alone means the field has any value. `-sc:*` means Scene is empty.
-
-```text
-sc:*
--sc:*
+```text title="Code"
+pj:
 ```
 
-!!! info "Info"
-    The same pattern works for other Info fields: `re:*`, `-re:*`, `tk:*`, `-nt:*`. Pair with `kd:clip` when you only want clip rows that have (or lack) that field.
+The project shown under the row's name. For a project row, it is the project's event.
 
-### Exclude
+| Search | Lists |
+|--------|-------|
+| `pj:Scene 13` | Everything inside the project Scene 13: markers, clips, captions |
+| `kd:project pj:Day 03` | The projects in the event Day 03 |
 
-Prefix a word or a code with `-` to hide matches. Quote a name that starts with `-`.
+### Clip
 
-```text
--mk:completed
-"-pickup"
+```text title="Code"
+cl:
 ```
 
-!!! info "Info"
-    Exclusion combines with the rest of the query. `kd:marker -mk:chapter` shows marker rows that are not Chapter markers — a common partner for [Only when](/user-guide/operations/#only-when) on name cards.
+The clip a marker or note sits on, or a clip's own name. For a multicam angle, it is the multicam clip.
 
-## Kind values (`kd:`)
+| Search | Lists |
+|--------|-------|
+| `cl:A001_C002` | The clip A001_C002, and every marker and note on it |
+| `cl:A001` | Every clip whose name contains A001, and their markers |
+| `cl:Interview` | A multicam clip called Interview, and its angles |
 
-| Value | Matches |
-|-------|---------|
-| `marker` | Marker Names and Marker Notes |
-| `note` | Marker Notes |
-| `project` | Projects |
-| `clip` | Clips |
-| `compound` | Compound Clips |
-| `multicam` | Multicam |
-| `sync` | Synchronized Clips |
-| `caption` | Captions |
-| `metadata` | Metadata (Info field rows) |
-| `reel`, `scene`, `take`, `angle`, `camera`, `camera angle`, `camera name`, `notes` | That Info field only (whole words) |
+### Location
 
-Matching is from the start of a kind word, so `kd:clip` is Clips alone. Field words match whole, so `kd:note` stays Marker Notes and `kd:notes` is Info Notes.
-
-!!! info "Info"
-    With the Filter on Metadata, `kd:reel` keeps only Reel rows. `re:A001` lists every row whose clip is on reel A001 (the clip, its markers, and its Metadata rows).
-
-### Example — kinds
-
-Suppose you want Marker Notes only. Type `kd:note`. Marker Names, clips, and captions disappear from the list. For every marker-related row (names and notes), use `kd:marker` instead.
-
-!!! info "Info"
-    The toolbar kind filter (++cmd+1++–++cmd+9++) and `kd:` work together — both must allow a row. Prefer one clear filter when you can, so Apply does not surprise you.
-
-## Marker type values (`mk:`)
-
-| Value | Matches |
-|-------|---------|
-| `standard` | Standard markers |
-| `chapter` | Chapter markers |
-| `todo` | To Do markers |
-| `completed` | Completed markers |
-
-### Example — marker types
-
-Suppose you are finishing to-dos. Type `mk:todo`. Only To Do markers remain. Add `pj:Scene 13` for `mk:todo pj:Scene 13` when only that project should stay visible.
-
-!!! info "Info"
-    `mk:` never matches clips or captions. For type changes without renaming, use [Marker Type](/user-guide/operations/marker-type) with the same codes in **Only when** so other cards can still see the full list.
-
-## Timeline or browser (`in:`)
+```text title="Code"
+in:
+```
 
 | Value | Matches |
 |-------|---------|
 | `timeline` | Anything inside a project |
-| `browser` | Event clips, projects, and browser compound / multicam clips |
+| `browser` | Event clips, projects, and compound and multicam clips in the browser |
+| `multicam` | The Info fields of the clips inside a multicam clip's angles |
 
-**Example:** `-in:timeline` hides every timeline copy and leaves browser items.
+| Search | Lists |
+|--------|-------|
+| `in:timeline` | Only the copies on a project's timeline |
+| `-in:timeline` | Everything except timeline copies |
+| `in:browser` | Only browser items |
+| `in:multicam` | Only the Info fields of the clips inside multicam angles |
 
 !!! info "Info"
-    `cl:A001_C002` lists that clip and the markers / notes that sit on it — useful when you want one camera roll's annotations in one view.
+    The same name can be on a browser clip and its timeline copy; `in:` lets you rename one without the other. `in:multicam` rows are Final Cut Pro's own copies of the browser clips, inside each multicam angle. See [Main Window › Metadata](/user-guide/main-window/#metadata).
 
-### Example — timeline vs browser
+<hr>
 
-Suppose Chapter markers exist both on the timeline and only in the browser. Type `mk:chapter in:timeline` to keep timeline Chapters. Type `mk:chapter in:browser` for browser-only Chapters.
+## Info fields
+
+```text title="Codes"
+nt:
+re:
+sc:
+tk:
+an:
+cm:
+```
+
+A clip's fields from Final Cut Pro's Info inspector: its own value, otherwise the value of the media it plays. A marker or note has the fields of the clip it sits on, so `re:A001` also lists the markers on reel A001's clips.
+
+| Code | Field | Matches |
+|------|-------|---------|
+| `nt:` | Notes | Text anywhere in the value |
+| `re:` | Reel | Text anywhere in the value |
+| `sc:` | Scene | A whole part of the value |
+| `tk:` | Take | A whole part of the value |
+| `an:` | Camera Angle | Text anywhere in the value |
+| `cm:` | Camera Name | Text anywhere in the value |
+
+### Text anywhere
+
+| Search | Finds the value |
+|--------|-----------------|
+| `nt:pickup` | `pickup on Tuesday` |
+| `re:A0` | `A001`, `A002` |
+| `cm:alexa` | `Alexa` |
+| `an:wide` | `Wide` |
+
+### A whole part: Scene and Take
+
+Scene and Take values are short, so `sc:` and `tk:` match a whole part rather than any text. Parts split at punctuation and spaces, and again where letters meet digits.
+
+| Search | Finds | Does not find |
+|--------|-------|---------------|
+| `sc:5A` | `5A`, `5A/1` | `15A` |
+| `sc:15A` | `15A` | `5A` |
+| `sc:"5A/1"` | `5A/1` | `5A` |
+| `tk:1` | `1`, `t1`, `Take 1` | `10`, `t10` |
+| `tk:10` | `10`, `t10` | `1`, `t1` |
 
 !!! info "Info"
-    The same Current Name can appear in both places. `in:` is how you rename one copy without touching the other when the name alone is not unique.
+    `an:` and `cm:` are Final Cut Pro's Camera Angle and Camera Name fields, never the name of a multicam clip's angle; angle names are `kd:angle`. Free words never search Info fields: short values such as `2` would match almost everything.
 
-## Caption codes
+<hr>
+
+## What a row is
+
+### Kind
+
+```text title="Code"
+kd:
+```
+
+| Value | Matches |
+|-------|---------|
+| `marker` | Marker Names and Marker Notes |
+| `marker name` | Marker Names only |
+| `note` | Marker Notes |
+| `project` | Projects |
+| `clip` | Clips, whatever they play |
+| `compound` | Compound Clips |
+| `multicam` | Multicam clips and their angles |
+| `angle` | Multicam angles only |
+| `sync` | Synchronized Clips |
+| `caption` | Captions |
+| `metadata` | Metadata (Info field rows) |
+
+A value matches the start of a kind word, so `kd:mark` is the same as `kd:marker`, and `kd:clip` is Clips alone.
+
+#### Clips by media type
+
+| Value | Matches |
+|-------|---------|
+| `video` | Video with audio, and video only |
+| `av` | Video with audio |
+| `videoonly` | Video only |
+| `audio` | Audio only |
+| `still` | Still images |
+| `layered` or `psd` | Layered graphics (Photoshop files with several layers) |
+| `image` | Still images and layered graphics |
+
+| Search | Lists |
+|--------|-------|
+| `kd:audio` | Music, sound effects, and other audio-only clips |
+| `kd:image` | Still images and layered graphics |
+| `kd:clip -kd:audio` | Every clip except audio-only ones |
+
+#### Metadata rows by field
+
+`reel`, `scene`, `take`, `camera angle`, `camera`, `camera name`, `name`, `notes`. These words match whole.
+
+| Search | Lists |
+|--------|-------|
+| `kd:scene` | Scene rows |
+| `kd:camera angle` | Camera Angle rows |
+| `kd:camera` | Camera Angle and Camera Name rows |
+| `kd:notes` | Notes rows (the Info field) |
+| `kd:note` | Marker Notes, not the Notes field |
+
+!!! info "Info"
+    `kd:angle` never finds Camera Angle rows, and `kd:camera angle` never finds multicam angles. With the toolbar Filter on Metadata, `kd:reel` keeps only the Reel rows.
+
+### Marker type
+
+```text title="Code"
+mk:
+```
+
+| Value | Matches |
+|-------|---------|
+| `standard` | Standard markers |
+| `todo` | To Do markers |
+| `completed` | Completed markers |
+| `chapter` | Chapter markers |
+
+A value matches the start of the type, so `mk:to` finds To Do. `mk:` never matches clips or captions; to change a marker's type, use [Marker Type](/user-guide/operations/marker-type).
+
+### Role
+
+```text title="Code"
+rl:
+```
+
+The role as Final Cut Pro writes it, such as `dialogue.Boom 1`. It finds text anywhere in the role.
+
+| Search | Finds the role |
+|--------|----------------|
+| `rl:dialogue` | `dialogue`, `dialogue.Boom 1` |
+| `rl:boom` | `dialogue.Boom 1` |
+
+A clip has its own roles and those of its audio; a marker or note has the roles of the clip it sits on.
+
+### Caption language and format
+
+```text title="Codes"
+lg:
+cf:
+```
 
 | Code | Values |
 |------|--------|
-| `lg:` | Language code or name — `en`, `fr-FR`, `hi`, `english`, `french`, `hindi` (and native names). Match is from the start of a word, so `lg:en` is not French. |
-| `cf:` | Format — `itt`, `srt`, `cea608` |
+| `lg:` | A language code or name: `en`, `fr-FR`, `hi`, `english`, `french`, `hindi`, and native names. It matches the start of a word |
+| `cf:` | `itt`, `srt`, `cea608` |
 
-### Example — captions
-
-Suppose you want English ITT captions only. Type `kd:caption lg:en cf:itt` (or `lg:english`). Add `rl:dialogue` when only dialogue roles should stay visible.
+| Search | Lists |
+|--------|-------|
+| `lg:en` | English captions (not French: no word in French starts with `en`) |
+| `lg:fr` | French captions, such as `fr-FR` |
+| `cf:cea` | CEA-608 captions |
+| `kd:caption lg:en cf:itt` | English ITT captions |
 
 !!! info "Info"
-    Locked captions with mixed styling stay in the list when they match Search, but operations that would change them show as problems. See [Captions](/user-guide/main-window/#captions).
+    A caption with mixed styling stays in the list when it matches, but a card that would change it shows a problem. See [Main Window › Captions](/user-guide/main-window/#captions).
 
-## Status values (`st:`)
+<hr>
 
-Status is **only** searched with `st:`. Free text never matches status words.
+## Status
+
+```text title="Code"
+st:
+```
+
+Status is searched only with `st:`; free words never match it. A value matches the start of a status, so `st:chang` is `st:changed`.
 
 | Value | Meaning |
 |-------|---------|
-| `changed` | New name or marker type differs from the current applied name |
-| `unchanged` | Preview matches the current name / type |
-| `error` | The row is a problem (empty name, invalid regex, caption line count, and so on) |
-| `applied` | Renamed or retyped since the file was opened |
-| `hidden` | Markers outside the used part of their clip — listed **only** when you ask for `st:hidden` |
-| `duplicate` | Preview would share a name with another project, compound clip, or multicam clip |
-| `empty` | A Metadata field with no value — listed **only** when you ask for `st:empty` |
+| `changed` | The preview gives a new name or marker type |
+| `unchanged` | The preview leaves the name and type as they are |
+| `error` | The row is a problem (an empty name, an invalid pattern, a caption's line count, and so on) |
+| `applied` | Renamed or retyped by an Apply since the file was opened |
+| `duplicate` | The preview would give it the same name as another project, compound clip, multicam clip, or angle of the same multicam clip |
+| `hidden` | Markers outside the used part of their clip, listed only when you ask for `st:hidden` |
+| `empty` | A Metadata field with no value, listed only when you ask for `st:empty` |
+
+| Search | Lists |
+|--------|-------|
+| `st:changed` | Rows the stack would change |
+| `st:error` | Problem rows, which Apply skips |
+| `st:applied` | Everything applied since the file was opened |
+| `st:hidden` | Hidden markers, which are otherwise left out |
+| `kd:reel st:empty` | Empty Reel fields, ready to fill in |
 
 !!! info "Info"
-    Without `st:hidden`, hidden markers stay out of the list, the kind counts, Number Sequence numbering, and Apply. See [Main Window › Hidden markers](/user-guide/main-window/#hidden-markers).
+    Without `st:hidden`, hidden markers stay out of the list, the kind counts, numbering, and Apply. Without `st:empty`, empty Metadata fields stay out of the list. See [Main Window › Hidden markers](/user-guide/main-window/#hidden-markers) and [Main Window › Metadata](/user-guide/main-window/#metadata).
 
 !!! info "Info"
-    Without `st:empty`, empty Metadata fields stay out of the list. See [Main Window › Metadata](/user-guide/main-window/#metadata).
+    Search never limits what Save or Send write: they write every name you have applied. It only decides which rows the preview and Apply can touch.
 
-### Example — status
+<hr>
 
-Suppose you want to review only rows the stack would change. Type `st:changed`. For problem rows alone, type `st:error`. After an Apply earlier in the session, `st:applied` lists what you have already committed in the open document.
+## Combining
+
+### Everything must match
+
+Codes and words separated by spaces must all match.
+
+```text
+kd:marker mk:todo
+kd:marker sc:5A mk:todo
+kd:take st:empty -in:timeline
+```
+
+| Search | Lists |
+|--------|-------|
+| `kd:marker mk:todo` | To Do markers |
+| `pj:Scene 13 mk:todo` | To Do markers in Scene 13 |
+| `kd:caption lg:en cf:itt` | English ITT captions |
+
+### Exclude
+
+Put `-` before a word or a code to hide what it matches.
+
+```text
+-mk:completed
+kd:marker -mk:chapter
+-in:timeline
+```
+
+`kd:marker -mk:chapter` lists Standard, To Do, and Completed markers, and marker notes.
 
 !!! info "Info"
-    `st:empty` and `st:hidden` are opt-in listings — other status values filter among rows that are already visible. Search never limits what Save or Send write: they write every name you have applied. It only decides which rows the preview and Apply can touch.
+    To find a name that starts with `-`, quote it: `"-pickup"` finds `-pickup`, while `-pickup` hides every row containing `pickup`.
+
+### Either one
+
+Put `|` between values for OR, within one code or one free word.
+
+```text
+kd:marker|caption
+sc:5A|15A
+interview|broll
+-mk:todo|chapter
+```
+
+- `kd:marker|caption` lists markers and captions.
+- `sc:5A|15A` lists either scene.
+- `-mk:todo|chapter` hides To Do and Chapter markers. For "not chapter", use `-mk:chapter`.
+
+!!! info "Info"
+    OR works inside one code. Two separate codes must both match, so `kd:reel kd:scene` finds nothing; write `kd:reel|scene`. Spaces around `|` between free words are fine: `interview | broll`.
+
+### Has a value
+
+A code with `*` alone lists rows that have any value for it; with `-`, rows that have none.
+
+```text
+sc:*
+-sc:*
+kd:clip -sc:*
+```
+
+| Search | Lists |
+|--------|-------|
+| `sc:*` | Rows whose clip has a Scene |
+| `kd:clip -sc:*` | Clips without a Scene |
+| `-cl:*` | Rows with no clip: projects and captions |
+| `-ev:*` | Rows with no event |
+
+The same works for every Info field (`re:*`, `-tk:*`, `-nt:*`) and every other code.
+
+!!! info "Info"
+    A free `*` is a literal asterisk: `*` alone finds names that contain `*`. Inside quotes, `|` and `*` are literal too.
+
+### Words before codes
+
+A code reads until the next code, so a word typed after a code becomes part of its value.
+
+| Search | Lists |
+|--------|-------|
+| `fix kd:marker` | Markers with `fix` in their name |
+| `kd:marker fix` | Nothing: it looks for a kind called "marker fix" |
+| `kd:"marker" fix` | Markers with `fix` in their name: the quotes end the value |
+
+### A code with no value
+
+A code with nothing after it, such as `sc:` on its own, is ignored. It never hides every row or shows every row by itself.
+
+<hr>
+
+## Search and the rest of the app
+
+### With the Filter
+
+The toolbar Filter picks the kind first, and the search narrows within it. Both must allow a row. With the Filter on Metadata, `kd:reel` keeps only the Reel rows.
+
+### A field, or a clip's value
+
+`kd:reel` lists Reel rows. `re:A001` lists every row whose clip is on reel A001: the clip, its markers, and its Metadata rows.
+
+### Search or Only when
+
+| | Search field | Only when |
+|--|--------------|-----------|
+| What you see | Only the rows it finds | Every row; nothing is hidden |
+| Which cards | Every card: only visible rows are renamed | That one card |
+| Saved with the operation | No | Yes |
+| Hidden markers and empty fields | Lists them with `st:hidden` or `st:empty` | Cannot reach them unless Search lists them |
+
+See [Operations › Only when](/user-guide/operations/#only-when).
+
+<hr>
 
 ## Practical recipes
 
-| Goal | Try |
-|------|-----|
-| Only To Do markers in Scene 13 | `kd:marker mk:todo pj:Scene 13` |
-| Clips whose new name still contains `TEMP` | `kd:clip nn:TEMP` |
-| Current names that still say TEMP | `cn:TEMP` |
-| Everything already applied | `st:applied` |
-| Preview that would change | `st:changed` |
-| Problem rows only | `st:error` |
-| Browser compounds only | `kd:compound in:browser` |
-| English ITT captions | `kd:caption lg:en cf:itt` |
-| Dialogue captions on the timeline | `kd:caption rl:dialogue in:timeline` |
+### Markers
+
+| Goal | Search |
+|------|--------|
+| To Do markers in one project | `kd:marker mk:todo pj:Scene 13` |
+| Every marker except chapters | `kd:marker -mk:chapter` |
 | Hide completed markers | `-mk:completed` |
-| Markers that are not chapters | `kd:marker -mk:chapter` |
-| Clips that have a Scene | `kd:clip sc:*` |
-| Clips missing a Scene | `kd:clip -sc:*` |
-| Empty Reel fields to fill | `kd:reel st:empty` |
-| Reel or Scene Metadata rows | `kd:reel|scene` |
-| One camera roll and its markers | `cl:A001_C002` |
-| Alexa Take 2 clips | `kd:clip cm:Alexa tk:2` |
-| Event Day 03, angle A | `ev:Day 03 an:A` |
-| Notes mentioning pickup | `nt:pickup` |
-| Duplicate project or compound names | `st:duplicate` |
+| Markers on one clip | `kd:marker cl:A001_C002` |
+| Markers on timelines only | `kd:marker in:timeline` |
 | Hidden markers to inspect | `st:hidden` |
 
-## Worked examples
+### Clips
 
-### Narrow the workspace, then split cards
+| Goal | Search |
+|------|--------|
+| Audio-only clips | `kd:audio` |
+| Still images and layered graphics | `kd:image` |
+| Clips that have a Scene | `kd:clip sc:*` |
+| Clips missing a Scene | `kd:clip -sc:*` |
+| Alexa clips from take 2 | `kd:clip cm:Alexa tk:2` |
+| Day 03, camera angle A | `ev:Day 03 an:A` |
+| Browser clips only | `kd:clip in:browser` |
+| Browser compound clips | `kd:compound in:browser` |
 
-Suppose clip `Nature_Broll` has Chapter and To Do markers you want to treat differently in one Apply. Type `cl:Nature` in Search so only that clip and its markers remain. On one [Prefix](/user-guide/operations/prefix) card set **Only when** to `mk:chapter`; on another set **Only when** to `mk:todo`. Search hides everything else; Only when splits the work inside the visible set.
+### Multicam
 
-!!! info "Info"
-    This is the usual pairing: Search for “what I am working on right now”, Only when for “what this saved card always does”. See [Operations › Only when](/user-guide/operations/#only-when).
+| Goal | Search |
+|------|--------|
+| Multicam angles | `kd:angle` |
+| Multicam clips without their angles | `kd:multicam -kd:angle` |
+| One multicam clip's angles | `kd:angle cl:Interview` |
+| Camera Angle of the clips inside multicam angles | `kd:camera angle in:multicam` |
+
+### Metadata
+
+| Goal | Search |
+|------|--------|
+| Empty Reel fields to fill | `kd:reel st:empty` |
+| Every empty field | `st:empty` |
+| Notes mentioning a pickup | `nt:pickup` |
+| Everything on one reel | `re:A001` |
+
+### Captions
+
+| Goal | Search |
+|------|--------|
+| English ITT captions | `kd:caption lg:en cf:itt` |
+| Dialogue captions on the timeline | `kd:caption rl:dialogue in:timeline` |
+| CEA-608 captions | `cf:cea608` |
+
+### Checking the preview
+
+| Goal | Search |
+|------|--------|
+| Rows the preview would change | `st:changed` |
+| Problem rows | `st:error` |
+| Clips whose new name still says TEMP | `kd:clip nn:TEMP` |
+| Current names that still say TEMP | `cn:TEMP` |
+| Duplicate names the preview would create | `st:duplicate` |
+| Everything applied so far | `st:applied` |
+
+<hr>
+
+## Common tasks
+
+### Narrow the workspace, then split the cards
+
+Clip `Broll_01` has Chapter and To Do markers that need different treatment in one Apply.
+
+1. Type `cl:Broll_01` in Search, so only that clip and its markers remain.
+2. Give one [Prefix](/user-guide/operations/prefix) card Only when `mk:chapter`, and another Only when `mk:todo`.
+
+Search hides everything else; Only when splits the work inside what is left.
 
 ### Find leftover TEMP in the preview
 
-Suppose Find & Replace should have cleared every `TEMP`, but some clips still show it under New Name. Type `kd:clip nn:TEMP`. Only clips whose preview still contains `TEMP` stay listed so you can fix the stack.
-
-!!! info "Info"
-    `nn:` looks at New Name only. `cn:TEMP` still matches rows whose Current Name has `TEMP` even after the preview cleaned them. Use `nn:` when auditing what Apply would write; use `cn:` when auditing what is still on disk in the open document.
+Find & Replace should have cleared every `TEMP`, but some clips still show it under New Name. Type `kd:clip nn:TEMP`; only clips whose preview still contains `TEMP` stay listed, so you can fix the card.
 
 ### Fill empty Metadata
 
-Press ++cmd+9++ for Metadata (or leave All Items), then type `kd:reel st:empty`. Empty Reel rows appear. Use [Rename To](/user-guide/operations/rename-to) or [Prefix](/user-guide/operations/prefix) with **Applies to** Metadata and **Only when** `kd:reel st:empty` if you also keep other kinds selected.
+1. Press ++cmd+9++ for Metadata, or stay on All Items.
+2. Type `kd:reel st:empty`. The empty Reel fields appear.
+3. Fill them with [Rename To](/user-guide/operations/rename-to), [From List](/user-guide/operations/from-list), or by hand.
 
 !!! info "Info"
-    Without `st:empty` in Search, those rows never appear — Only when alone cannot reach them. The same opt-in rule applies to `st:hidden` for out-of-range markers.
+    Without `st:empty` in Search, those rows never appear, so Only when alone cannot reach them.
 
-### Browser cleanup without timeline copies
+### Rename the copies inside multicam clips
 
-Suppose browser clips and their timeline instances share names. Type `kd:clip in:browser` (or `-in:timeline`) before a rename so timeline copies stay untouched. Reverse with `in:timeline` when only timeline instances should change.
+Final Cut Pro copies each angle's name into the Camera Angle of the clips inside that angle. To change those copies without touching the browser clips, type `kd:camera angle in:multicam` and run a [Prefix](/user-guide/operations/prefix) or [Rename To](/user-guide/operations/rename-to) card on the rows that remain.
 
-!!! info "Info"
-    Selection still matters — Search only decides visibility. Deselect rows you must not Apply, or narrow further with **Applies to** on the card.
+### Browser clean-up without timeline copies
 
-### Caption language pass
-
-Type `kd:caption lg:english cf:srt`. Run [Change Case](/user-guide/operations/change-case) or [Regular Expression](/user-guide/operations/regular-expression) on the visible set. Other languages and formats stay hidden and therefore out of Apply for this pass.
+Browser clips and their timeline copies share names. Type `kd:clip in:browser` (or `-in:timeline`) so the timeline copies stay untouched; use `in:timeline` when only they should change.
 
 !!! info "Info"
-    Put lasting caption filters on the card as **Only when** (`lg:english cf:srt`) when you Save the operation — Search will not reload with the stack.
+    Selection still matters: Search only decides what is visible. Untick rows you must not Apply, or narrow further with Applies to on the card.
 
-!!! guide "[Only when](/user-guide/operations/#only-when) · [Main Window](/user-guide/main-window) · [FAQ](/faq/#what-is-the-difference-between-search-and-only-when)"
+### One caption language at a time
+
+Type `kd:caption lg:english cf:srt` and run [Change Case](/user-guide/operations/change-case) or [Regular Expression](/user-guide/operations/regular-expression) on what remains. Other languages and formats stay hidden, and so out of this Apply.
+
+!!! info "Info"
+    To keep the filter with a saved operation, put it on the card's Only when (`lg:english cf:srt`) instead: Search is not saved with the stack.
+
+!!! guide "[Only when](/user-guide/operations/#only-when)"
+
+!!! guide "[Main Window](/user-guide/main-window)"
+
+!!! guide "[FAQ](/faq/#what-is-the-difference-between-search-and-only-when)"

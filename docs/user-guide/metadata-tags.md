@@ -9,15 +9,18 @@ icon: octicons/tag-24
 Metadata Tags
 ///
 
-Several operation cards let you mix ordinary text with **Metadata Tags** such as `Clip Name` or `Name`. They appear in:
+Metadata Tags put a row's own information into a new name, such as its clip, project, or timecode. You mix them with ordinary text in these fields:
 
-- [Find & Replace](/user-guide/operations/find-replace) — the replacement field
-- [Prefix](/user-guide/operations/prefix) and [Suffix](/user-guide/operations/suffix)
-- [Number Sequence](/user-guide/operations/number-sequence) — the base name when you are not using original names
-- [Rename To](/user-guide/operations/rename-to) — the whole new name
+| Card | Field |
+|------|-------|
+| [Find & Replace](/user-guide/operations/find-replace) | Replace |
+| [Prefix](/user-guide/operations/prefix) | Prefix |
+| [Suffix](/user-guide/operations/suffix) | Suffix |
+| [Rename To](/user-guide/operations/rename-to) | New name |
+| [Number Sequence](/user-guide/operations/number-sequence) | Base name, when Use original names is off |
 
 !!! info "Info"
-    [Regular Expression](/user-guide/operations/regular-expression), [Trim](/user-guide/operations/trim), [Change Case](/user-guide/operations/change-case), [From List](/user-guide/operations/from-list), and [Marker Type](/user-guide/operations/marker-type) do not insert Metadata Tags. Pair them with Prefix, Suffix, Find & Replace, or Rename To when you need tags in the stack.
+    [Regular Expression](/user-guide/operations/regular-expression), [Trim](/user-guide/operations/trim), [Change Case](/user-guide/operations/change-case), [Marker Type](/user-guide/operations/marker-type), and [From List](/user-guide/operations/from-list) do not take tags. Put a card that does above or below them when you need tags in the stack.
 
 ## The tag field
 
@@ -26,185 +29,205 @@ Several operation cards let you mix ordinary text with **Metadata Tags** such as
 Tag field
 ///
 
-The field is a small editor where each Metadata Tag is a chip.
+Each tag is a chip in the field.
 
-- Press **+** to insert a tag at the caret (at the end until you place the caret).
-- Chips delete and move as one character.
+- Press + to open the tag picker and insert a tag at the caret. Type in the picker to narrow it; ++return++ takes the first match. Tags are grouped, with the Info tags in the order of Final Cut Pro's Info inspector.
+- A chip deletes and moves as one character.
 - ++return++ ends editing; ++tab++ moves on.
 - Pasted line breaks become spaces.
 
 !!! info "Info"
-    Typed or pasted text is always literal. If you type `[MUSIC]`, it stays the characters `[MUSIC]` — it is never treated as a Metadata Tag. There is no escaping to learn.
-
-!!! info "Info"
-    Press **+** to open the tag picker — Search tags, then groups. Return takes the first match. Info tags follow Final Cut's Info inspector order.
+    Typed and pasted text is always literal. Typing `[MUSIC]` or `[Project]` gives exactly those characters; only a chip from + is a tag. There is nothing to escape.
 
 ## Available tags
 
-| Tag | Meaning |
-|-----|---------|
-| `Name` | The name as the cards **above** this one left it |
+| Tag | Value |
+|-----|-------|
+| `Name` | The name as the cards above this one left it |
 | `Original Name` | The name when the file was opened, before any Apply |
-| `Event` | The event that holds the row |
-| `Project` | The project that holds the row |
 | `Clip Name` | The clip a marker or note sits on, or a clip's own name |
-| `Timecode` | When the row plays, as project timecode |
-| `Notes` | The clip's Info Notes (not a marker's note) |
-| `Reel` | Reel |
-| `Scene` | Scene |
-| `Take` | Take |
-| `Camera Angle` | Camera Angle |
-| `Camera Name` | Camera Name (usually on the media file) |
+| `Project` | The project the row is in |
+| `Event` | The event the row is in |
+| `Timecode` | When the row plays, as its project's timecode |
+| `Notes` | The clip's Notes Info field (not a marker's note) |
+| `Reel` | The clip's Reel |
+| `Scene` | The clip's Scene |
+| `Take` | The clip's Take |
+| `Camera Angle` | The clip's Camera Angle |
+| `Camera Name` | The clip's Camera Name, usually from its media file |
 | `Marker Type` | Standard, To Do, Completed, or Chapter |
-| `Marker Name` | A marker's name (for notes and for clips that carry markers) |
 | `Marker Note` | A marker's note |
-| `Role` | The first role's main part (for example Dialogue) |
-| `Caption Language` | Caption language |
-| `Caption Format` | Caption format (ITT, SRT, CEA-608) |
+| `Marker Name` | A marker's name |
+| `Role` | The main part of the first role, such as Dialogue |
+| `Caption Language` | A caption's language, such as English |
+| `Caption Format` | A caption's format: ITT, SRT, or CEA-608 |
 
 !!! info "Info"
-    `Name` updates as earlier cards run. Every other tag reads this row’s own details (as opened, plus any earlier Applies) — never another row’s New Name preview.
+    `Name` changes as the cards above run. Every other tag reads the row's own information (as opened, plus anything applied since), never another row's preview.
 
 ### Which row has which value
 
-Every row fills the tags that make sense for its kind:
+Each row has the tags that make sense for its kind:
 
-- A **clip**'s `Clip Name` is its own name; a **project**'s `Project` is its own name; a **marker**'s `Marker Name` is its own name.
-- A marker name and its note can read each other; a note also has its marker's `Marker Type`.
-- A clip, compound, multicam, or synchronised clip can read `Marker Name`, `Marker Note`, and `Marker Type` from the earliest **shown** marker directly on it — never a hidden marker, and never a marker buried inside another compound or multicam.
-- Info tags (`Reel`, `Scene`, `Take`, `Camera Angle`, `Camera Name`, `Notes`) read a clip's own field, otherwise the field of what it plays. A marker or note reads the clip it sits on. Projects and captions have none.
+| Row | Has |
+|-----|-----|
+| Clip | `Clip Name` (its own name), its Info tags, and the `Marker Name`, `Marker Note`, and `Marker Type` of the earliest shown marker directly on it |
+| Compound, multicam, or synchronised clip | The same as a clip |
+| Multicam angle | `Clip Name` is its multicam clip's name |
+| Marker name | `Marker Name` (its own name), `Marker Type`, its note's `Marker Note`, and the `Clip Name` and Info tags of the clip it sits on |
+| Marker note | `Marker Note` (its own text), its marker's `Marker Name` and `Marker Type`, and its clip's tags |
+| Project | `Project` (its own name) and `Event` |
+| Caption | `Caption Language`, `Caption Format`, and usually `Role` |
+| Metadata row | `Clip Name` is the clip (or media file) the field belongs to |
+
+Info tags (`Notes`, `Reel`, `Scene`, `Take`, `Camera Angle`, `Camera Name`) read the clip's own field, otherwise the field of the media it plays. Projects and captions have none.
 
 !!! info "Info"
-    `Event` needs event information in the file. Dragging a project straight out of Final Cut Pro often has none, so the row shows **No Event**. File › Export XML from Final Cut Pro usually includes the event.
+    A clip reads only a marker that Final Cut Pro shows: never a hidden marker, and never a marker inside another compound or multicam clip.
 
 !!! info "Info"
-    Captions typically have `Caption Language` and `Caption Format` (and often `Role`) but not Reel/Scene/Take. Markers usually have `Marker Type` and can read the clip’s Info fields through the clip they sit on.
+    `Event` needs event information in the file. A project dragged straight out of Final Cut Pro often has none, so its rows show No Event. File › Export XML in Final Cut Pro usually includes the event.
 
 ## Missing tags
 
-If any Metadata Tag in a card has no value for a row, **that card leaves the row unchanged** — no half names such as `-Intro`. The New Name column shows a short grey note (for example **No Project**).
+If any tag in a card has no value for a row, that card leaves the row unchanged, so you never get half a name such as `-Intro`. A short grey note under New Name says which tag, for example No Project. Other rows that have every tag still change.
 
 !!! info "Info"
-    Find & Replace only treats missing tags as a skip when its Find text would actually match. If Find would not match anyway, the missing tag is ignored for that row.
+    Find & Replace only cares about a missing tag when its Find text is in the name. If Find would not match anyway, the row is simply unchanged.
 
 !!! info "Info"
-    Tag values are tidied slightly before use (line breaks become spaces, empty values count as missing). Only the chips you insert are Metadata Tags — typed brackets such as `[MUSIC]` stay ordinary text.
+    A value with line breaks has them turned into spaces, and an empty value counts as missing.
 
 !!! info "Info"
-    Narrow with [Only when](/user-guide/operations/#only-when) or [Search](/user-guide/search) (`sc:*`, `pj:Scene 13`, and so on) when some rows lack a tag you need — so the card never attempts those rows.
-
-## Quick recipes
-
-| Goal | Example |
-|------|---------|
-| Keep the current name, add a clip prefix | Prefix `Clip Name`_, or Rename To `Clip Name`_`Name` |
-| Scene-style marker labels | Rename To: `Project`-`Marker Name` |
-| Replacement that keeps the found name's clip | Find `TEMP`, replace with `Clip Name` |
-| Numbered base that includes the event | Number Sequence base: `Event` with Use original names off |
-| Stamp timecode on a marker | Suffix ` @` then `Timecode` |
-| Caption language in the name | Rename To: `Caption Language`: `Name` |
-| Marker type in parentheses | Suffix ` (` then `Marker Type` then `)` |
-| Recover the opened spelling | Rename To: `Original Name` (after other cards changed `Name`) |
+    When some rows lack a tag you need, set the card's [Only when](/user-guide/operations/#only-when) to that field with `*`, such as `pj:*` or `sc:*`, so the card only tries rows that have it.
 
 ## Examples
 
-### Prefix with Clip Name
+### Prefix and Suffix
 
-Suppose the Current Name is `Pickup` and that row’s Clip Name is `A001_C004`. In [Prefix](/user-guide/operations/prefix), insert `Clip Name`, then type `_`. The New Name becomes `A001_C004_Pickup`.
+#### Clip name before a marker's name
 
-!!! info "Info"
-    On a clip row, `Clip Name` is the clip’s own name — so Prefix `Clip Name`_ on a clip called `A001_C004` yields `A001_C004_A001_C004` unless you intended that. Prefer `Name` or other tags on clip rows when you only want the current spelling once.
+[Prefix](/user-guide/operations/prefix): Prefix the `Clip Name` tag, then `_`
 
-### Suffix with Marker Type and Timecode
+| Row | Clip Name | Current Name | New Name |
+|-----|-----------|--------------|----------|
+| Marker | `A001_C004` | `Pickup` | `A001_C004_Pickup` |
+| Clip | `A001_C004` | `A001_C004` | `A001_C004_A001_C004` |
 
-Suppose a To Do marker is named `Fix gate` and plays at `01:02:15:08`. In [Suffix](/user-guide/operations/suffix), type ` (`, insert `Marker Type`, type `) @`, then insert `Timecode`. The New Name becomes `Fix gate (To Do) @01:02:15:08`.
+On a clip row, `Clip Name` is the clip's own name, so it repeats. Set Applies to to Marker Names to avoid that.
 
-!!! info "Info"
-    If Timecode is missing (for example some browser-only rows), the whole Suffix card skips that row with **No Timecode**. Put `in:timeline` on **Only when** when only timeline rows should receive the stamp.
+#### Marker type and timecode
 
-### Find & Replace with a tag in Replace
+[Suffix](/user-guide/operations/suffix): Suffix `␣(`, `Marker Type`, `)␣@`, then `Timecode` (`␣` marks a space)
 
-Suppose the Current Name is `TEMP` and the Clip Name is `A001_C002`. In [Find & Replace](/user-guide/operations/find-replace), set **Find** to `TEMP` and insert `Clip Name` into **Replace**. The New Name becomes `A001_C002`.
+| Marker type | Plays at | Current Name | New Name |
+|-------------|----------|--------------|----------|
+| To Do | `01:02:15:08` | `Fix gate` | `Fix gate (To Do) @01:02:15:08` |
 
-!!! info "Info"
-    Tags in **Replace** resolve only when Find matches. You can mix text and tags (`FINAL_` then `Clip Name`). For a full rebuild with several tags and no Find step, [Rename To](/user-guide/operations/rename-to) is usually clearer.
+A row with no timecode, such as a browser clip, shows No Timecode and keeps its name. Set Only when to `in:timeline` to leave those rows out.
 
-### Rename To — project, clip, and name
+#### Role
 
-Current marker name: `Pickup`  
-Clip: `A001_C003`  
-Project: `Scene_12`
+[Suffix](/user-guide/operations/suffix): Suffix `␣—␣`, then `Role`
 
-In [Rename To](/user-guide/operations/rename-to), build `Project`_`Clip Name`_`Name`.
+| Row | Role | Current Name | New Name |
+|-----|------|--------------|----------|
+| Caption | `dialogue` | `Hello` | `Hello — Dialogue` |
+| Caption | *(none)* | `Intro` | `Intro` · No Role |
 
-**New Name:** `Scene_12_A001_C003_Pickup`
+### Find & Replace
 
-!!! info "Info"
-    Typed underscores and spaces between chips are literal separators. Change Case above Rename To affects `Name` if that tag is included, but not `Project` or `Clip Name` values read from metadata.
+#### A tag as the replacement
 
-### Rename To — Original Name vs Name
+Find `TEMP` · Replace the `Clip Name` tag
 
-Suppose earlier cards turned the name into `WIDE`, while the Original Name at open was `wide_shot`. Build Rename To as `Original Name`, then ` (`, then `Name`, then `)`. The New Name becomes `wide_shot (WIDE)`.
+| Current Name | Clip Name | New Name |
+|--------------|-----------|----------|
+| `TEMP` | `A001_C002` | `A001_C002` |
+| `Wide` | `A001_C003` | `Wide` |
 
-!!! info "Info"
-    `Original Name` is frozen at open (before Apply). `Name` is whatever the cards above this one produced. After Apply, both may match until you change the stack again.
+The tag is only read where Find matches. Text and tags can be mixed, such as `FINAL_` then `Clip Name`.
 
-### Rename To — captions
+### Rename To
 
-Suppose an English ITT caption reads `Hello there`. Build Rename To as `Caption Format`, then `-`, then `Caption Language`, then `: `, then `Name`. The New Name becomes `ITT-English: Hello there`.
+#### Project, clip, and name
 
-!!! info "Info"
-    Tick **Captions** under **Applies to**, or set **Only when** to `kd:caption`, so marker and clip rows are not asked for caption tags they do not have.
+[Rename To](/user-guide/operations/rename-to): New name `Project`, `_`, `Clip Name`, `_`, `Name`
 
-### Number Sequence base with Project
+| Row | Project | Clip Name | Current Name | New Name |
+|-----|---------|-----------|--------------|----------|
+| Marker | `Scene_12` | `A001_C003` | `Pickup` | `Scene_12_A001_C003_Pickup` |
+| Compound clip in the browser | *(none)* | `Comp` | `Comp` | `Comp` · No Project |
 
-Turn **Use original names** off on [Number Sequence](/user-guide/operations/number-sequence), insert `Project` into **Base name**, set **Location** to After name, and **Separator** to Space. Rows in project `Scene_12` become `Scene_12 01`, `Scene_12 02`, and so on.
+#### Original Name and Name
 
-!!! info "Info"
-    A row without Project keeps its name for that card, but it still takes its place in the count, so the numbering shows a gap there. Set **Only when** to `pj:*` (or Search `pj:*`) so only rows with a project are counted and the numbers run without gaps.
+Card 1, [Change Case](/user-guide/operations/change-case): UPPERCASE · Card 2, [Rename To](/user-guide/operations/rename-to): New name `Original Name`, `␣(`, `Name`, `)`
 
-### Missing tag — No Project
+| Current Name | After card 1 | New Name |
+|--------------|--------------|----------|
+| `wide_shot` | `WIDE_SHOT` | `wide_shot (WIDE_SHOT)` |
 
-Same Rename To value (`Project`_`Clip Name`_`Name`) on a browser compound clip that has no project:
+`Original Name` is the name at open; `Name` follows the cards above.
 
-The card shows **No Project** and leaves the Current Name untouched for that row.
+#### Caption format and language
 
-!!! info "Info"
-    Other selected rows that have every required tag still rename. Missing tags are per row, not a hard stop for the whole Apply.
+[Rename To](/user-guide/operations/rename-to): New name `Caption Format`, `-`, `Caption Language`, `:␣`, `Name`
 
-### Stack — Find & Replace then Rename To
+| Row | Caption | Current Name | New Name |
+|-----|---------|--------------|----------|
+| Caption | ITT, English | `Hello there` | `ITT-English: Hello there` |
 
-Suppose the Current Name at open is `TEMP` and the Clip Name is `A001_C003`. Put Find & Replace above Rename To: Find `TEMP`, Replace `FINAL`. Then set **Rename To** to `Clip Name`_`Name`. The New Name becomes `A001_C003_FINAL`.
+Set Applies to to Captions so other rows are not asked for caption tags.
 
-!!! info "Info"
-    `Name` inside Rename To is the result after Find & Replace. Tags other than `Name` still read the row’s metadata, not the Find text.
+#### A clip's first marker
 
-### Only when — tags only on matching rows
+[Rename To](/user-guide/operations/rename-to): New name `Clip Name`, `␣·␣`, `Marker Name`
 
-Suppose some markers sit in Scene `13A` and others do not. Set **Only when** to `sc:13A` on a Prefix card that uses `Scene`_`Name`. Markers without Scene never attempt the tag, so they keep their Current Names instead of showing **No Scene**.
+| Row | First shown marker | Current Name | New Name |
+|-----|--------------------|--------------|----------|
+| Clip | `Beat 1` | `A001_C002` | `A001_C002 · Beat 1` |
+| Clip | *(none)* | `A001_C003` | `A001_C003` · No Marker Name |
 
-!!! info "Info"
-    Search `sc:13A` would hide other rows from every card. Prefer **Only when** when the filter should stay with a saved operation — see [Search vs Only when](/user-guide/operations/#only-when).
+#### After Find & Replace
 
-### Marker Name on a clip
+Card 1, [Find & Replace](/user-guide/operations/find-replace): Find `TEMP` · Replace `FINAL` · Card 2, [Rename To](/user-guide/operations/rename-to): New name `Clip Name`, `_`, `Name`
 
-Suppose a clip carries an earliest shown marker named `Beat 1`. On that clip row, a Rename To pattern of `Clip Name` · `Marker Name` can become `A001_C002 · Beat 1`.
+| Current Name | Clip Name | After card 1 | New Name |
+|--------------|-----------|--------------|----------|
+| `TEMP` | `A001_C003` | `FINAL` | `A001_C003_FINAL` |
 
-!!! info "Info"
-    The clip reads the earliest **shown** marker directly on it — hidden markers (`st:hidden`) and markers inside nested compounds are ignored. If no suitable marker exists, `Marker Name` is missing and the card skips the row.
+`Name` picks up the result of the cards above; the other tags read the row's own information.
 
-### Role on captions or clips
+### Number Sequence
 
-Suppose a dialogue caption should be labelled by role. Build Suffix as ` — ` then `Role`, or Rename To as `Role`: `Name`. A role main part such as Dialogue yields names like `Hello — Dialogue`.
+#### Project as the base name
 
-!!! info "Info"
-    `Role` uses the first role’s main part. Rows with no role show **No Role** and skip that card. Pair with **Only when** `rl:dialogue` when only dialogue should be rewritten.
+[Number Sequence](/user-guide/operations/number-sequence): Use original names off · Base name the `Project` tag
 
-### Typed brackets stay literal
+| Project | Current Name | New Name |
+|---------|--------------|----------|
+| `Scene_12` | `Wide` | `Scene_12 01` |
+| `Scene_12` | `OTS` | `Scene_12 02` |
 
-In Prefix, Suffix, Rename To, or Find & Replace’s replacement, anything you type is ordinary text. Typing `[Project]` or `$1` never becomes a chip. Only **+** (or the tag picker) inserts a Metadata Tag.
+A row without a project keeps its name but still takes a number. Set Only when to `pj:*` so only rows with a project are counted.
 
-!!! info "Info"
-    That means you can keep Final Cut-style labels such as `[MUSIC]` in a name without the app treating them as tags. See also [Prefix](/user-guide/operations/prefix) and [Suffix](/user-guide/operations/suffix).
+### Only when
 
-!!! guide "[Rename To](/user-guide/operations/rename-to) · [Prefix](/user-guide/operations/prefix) · [Suffix](/user-guide/operations/suffix) · [Find & Replace](/user-guide/operations/find-replace) · [Number Sequence](/user-guide/operations/number-sequence)"
+#### Tags only on rows that have them
+
+[Prefix](/user-guide/operations/prefix): Prefix `Scene`, then `_` · Only when `sc:*`
+
+| Row | Scene | Current Name | New Name |
+|-----|-------|--------------|----------|
+| Marker | `13A` | `Pickup` | `13A_Pickup` |
+| Marker | *(none)* | `Sting` | `Sting` |
+
+The marker without a scene is not tried, so it shows no No Scene note. Search `sc:*` would hide that row from every card instead.
+
+!!! guide "[Operations](/user-guide/operations)"
+
+!!! guide "[Rename To](/user-guide/operations/rename-to)"
+
+!!! guide "[Prefix](/user-guide/operations/prefix)"
+
+!!! guide "[Suffix](/user-guide/operations/suffix)"

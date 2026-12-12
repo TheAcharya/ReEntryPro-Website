@@ -23,7 +23,7 @@ You can use keyboard shortcuts to quickly accomplish common tasks in **ReEntry P
 | Close | ++cmd+w++ |
 
 !!! info "Info"
-    ++cmd+s++ is **Apply**. **Save** is ++shift+cmd+s++. **Close** stays on ++cmd+w++.
+    ++cmd+s++ is Apply. Save is ++shift+cmd+s++. Close stays on ++cmd+w++.
 
 ## Edit
 
@@ -33,7 +33,7 @@ You can use keyboard shortcuts to quickly accomplish common tasks in **ReEntry P
 | Redo Rename / Redo Typing | ++shift+cmd+z++ |
 
 !!! info "Info"
-    While a text field is being edited (search, an operation field, Settings, Save Operation), ++cmd+z++ / ++shift+cmd+z++ undo and redo **typing** and never fall back to a rename. Otherwise they undo and redo Apply batches (up to 100 each).
+    While a text field is being edited (search, an operation field, Settings, Save Operation), ++cmd+z++ / ++shift+cmd+z++ undo and redo typing and never fall back to a rename. Otherwise they undo and redo Apply batches (up to 100 each).
 
 ## Operation
 

@@ -9,120 +9,212 @@ icon: octicons/pencil-24
 Rename To
 ///
 
-Build the **whole** new name from text and [Metadata Tags](/user-guide/metadata-tags). The card starts as `Name` <span class="md-badge">Default</span> — the name as the cards above left it — so you can extend it or replace it entirely.
+Build the whole new name from typed text and [Metadata Tags](/user-guide/metadata-tags). Use it when the name should follow a pattern, such as project, clip, and name joined with underscores, or when a Prefix and a Suffix would work against each other.
+
+<hr>
 
 ## Parameters
 
-| Field | What it does |
-|-------|----------------|
-| **New name** | The complete new name: text and Metadata Tags |
+### New name
+
+The complete new name. Type text, insert [Metadata Tags](/user-guide/metadata-tags) with the + button, or both.
+
+It starts as the `Name` tag <span class="md-badge">Default</span>, the name as the cards above left it, so a new card changes nothing until you edit it. Keep `Name` to build around the current name, or remove it to replace the name completely.
 
 !!! info "Info"
-    `Name` in **Rename To** is the in-progress name from cards above. Every other tag reads this row’s own metadata — never another row’s preview. See [Metadata Tags](/user-guide/metadata-tags).
+    `Name` is the in-progress name from the cards above. `Original Name` is the name as it was when the file was opened. Every other tag reads this row's own information, never another row's preview.
 
-## When to use it
+!!! info "Info"
+    If any tag has no value for a row (for example No Project), that row keeps its whole name and a grey note says why. See [Missing tags](/user-guide/metadata-tags/#missing-tags).
 
-Use Rename To when Prefix and Suffix would fight each other, or when the new name should follow a pattern such as `Project`_`Clip Name`_`Name`.
+### Applies to
 
-!!! guide "[Using Rename To](/in-action/using-rename-to.md/)"
+Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See [Applies to](/user-guide/operations/#applies-to).
+
+### Only when
+
+A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See [Only when](/user-guide/operations/#only-when).
 
 <hr>
 
 ## Examples
 
-### Keep the name, add structure
+### Basic
 
-Suppose the Current Name is `Wide`, the Project is `Sc12`, and the Clip Name is `A002_C001`. Build **New name** as `Project`, then `_`, then `Clip Name`, then `_`, then `Name`. The New Name becomes `Sc12_A002_C001_Wide`.
+#### A fixed name
 
-!!! info "Info"
-    The default **New name**, `Name` alone, keeps the stack output — add tags and punctuation when you want a fixed pattern for every matching row.
+New name `TBD`
 
-### Clip and marker type
+| Current Name | New Name |
+|--------------|----------|
+| `Wide` | `TBD` |
 
-Suppose the Current Name is `TODO fix audio` on clip `Broll_Park`, and the marker type is To Do. Build **New name** as `Clip Name`, then ` · `, then `Marker Type`. The New Name becomes `Broll_Park · To Do`.
+With no tags, every row the card reaches gets the same name.
 
-!!! info "Info"
-    `Marker Type` in the pattern is label text only — pair with [Marker Type](/user-guide/operations/marker-type) when you need to change the real marker type in Final Cut Pro.
+#### Event, then the name
 
-### Original name in the pattern
+New name the `Event` tag, `/`, then the `Name` tag
 
-Suppose earlier cards in the stack changed the name to `WIDE`, while the Original Name at open was `wide_shot`. Build **New name** as `Original Name`, then ` (`, then `Name`, then `)`. The New Name becomes `wide_shot (WIDE)`.
+| Current Name | Event | New Name |
+|--------------|-------|----------|
+| `Wide` | `Day_01` | `Day_01/Wide` |
 
-!!! info "Info"
-    `Original Name` is frozen at open; `Name` tracks cards above Rename To — useful for audit trails after [Change Case](/user-guide/operations/change-case).
+### Patterns
 
-### Caption language in the name
+Tags come from the + button; each one is explained in [Metadata Tags](/user-guide/metadata-tags).
 
-Suppose the Current Name is `Hello there` on an ITT caption whose language is English. Build **New name** as `Caption Format`, then `-`, then `Caption Language`, then `: `, then `Name`. The New Name becomes `ITT-English: Hello there`.
+#### Project, clip, and name
 
-!!! info "Info"
-    Caption tags (`Caption Format`, `Caption Language`) apply to caption rows, and so does `Role` — combine with [Applies to](/user-guide/operations/#applies-to) **Captions** when clips in the same selection should keep their names.
+New name `Project`, `_`, `Clip Name`, `_`, `Name` (tags with typed underscores)
 
-### Scene-style marker labels
+| Current Name | Project | Clip Name | New Name |
+|--------------|---------|-----------|----------|
+| `Wide` | `Sc12` | `A002_C001` | `Sc12_A002_C001_Wide` |
 
-Suppose the Current Name is `Pickup` in project `Scene_12`. Build **New name** as `Project`, then `-`, then `Marker Name`. The New Name becomes `Scene_12-Pickup`.
+#### Clip and marker type
 
-!!! info "Info"
-    `Marker Name` is the marker’s own title field; on marker rows it often matches Current Name unless an earlier card changed `Name`.
+New name `Clip Name`, `␣·␣`, `Marker Type` (`␣` marks a space)
 
-### Event then current name
+| Current Name | Clip Name | Marker type | New Name |
+|--------------|-----------|-------------|----------|
+| `TODO fix audio` | `Broll_01` | To Do | `Broll_01 · To Do` |
 
-Suppose the Current Name is `Wide` and the Event is `Day_01`. Build **New name** as `Event`, then `/`, then `Name`. The New Name becomes `Day_01/Wide`.
+The `Marker Type` tag adds the type's name as text; [Marker Type](/user-guide/operations/marker-type) changes the type itself.
 
-### After Find & Replace in the stack
+#### Project and marker name
 
-The `Name` tag is whatever the cards above this one produced. Suppose the Current Name at open is `TEMP` and the Clip Name is `A001_C003`. Put Find & Replace above Rename To: Find `TEMP`, Replace `FINAL`. Then set **New name** to `Clip Name`_`Name`. The New Name becomes `A001_C003_FINAL`.
+New name `Project`, `-`, `Marker Name`
 
-!!! info "Info"
-    Put [Find & Replace](/user-guide/operations/find-replace) **above** Rename To when cleanup should run before the final pattern — `Name` in **Rename To** then picks up `FINAL`, not `TEMP`.
+| Current Name | Project | New Name |
+|--------------|---------|----------|
+| `Pickup` | `Scene_12` | `Scene_12-Pickup` |
 
-### Missing tag
+#### Caption format and language
 
-Suppose the Current Name is `Pickup` and the row has no Project. If **Rename To** needs `Project`_`Clip Name`_`Name`, the card cannot build a complete name. The New Name stays `Pickup`, and a grey note such as **No Project** appears under it.
+New name `Caption Format`, `-`, `Caption Language`, `:␣`, `Name`
 
-!!! info "Info"
-    One missing tag leaves the whole name unchanged — the same rule as every card that takes tags, such as [Prefix](/user-guide/operations/prefix) and [Suffix](/user-guide/operations/suffix). See [Metadata Tags](/user-guide/metadata-tags/#missing-tags).
+| Current Name | Caption | New Name |
+|--------------|---------|----------|
+| `Hello there` | ITT, English | `ITT-English: Hello there` |
 
-### Applies to: clips on one reel
+Caption tags have values on caption rows only.
 
-Suppose clips `Wide` and `CU` are on reel `A001`, and clip `OTS` is on reel `B001`. Tick **Clips** under **Applies to**, set **Only when** to `re:A001`, and build **New name** as `Reel`, then `_`, then `Name`. The matching clips become `A001_Wide` and `A001_CU`; `OTS` keeps its Current Name.
+#### Reel and name
 
-!!! info "Info"
-    On a clip row, `Clip Name` is the clip's own name, so `Clip Name` then `Name` would repeat it (`Wide_Wide`). Use `Reel` (or another Info tag) for the roll, and keep `Name` so clips on the same reel still get different New Names.
+New name `Reel`, `_`, `Name`
 
-### Only when: chapter markers
-
-Suppose markers include Chapter `Part 1` and Standard `Sting`. Set **Only when** to `mk:chapter`, leave **Applies to** on All Items, and build **New name** as `CH: `, then `Name`. Chapter marker New Names become `CH: Part 1`; Standard markers and non-marker rows pass through unchanged.
-
-!!! info "Info"
-    `mk:chapter` on [Only when](/user-guide/operations/#only-when) limits the rebuild — same code works in [Search](/user-guide/search) to pre-filter the list before you stack cards.
-
-### Applies to captions with Only when: applied rows
-
-Tick **Captions** under **Applies to**, set **Only when** to `st:applied`, and build **New name** as `Caption Language`, then `: `, then `Name`. Only caption rows already renamed since the file was opened are rebuilt; captions that still match the opened names, and all non-caption kinds, are left alone.
+| Row | Reel | Current Name | New Name |
+|-----|------|--------------|----------|
+| Clip | `A001` | `Wide` | `A001_Wide` |
+| Clip | `A001` | `CU` | `A001_CU` |
 
 !!! info "Info"
-    `st:applied` means the row’s name already diverged from its opened name in this session — handy for a second-pass caption format after an earlier stack.
+    On a clip row, `Clip Name` is the clip's own name, so `Clip Name` then `Name` repeats it (`Wide_Wide`). Use `Reel`, or another Info tag, for the roll.
 
-### Only when: markers excluding chapters
+### Edge cases
 
-Set **Only when** to `kd:marker -mk:chapter` and build **New name** as `Marker Type`, then ` · `, then `Name`. To Do and Completed markers become names such as `To Do · Fix audio`; Chapter markers do not match **Only when** and keep their Current Names.
+#### Default card
 
-!!! info "Info"
-    Rebuilding from `Marker Type` plus `Name` replaces the entire string — for a small suffix, [Suffix](/user-guide/operations/suffix) with `-mk:chapter` may be simpler.
+New name the `Name` tag (unchanged)
 
-### Applies to Metadata with Only when: empty Scene
+| Current Name | New Name |
+|--------------|----------|
+| `Wide` | `Wide` |
 
-With Metadata visible (and Search `st:empty` if needed so empty Info fields appear), tick **Metadata** under **Applies to**, set **Only when** to `kd:scene st:empty`, and build **New name** as `TBD`. Empty Scene Metadata rows become `TBD`; Reel, Take, and non-empty Scene rows pass through.
+#### Missing tag
 
-!!! info "Info"
-    Metadata renames change the Info field’s displayed value — use `st:empty` in Search when empty Scene rows are hidden. Saved operations keep **Only when** `kd:scene st:empty`.
+New name `Project`, `_`, `Clip Name`, `_`, `Name`
 
-### Only when: reel and camera angle on clips
+| Current Name | Project | New Name |
+|--------------|---------|----------|
+| `Pickup` | *(none)* | `Pickup` · No Project |
 
-Tick **Clips** under **Applies to**, set **Only when** to `re:A001 an:A`, and build **New name** as `Reel`, then `_`, then `Camera Angle`, then `_`, then `Name`. Matching clips rebuild from those tags; clips on other reels or angles keep their Current Names.
+One missing tag leaves the whole name unchanged.
 
-!!! info "Info"
-    `re:` and `an:` narrow clip rows before tags resolve — duplicate `Wide` names on different reels or angles can share one **Rename To** pattern safely.
+### In the stack
 
-!!! guide "[Metadata Tags](/user-guide/metadata-tags) · [Operations](/user-guide/operations)"
+#### Original Name and Name
+
+Card 1, [Change Case](/user-guide/operations/change-case): UPPERCASE · Card 2: New name `Original Name`, `␣(`, `Name`, `)`
+
+| Current Name | After card 1 | New Name |
+|--------------|--------------|----------|
+| `wide` | `WIDE` | `wide (WIDE)` |
+
+`Original Name` is the name at open; `Name` follows the cards above.
+
+#### After Find & Replace
+
+Card 1, [Find & Replace](/user-guide/operations/find-replace): Find `TEMP` · Replace `FINAL` · Card 2: New name `Clip Name`, `_`, `Name`
+
+| Current Name | Clip Name | After card 1 | New Name |
+|--------------|-----------|--------------|----------|
+| `TEMP` | `A001_C003` | `FINAL` | `A001_C003_FINAL` |
+
+Put clean-up cards above Rename To so `Name` picks up their result.
+
+### With Applies to and Only when
+
+#### Clips on one reel
+
+Applies to Clips · Only when `re:A001` · New name `Reel`, `_`, `Name`
+
+| Row | Reel | Current Name | New Name |
+|-----|------|--------------|----------|
+| Clip | `A001` | `Wide` | `A001_Wide` |
+| Clip | `B001` | `OTS` | `OTS` |
+
+#### Chapter markers
+
+Only when `mk:chapter` · New name `CH:␣`, then `Name`
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Chapter marker | `Part 1` | `CH: Part 1` |
+| Standard marker | `Sting` | `Sting` |
+
+#### Every marker except chapters
+
+Only when `kd:marker -mk:chapter` · New name `Marker Type`, `␣·␣`, `Name`
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| To Do marker | `Fix audio` | `To Do · Fix audio` |
+| Chapter marker | `Part 1` | `Part 1` |
+
+#### Captions renamed earlier
+
+Applies to Captions · Only when `st:applied` · New name `Caption Language`, `:␣`, `Name`
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Caption applied earlier | `Hello there` | `English: Hello there` |
+| Caption not yet renamed | `Good night` | `Good night` |
+
+`st:applied` finds rows renamed by an earlier Apply since the file was opened.
+
+#### Empty Scene fields
+
+Show empty Info fields with `st:empty` in [Search](/user-guide/search).
+
+Applies to Metadata · Only when `kd:scene st:empty` · New name `TBD`
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Scene (empty) | *(empty)* | `TBD` |
+| Scene | `13A` | `13A` |
+
+A Metadata row's name is the field's value, so this fills the empty Scene fields.
+
+#### Reel and camera angle
+
+Applies to Clips · Only when `re:A001 an:A` · New name `Reel`, `_`, `Camera Angle`, `_`, `Name`
+
+| Row | Reel, Camera Angle | Current Name | New Name |
+|-----|--------------------|--------------|----------|
+| Clip | `A001`, `A` | `Wide` | `A001_A_Wide` |
+| Clip | `A001`, `B` | `Wide` | `Wide` |
+
+!!! guide "[Using Rename To](/in-action/using-rename-to/)"
+
+!!! guide "[Operations](/user-guide/operations)"

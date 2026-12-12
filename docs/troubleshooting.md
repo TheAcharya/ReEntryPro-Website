@@ -25,8 +25,8 @@ See also [Open Preference Folder](/user-guide/settings/#open-preference-folder).
 
 You will see an alert such as `Drop a Final Cut Pro XML file or library export.` or `Drop a timeline or library from Final Cut Pro, or an .fcpxml / .fcpxmld file.` when the drop or pasteboard has nothing usable.
 
-1. Export XML from Final Cut Pro, or drag a **timeline** or **library** from Final Cut Pro onto the window.
-2. Or use File › Open XML… (++cmd+o++) / **Choose File** on the drop zone.
+1. Export XML from Final Cut Pro, or drag a timeline or library from Final Cut Pro onto the window.
+2. Or use File › Open XML… (++cmd+o++) / Choose File on the drop zone.
 
 See also [Main Window › Opening a document](/user-guide/main-window/#opening-a-document).
 
@@ -49,14 +49,14 @@ The open status may mention how many hidden marker rows were left out.
 
 Type `st:hidden` in Search when you need to see or rename them.
 
-See also [Search › Status](/user-guide/search/#status-values-st) and [Main Window › Hidden markers](/user-guide/main-window/#hidden-markers).
+See also [Search › Status](/user-guide/search/#status) and [Main Window › Hidden markers](/user-guide/main-window/#hidden-markers).
 
 ## No matching items / nothing to show
 
-The list shows **No matching items** or the status bar says **Nothing to show** when Search or the kind filter hides every row. **No item types selected** means the filter has no kinds ticked.
+The list shows No matching items or the status bar says Nothing to show when Search or the kind filter hides every row. No item types selected means the filter has no kinds ticked.
 
 1. Clear the search field.
-2. Press ++cmd+0++ for **All Items**, or choose the kind you need (++cmd+1++–++cmd+9++).
+2. Press ++cmd+0++ for All Items, or choose the kind you need (++cmd+1++–++cmd+9++).
 
 See also [Search](/user-guide/search) and [Kind filter](/user-guide/main-window/#kind-filter).
 
@@ -72,7 +72,7 @@ Some documents open for browsing but cannot be saved safely. Save or Send fails 
 
 ## Caption has mixed styling / text could not be matched
 
-Captions with mixed styling, or captions whose on-screen text **ReEntry Pro** cannot safely locate in the file, stay **locked**. They appear as problems when a card would change them.
+Captions with mixed styling, or captions whose on-screen text **ReEntry Pro** cannot safely locate in the file, stay locked. They appear as problems when a card would change them.
 
 1. Leave those captions alone, or rebuild them as plain text in Final Cut Pro and re-export.
 2. Deselect them before Apply if the rest of the stack is ready.
@@ -92,7 +92,7 @@ Use an [operation](/user-guide/operations) that keeps the same number of lines, 
 
 Empty Info fields (Reel, Scene, Take, and so on) stay out of the list unless Search includes `st:empty`.
 
-1. Press ++cmd+9++ for **Metadata**, or use All Items.
+1. Press ++cmd+9++ for Metadata, or use All Items.
 2. Type `st:empty` (optionally with `kd:reel`, `kd:scene`, and so on).
 
 See also [Main Window › Metadata](/user-guide/main-window/#metadata).
@@ -111,7 +111,7 @@ Fix the pattern, turn the card off, or deselect those rows. Use [Find & Replace]
 
 ## A Metadata Tag has no value for this row
 
-Under New Name you may see a grey note such as **No Project**, **No Clip Name**, or **No Timecode**. That card left the name alone rather than writing half a name.
+Under New Name you may see a grey note such as No Project, No Clip Name, or No Timecode. That card left the name alone rather than writing half a name.
 
 1. Remove or change the tag, or use tags that exist for that kind of row.
 2. Or accept the pass-through — it is not a blocking problem.
@@ -120,9 +120,9 @@ See also [Metadata Tags › Missing tags](/user-guide/metadata-tags/#missing-tag
 
 ## Same name as other projects or clips
 
-When the preview would give a project the same name as another project in its event, or a compound / multicam clip the same name as another of its kind, changing rows show Final Cut's duplicate stripes and a **Same name as N others** note. Search `st:duplicate` lists them.
+When the preview would give a project the same name as another project in its event, or a compound / multicam clip the same name as another of its kind, changing rows show Final Cut's duplicate stripes and a Same name as N others note. Search `st:duplicate` lists them.
 
-This is a **warning only**. Apply still works — Final Cut Pro allows duplicate names. Change the preview if you want unique names.
+This is a warning only. Apply still works — Final Cut Pro allows duplicate names. Change the preview if you want unique names.
 
 See also [Main Window › Duplicate names](/user-guide/main-window/#duplicate-names).
 
@@ -136,7 +136,7 @@ Skip those markers, or change type only on ordinary Standard / To Do / Completed
 
 The status bar problems count opens a sheet listing selected rows that will not rename (locked captions, empty names, invalid patterns, and similar).
 
-When Apply, Save, or Send would rename some rows and skip others, **ReEntry Pro** may ask **Proceed with Warnings?**
+When Apply, Save, or Send would rename some rows and skip others, **ReEntry Pro** may ask Proceed with Warnings?
 
 - Fix or deselect the problem rows, then try again.
 - Or proceed to rename the rows that can change. The status bar reports how many were applied and how many were skipped.
@@ -148,9 +148,9 @@ Buttons and menus stay disabled when:
 - No document is open
 - No selected, visible rows would change
 - A task is already running (status bar shows progress)
-- **Save** — more than one timeline or library is open
-- **Send** — Final Cut Pro is not installed
-- **Send** — nothing has been renamed yet
+- Save — more than one timeline or library is open
+- Send — Final Cut Pro is not installed
+- Send — nothing has been renamed yet
 
 Read the button tooltip for the exact reason. Wait for the status bar to finish if a task is running.
 
@@ -166,17 +166,17 @@ You may see `The current operation would not change any selected names.` when Ap
 
 ## Saving works with one timeline or library open
 
-**Save** works with a single open document. With several open, **ReEntry Pro** asks you to clear the others first.
+Save works with a single open document. With several open, **ReEntry Pro** asks you to clear the others first.
 
-Clear extra documents, then Save — or use **Send to Final Cut Pro**, which can send several renamed documents at once.
+Clear extra documents, then Save — or use Send to Final Cut Pro, which can send several renamed documents at once.
 
 ## Apply the Preview Too?
 
 After an earlier Apply, if the preview shows further new names (for example after you cleared Search), Save or Send asks whether to apply that preview too.
 
-- **Apply and Save** / **Apply and Send** — commit the pending preview, then write
-- **Save Applied Only** / **Send Applied Only** — write only what you already applied
-- **Cancel** — stay as you are
+- Apply and Save / Apply and Send — commit the pending preview, then write
+- Save Applied Only / Send Applied Only — write only what you already applied
+- Cancel — stay as you are
 
 ## Choose another name or folder
 
@@ -186,13 +186,13 @@ Pick a new name (suggested names add `-ReEntry Pro`) or another folder.
 
 ## Bundle save needs Final Cut XML 1.10 or newer
 
-Saving as an `.fcpxmld` bundle requires Final Cut XML **1.10** or newer. Older exports must be saved as `.fcpxml`, or re-exported from a newer Final Cut Pro.
+Saving as an `.fcpxmld` bundle requires Final Cut XML 1.10 or newer. Older exports must be saved as `.fcpxml`, or re-exported from a newer Final Cut Pro.
 
 ## Final Cut Pro is not installed
 
-**Send to Final Cut Pro** needs Final Cut Pro on this Mac. If it is missing, Send stays unavailable and may alert `Final Cut Pro is not installed. Save the XML and import it on a Mac that has Final Cut Pro.`
+Send to Final Cut Pro needs Final Cut Pro on this Mac. If it is missing, Send stays unavailable and may alert `Final Cut Pro is not installed. Save the XML and import it on a Mac that has Final Cut Pro.`
 
-Install Final Cut Pro, or **Save** the XML and import it elsewhere.
+Install Final Cut Pro, or Save the XML and import it elsewhere.
 
 !!! info "Info"
     You can still open, rename, Apply, and Save without Final Cut Pro. Only Send stays unavailable.
@@ -203,21 +203,21 @@ Send writes a renamed copy into the app cache and opens it in Final Cut Pro. Onl
 
 1. Confirm you Applied names before Send.
 2. File › Show Cache to inspect recent Send copies.
-3. Avoid **Clean Cache** (++cmd+k++) for a short time after Send — recent Send copies are kept briefly so Final Cut Pro can finish importing.
+3. Avoid Clean Cache (++cmd+k++) for a short time after Send — recent Send copies are kept briefly so Final Cut Pro can finish importing.
 
 See also [Main Window › Cache](/user-guide/main-window/#cache).
 
 ## Renamed items that haven’t been saved
 
-Quitting, closing the main window, or **Clear** asks first when you have applied names or marker types that have not yet been saved or sent.
+Quitting, closing the main window, or Clear asks first when you have applied names or marker types that have not yet been saved or sent.
 
-- Cancel, then **Save** or **Send**, if you want to keep the applied names.
+- Cancel, then Save or Send, if you want to keep the applied names.
 - Quit or Clear only if you are happy to discard applied names in the open document. The original file on disk is never modified.
 
 ## Notifications do not appear after Send
 
-1. Open Settings › [Notifications](/user-guide/settings/#notifications) and confirm **Allow Notifications** is on.
-2. Press **Open macOS Notification Settings** and allow banners for **ReEntry Pro**.
+1. Open Settings › [Notifications](/user-guide/settings/#notifications) and confirm Allow Notifications is on.
+2. Press Open macOS Notification Settings and allow banners for **ReEntry Pro**.
 3. Send again.
 
 !!! info "Info"
@@ -244,13 +244,13 @@ File › Show Cache reveals temporary copies and Send files. File › Clean Cach
 - Renaming in Settings refuses a name already in use.
 - Delete in Settings asks for confirmation; the live sidebar stack is unchanged.
 
-Use **Open Preference Folder** (from Load, or from Settings › Operations) to back up `operations.json` before experimenting.
+Use Open Preference Folder (from Load, or from Settings › Operations) to back up `operations.json` before experimenting.
 
 See also [Operations › Saved operations](/user-guide/operations/#saved-operations) and [Settings › Operations](/user-guide/settings/#operations).
 
 ## Cannot rename a row by hand
 
-Hand rename (double-click or **Rename…**) fails when:
+Hand rename (double-click or Rename…) fails when:
 
 - The row is hidden by the kind filter or Search
 - The caption is locked
@@ -271,43 +271,43 @@ Apply first, then export.
 
 A [From List](/user-guide/operations/from-list) card leaves a row alone when:
 
-- The list has no matching entry (In Order past the end shows **No list entry**)
+- The list has no matching entry (In Order past the end shows No list entry)
 - A Pairs old name does not match the name as earlier cards left it
 - An Exported Current Names line no longer matches the row's ID and current name
 - The new name is blank or the same as the current name
 
-Check the card's status line. For exported lists, edit only **New Name** in the spreadsheet — see [Export Current Names](/user-guide/main-window/#export-current-names).
+Check the card's status line. For exported lists, edit only New Name in the spreadsheet — see [Export Current Names](/user-guide/main-window/#export-current-names).
 
 ## Cannot Import This File
 
-**Import…** on a [From List](/user-guide/operations/from-list) card reads text files only. You may see:
+Import… on a [From List](/user-guide/operations/from-list) card reads text files only. You may see:
 
 - `This file is not text ReEntry Pro can read. Save it from your spreadsheet as CSV UTF-8 or as tab-separated text.` — the file is a spreadsheet document (such as `.numbers` or `.xlsx`) or another non-text file.
 - `This file is too large for a list. A list can be up to 20 MB.`
 
-1. In Numbers, choose File › Export To › CSV…. In Excel, choose File › Save As… and pick **CSV UTF-8**.
+1. In Numbers, choose File › Export To › CSV…. In Excel, choose File › Save As… and pick CSV UTF-8.
 2. Import the `.csv` file. Tab-separated `.tsv` and plain `.txt` files work too.
-3. Or copy the cells in your spreadsheet and paste them straight into the card's **Names** field.
+3. Or copy the cells in your spreadsheet and paste them straight into the card's Names field.
 
 ## From List's status line is orange
 
-The status line under **Names** turns orange when part of the list cannot be used. Each part names the cause:
+The status line under Names turns orange when part of the list cannot be used. Each part names the cause:
 
 | Status says | What it means | What to do |
 |-------------|---------------|------------|
-| **N lines cannot be used** | A Pairs line has no old name or no separator, or an exported line has no ID | Fix those lines, or set **List** to the type you meant |
-| **N repeated (the first is used)** | The same old name (or ID) appears more than once | Remove the extra lines; only the first is used |
-| **N don't match their rows' current name** | Those rows were renamed after the export, or the **Current Name** column was edited | Edit only **New Name**; export again if the rows have changed since |
-| `An exported list needs its header row: ID, Current Name, New Name.` | **List** is set to Exported Current Names, but the header row is missing | Keep the first row of the exported file, or set **List** to Automatic |
+| N lines cannot be used | A Pairs line has no old name or no separator, or an exported line has no ID | Fix those lines, or set List to the type you meant |
+| N repeated (the first is used) | The same old name (or ID) appears more than once | Remove the extra lines; only the first is used |
+| N don't match their rows' current name | Those rows were renamed after the export, or the Current Name column was edited | Edit only New Name; export again if the rows have changed since |
+| `An exported list needs its header row: ID, Current Name, New Name.` | List is set to Exported Current Names, but the header row is missing | Keep the first row of the exported file, or set List to Automatic |
 
 !!! info "Info"
-    If a list is read as the wrong type — for example one name per line containing commas is read as Pairs — choose the type yourself in the **List** menu instead of Automatic.
+    If a list is read as the wrong type — for example one name per line containing commas is read as Pairs — choose the type yourself in the List menu instead of Automatic.
 
 ## My spreadsheet changed the names
 
-Spreadsheet apps sometimes change what you type in **New Name**. They can drop leading zeros (`007` becomes `7`), turn values such as `1-2` into dates, show long numbers in scientific notation, or remove spaces at either end. **ReEntry Pro** imports exactly what the file contains, so a changed value becomes the new name.
+Spreadsheet apps sometimes change what you type in New Name. They can drop leading zeros (`007` becomes `7`), turn values such as `1-2` into dates, show long numbers in scientific notation, or remove spaces at either end. **ReEntry Pro** imports exactly what the file contains, so a changed value becomes the new name.
 
-1. Before typing, select the **New Name** column and set its format to **Text**.
+1. Before typing, select the New Name column and set its format to Text.
 2. Check a few names in the exported CSV with TextEdit before importing.
 3. Compare the New Name preview in **ReEntry Pro** before you Apply — nothing is written until you Apply and Save.
 
@@ -324,7 +324,7 @@ Press ++cmd+0++ and clear Search to export every row, or choose a kind first to 
 
 A card leaves a row alone when:
 
-- The card is **off**
+- The card is off
 - [Applies to](/user-guide/operations/#applies-to) excludes that kind
 - [Only when](/user-guide/operations/#only-when) does not match the row (tested on Current Name, before the stack runs)
 - The row is not selected, or is hidden by the kind filter or Search
@@ -338,45 +338,45 @@ They share short codes, but they are not interchangeable.
 
 | Symptom | Likely cause |
 |---------|----------------|
-| Other rows vanished from the list | You typed the code in **Search**, not Only when |
+| Other rows vanished from the list | You typed the code in Search, not Only when |
 | Other cards also stopped renaming those rows | Search hides them from the whole stack |
-| One card skipped rows but the list still shows them | That card’s **Only when** did not match (or Applies to excluded the kind) |
-| A saved operation “forgot” the filter | Search is never saved; put the filter in **Only when** on the card |
+| One card skipped rows but the list still shows them | That card’s Only when did not match (or Applies to excluded the kind) |
+| A saved operation “forgot” the filter | Search is never saved; put the filter in Only when on the card |
 
-Remember: Only when is tested on the **Current Name** before the stack runs — not on the New Name preview. A Find & Replace that changes `TEMP` to `FINAL` does not make a later Only when `nm:FINAL` match that row in the same Apply.
+Remember: Only when is tested on the Current Name before the stack runs — not on the New Name preview. A Find & Replace that changes `TEMP` to `FINAL` does not make a later Only when `nm:FINAL` match that row in the same Apply.
 
 See also [Operations › Only when](/user-guide/operations/#only-when) and [FAQ › Search vs Only when](/faq/#what-is-the-difference-between-search-and-only-when).
 
 ## Only when matched the wrong rows / no rows
 
 1. Confirm the query uses the same short codes as [Search](/user-guide/search) (`mk:todo`, `sc:*`, `nm:temp|tmp`, and so on).
-2. Remember Only when sees the name **before** earlier cards run — write the condition against Current Name.
+2. Remember Only when sees the name before earlier cards run — write the condition against Current Name.
 3. Empty Only when means every row the card already reaches (after Applies to, selection, and Search).
 4. Press the `i` button beside Only when for the in-app cheat sheet.
 
 ## Applies to left clips alone (or markers alone)
 
-Applies to only narrows kinds for **that card**. If you ticked Marker Names, clips pass through unchanged. Marker Type has no Applies to — use Only when (`mk:chapter`) or Search / the kind filter instead.
+Applies to only narrows kinds for that card. If you ticked Marker Names, clips pass through unchanged. Marker Type has no Applies to — use Only when (`mk:chapter`) or Search / the kind filter instead.
 
 Number Sequence and From List (In Order) number or list only the rows they apply to, so a narrow Applies to also changes how many numbers are consumed.
 
 ## Number Sequence skipped numbers or restarted oddly
 
-1. Check **Applies to** and **Only when** — skipped kinds and non-matching rows do not consume a number.
+1. Check Applies to and Only when — skipped kinds and non-matching rows do not consume a number.
 2. Check Search and the kind filter — hidden rows are not numbered.
-3. Look for grey notes such as **No Project** under New Name. A row whose **Base name** tag has no value keeps its name but still takes its place in the count, which leaves a gap. Set **Only when** to that tag's code with `*` (for example `pj:*`) so only rows with a value are counted.
-4. With **Restart for each project** on, each project starts again from **Starting number**.
+3. Look for grey notes such as No Project under New Name. A row whose Base name tag has no value keeps its name but still takes its place in the count, which leaves a gap. Set Only when to that tag's code with `*` (for example `pj:*`) so only rows with a value are counted.
+4. With Restart for each project on, each project starts again from Starting number.
 5. File Order vs Timeline Order changes which row gets which number when play order differs from list order.
 
 See also [Number Sequence](/user-guide/operations/number-sequence).
 
 ## I put mk:chapter in Search but other cards still need those rows
 
-Search hides non-matching rows from **every** card. Clear Search (or widen it), then put `mk:chapter` in **Only when** on the card that should be chapter-only. Leave Only when empty on cards that should still touch every selected row.
+Search hides non-matching rows from every card. Clear Search (or widen it), then put `mk:chapter` in Only when on the card that should be chapter-only. Leave Only when empty on cards that should still touch every selected row.
 
 ## Only when used New Name from a card above
 
-It does not. Only when always tests the **Current Name** (and the row’s other fields) as they are before the stack runs. If Find & Replace turns `TEMP` into `FINAL`, a later Only when `nm:FINAL` still fails for that row in the same Apply. Put the condition on the original text, or Apply first, then run a second stack against the new Current Names.
+It does not. Only when always tests the Current Name (and the row’s other fields) as they are before the stack runs. If Find & Replace turns `TEMP` into `FINAL`, a later Only when `nm:FINAL` still fails for that row in the same Apply. Put the condition on the original text, or Apply first, then run a second stack against the new Current Names.
 
 ## Empty Metadata / hidden markers never appear for Only when
 
@@ -384,13 +384,13 @@ It does not. Only when always tests the **Current Name** (and the row’s other 
 
 ## Saved operation ignored my Search filter
 
-Search is never stored with a saved operation. Put lasting filters in each card’s **Only when** (and **Applies to**), then Save the stack again.
+Search is never stored with a saved operation. Put lasting filters in each card’s Only when (and Applies to), then Save the stack again.
 
 ## Undo does not undo what I expected
 
 Outside a text field, ++cmd+z++ / ++shift+cmd+z++ undo and redo Apply batches (up to 100 each).
 
-While a text field is focused (search, an operation field, Settings, Save Operation), those shortcuts undo and redo **typing** only — they never fall back to a rename.
+While a text field is focused (search, an operation field, Settings, Save Operation), those shortcuts undo and redo typing only — they never fall back to a rename.
 
 See also [Keyboard Shortcuts › Edit](/user-guide/keyboard-shortcuts/#edit).
 
@@ -398,14 +398,14 @@ See also [Keyboard Shortcuts › Edit](/user-guide/keyboard-shortcuts/#edit).
 
 A short code keeps reading until the next code, so words after it become part of its value. `kd:reel A001` looks for a kind called “reel A001” and finds nothing.
 
-- Put free words **before** codes: `A001 kd:reel`.
+- Put free words before codes: `A001 kd:reel`.
 - Or quote the code's value: `kd:"reel" A001`.
 
-See also [Search › Multi-word values](/user-guide/search/#multi-word-values).
+See also [Search › Words before codes](/user-guide/search/#words-before-codes).
 
 ## OR (|) or has-a-value (*) is not working
 
-- `|` works **inside** one code or word: `kd:reel|scene`. Two separate codes must both match, so `kd:reel kd:scene` finds nothing.
+- `|` works inside one code or word: `kd:reel|scene`. Two separate codes must both match, so `kd:reel kd:scene` finds nothing.
 - `*` means “has any value” only as a code's whole value: `sc:*`. On its own, `*` searches for a literal asterisk.
 - Inside quotes, `|` and `*` are ordinary characters: `nm:"A|B"` looks for the text `A|B`.
 
@@ -413,8 +413,8 @@ See also [Search › Multi-word values](/user-guide/search/#multi-word-values).
 
 Some rows have no field to fill, and some values cannot be changed:
 
-- A **multicam** clip has no Notes field, and files older than Final Cut XML **1.2** offer Notes only.
-- **Camera Name** is listed on the media file, not on each clip.
+- A multicam clip has no Notes field, and files older than Final Cut XML 1.2 offer Notes only.
+- Camera Name is listed on the media file, not on each clip.
 - An existing value **ReEntry Pro** cannot locate safely in the file is locked with `This value could not be matched to the file` and is never changed.
 - A value cannot be cleared to empty — rename it to something else instead.
 
@@ -424,22 +424,22 @@ Type `st:empty` in Search to list empty fields that can be filled. See also [Mai
 
 **ReEntry Pro** never changes your Final Cut Pro library. New names reach Final Cut Pro only when you import the renamed copy.
 
-1. Confirm you pressed **Apply** — the New Name preview alone is not written anywhere.
-2. **Save** the XML and import that saved file in Final Cut Pro (File › Import › XML…), or use **Send to Final Cut Pro**.
-3. Check you imported the new file (its suggested name ends in **-ReEntry Pro**), not the original export.
-4. If Save or Send asked **Apply the Preview Too?** and you chose **Save Applied Only** or **Send Applied Only**, the later preview was not included.
+1. Confirm you pressed Apply — the New Name preview alone is not written anywhere.
+2. Save the XML and import that saved file in Final Cut Pro (File › Import › XML…), or use Send to Final Cut Pro.
+3. Check you imported the new file (its suggested name ends in -ReEntry Pro), not the original export.
+4. If Save or Send asked Apply the Preview Too? and you chose Save Applied Only or Send Applied Only, the later preview was not included.
 
 ## Match case is greyed out
 
-**Match case** on [Find & Replace](/user-guide/operations/find-replace) works only while **Case sensitive** is off. With Case sensitive on, only text in exactly the same letter case is found, so there is no other case to copy. Turn **Case sensitive** off to use Match case.
+Match case on [Find & Replace](/user-guide/operations/find-replace) works only while Case sensitive is off. With Case sensitive on, only text in exactly the same letter case is found, so there is no other case to copy. Turn Case sensitive off to use Match case.
 
 ## Option-Return does not add a new line
 
-Only **captions** can have several lines. When you rename any other row by hand, the name stays on one line and ++option+return++ does nothing. Line breaks pasted into those rows become spaces.
+Only captions can have several lines. When you rename any other row by hand, the name stays on one line and ++option+return++ does nothing. Line breaks pasted into those rows become spaces.
 
 ## A regular expression matched at every line
 
-In a caption or note with several lines, `^` and `$` match at the start and end of **each line**, as in a text editor. To match the very start or end of the whole text, use `\A` and `\z` instead. `\s` also matches line breaks, so `\s+` can join a caption's lines — use ` {2,}` to tidy runs of spaces.
+In a caption or note with several lines, `^` and `$` match at the start and end of each line, as in a text editor. To match the very start or end of the whole text, use `\A` and `\z` instead. `\s` also matches line breaks, so `\s+` can join a caption's lines — use ` {2,}` to tidy runs of spaces.
 
 ## Save or Send failed with a disk error
 

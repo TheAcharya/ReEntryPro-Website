@@ -9,137 +9,262 @@ icon: octicons/compose-24
 Find & Replace
 ///
 
-Find a piece of text in the current name and replace it. The replacement field accepts plain text, [Metadata Tags](/user-guide/metadata-tags), or both.
+Find a piece of text in the name and replace it with something else. The text you find is matched literally, and the replacement can mix typed text with [Metadata Tags](/user-guide/metadata-tags).
+
+<hr>
 
 ## Parameters
 
-| Field | What it does |
-|-------|----------------|
-| **Find** | The text to look for |
-| **Replace** | What to put instead — text and optional [Metadata Tags](/user-guide/metadata-tags) |
-| **Occurrence** | First, Last, or All <span class="md-badge">Default</span> |
-| **Case sensitive** | Off <span class="md-badge">Default</span>. When on, `Take` will not match `take` |
-| **Match case** | Off <span class="md-badge">Default</span>. When on, each match keeps its letter case in the replacement — `Cat` → `Dog`, `CAT` → `DOG`. Dimmed while Case sensitive is on |
+### Find
 
-## How it runs in the stack
+The text to look for in the name. It is matched exactly as typed: a full stop is a full stop, and brackets are brackets. If the text is not in the name, the card leaves the row as it is.
 
-Find & Replace sees the name produced by the cards above it. `Name` inside the replacement is that same in-progress name — useful when you want to wrap or reshape what you just found.
+!!! info "Info"
+    Find & Replace is not a pattern. For wildcards, captures, or "any number", use [Regular Expression](/user-guide/operations/regular-expression).
 
-!!! guide "[Using Find & Replace](/in-action/using-find-replace.md/)"
+### Replace
+
+What to put in place of each match. Type text, insert [Metadata Tags](/user-guide/metadata-tags) with the + button, or both. Leave it empty to delete the matched text.
+
+!!! info "Info"
+    A tag in Replace only matters when Find is in the name. If a tag has no value for a row (for example No Project), the row keeps its name and a grey note says why. See [Missing tags](/user-guide/metadata-tags/#missing-tags).
+
+### Occurrence
+
+Which matches are replaced.
+
+| Option | Replaces |
+|--------|----------|
+| First | The first match, reading from the left |
+| Last | The last match |
+| All | Every match <span class="md-badge">Default</span> |
+
+### Case sensitive
+
+Off <span class="md-badge">Default</span>. When off, `take` also finds `Take` and `TAKE`. When on, only the exact letter case matches.
+
+### Match case
+
+Off <span class="md-badge">Default</span>. When on, each replacement copies the letter case of the text it replaces: replacing `cat` with `dog` turns `Cat` into `Dog` and `CAT` into `DOG`.
+
+!!! info "Info"
+    Match case only works while Case sensitive is off, because only then can one search find several letter cases. While Case sensitive is on, Match case is dimmed and the replacement is used exactly as typed.
+
+### Applies to
+
+Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See [Applies to](/user-guide/operations/#applies-to).
+
+### Only when
+
+A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See [Only when](/user-guide/operations/#only-when).
 
 <hr>
 
 ## Examples
 
-### Simple swap
+### Basic
 
-Suppose the Current Name is `Scene12_Wide_TEMP`. Set **Find** to `TEMP`, **Replace** to `FINAL`, and leave **Occurrence** on All. The New Name becomes `Scene12_Wide_FINAL`.
+#### Swap one word
+
+Find `TEMP` · Replace `FINAL`
+
+| Current Name | New Name |
+|--------------|----------|
+| `Scene12_Wide_TEMP` | `Scene12_Wide_FINAL` |
+
+Every match is replaced, because Occurrence is All.
+
+#### Delete text
+
+Find `Testing` · Replace empty
+
+| Current Name | New Name |
+|--------------|----------|
+| `Testing001` | `001` |
+
+An empty Replace removes what Find matched.
+
+#### Punctuation is literal
+
+Find `.` · Replace `-`
+
+| Current Name | New Name |
+|--------------|----------|
+| `a.b.c` | `a-b-c` |
+
+The full stop is matched as a full stop, not as "any character".
+
+### Occurrence
+
+#### First match only
+
+Find `take` · Replace `Take` · Occurrence First
+
+| Current Name | New Name |
+|--------------|----------|
+| `take_take_take` | `Take_take_take` |
+
+Only the leftmost match changes.
+
+#### Last match only
+
+Find `A` · Replace `X` · Occurrence Last
+
+| Current Name | New Name |
+|--------------|----------|
+| `A_B_A` | `A_B_X` |
+
+Only the rightmost match changes. This is handy for a trailing take number.
+
+### Letter case
+
+#### Case sensitive
+
+Find `a` · Replace `b` · Case sensitive on
+
+| Current Name | New Name |
+|--------------|----------|
+| `AAA` | `AAA` |
+
+With Case sensitive on, lower-case `a` does not find upper-case `A`, so nothing changes.
+
+#### Match case
+
+Find `cat` · Replace `dog` · Match case on
+
+| Current Name | New Name |
+|--------------|----------|
+| `Cat and CAT and cat` | `Dog and DOG and dog` |
+
+Each match keeps its own letter case.
+
+#### Match case with Case sensitive on
+
+Find `cat` · Replace `dog` · Case sensitive on (Match case is dimmed)
+
+| Current Name | New Name |
+|--------------|----------|
+| `Cat cat` | `Cat dog` |
+
+Only the exact `cat` is found, and the replacement is used as typed.
+
+### Tags
+
+Tags come from the + button; each one is explained in [Metadata Tags](/user-guide/metadata-tags).
+
+#### Replace with the clip's name
+
+Find `TEMP` · Replace the `Clip Name` tag
+
+| Current Name | Clip Name | New Name |
+|--------------|-----------|----------|
+| `TEMP` | `A001_C002` | `A001_C002` |
+
+Each row uses its own clip's name.
+
+### Edge cases
+
+#### No match
+
+Find `Sky` · Replace `Sea`
+
+| Current Name | New Name |
+|--------------|----------|
+| `Testing` | `Testing` |
+
+Find is not in the name, so the row is left alone.
+
+#### Nothing left
+
+Find `abc` · Replace empty
+
+| Current Name | New Name |
+|--------------|----------|
+| `abc` | *(empty)* |
+
+The whole name was removed. A name cannot be empty, so the row shows the problem Name cannot be empty and is skipped on Apply.
 
 !!! info "Info"
-    **Occurrence** All is the default — every copy of the Find text is replaced. For a single edit in a long name, switch to First or Last instead of stacking multiple cards.
+    To cut a name at a delimiter rather than delete words, [Trim](/user-guide/operations/trim) Crop is often simpler.
 
-### First match only
+### In the stack
 
-Suppose the Current Name is `take_take_take`. Set **Find** to `take`, **Replace** to `Take`, **Occurrence** to First, and leave **Case sensitive** off. Only the first match changes, so the New Name is `Take_take_take`.
+#### After other cards
 
-!!! info "Info"
-    First/Last run in left-to-right order — First hits the earliest match; Last hits the rightmost. Use Last for trailing take numbers (`Wide_T1_T2` → change only the final `_T2`).
-
-### Last match only
-
-Suppose the Current Name is `A_B_A`. Set **Find** to `A`, **Replace** to `X`, and **Occurrence** to Last. Only the last `A` changes, so the New Name is `A_B_X`.
-
-### Case sensitive leaves other case alone
-
-Suppose the Current Name is `AAA`. Set **Find** to `a`, **Replace** to `b`, **Occurrence** to All, and turn **Case sensitive** on. Nothing matches, so the New Name stays `AAA`.
+Cards run from top to bottom, and Find & Replace sees the name the cards above it left. To rebuild the whole name around that result, put [Rename To](/user-guide/operations/rename-to) below this card and use its `Name` tag.
 
 !!! info "Info"
-    With **Case sensitive** on, **Match case** is dimmed — replacements use **Replace** text as typed. Leave Case sensitive off when you want Find to match `cat`, `Cat`, and `CAT` in one pass.
+    `Name` in Replace is the in-progress name from the cards above, not the name in the file.
 
-### Delete a prefix by leaving Replace empty
+### With Applies to and Only when
 
-Suppose the Current Name is `Testing001`. Set **Find** to `Testing`, clear **Replace** so it is empty, and leave **Occurrence** on All. The matched text is removed, so the New Name is `001`.
+#### Captions only
 
-!!! info "Info"
-    An empty **Replace** deletes matched text. If every match is removed and nothing remains, the New Name is empty and the row shows as a problem until you fix the card or skip the row. For “cut at delimiter”, [Trim](/user-guide/operations/trim) **Crop** can be simpler.
+Applies to Captions · Find `TEMP` · Replace `FINAL`
 
-### Literal punctuation
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Caption | `Hello_TEMP` | `Hello_FINAL` |
+| Marker | `TEMP_fix` | `TEMP_fix` |
 
-Find & Replace matches literal text — it is not a regular expression. Suppose the Current Name is `a.b.c`. Set **Find** to `.` (a full stop) and **Replace** to `-`, with **Occurrence** All. Every full stop is swapped, so the New Name is `a-b-c`.
+Markers are outside Applies to, so they keep their names. On a caption with several lines, the match can be on any line.
 
-!!! info "Info"
-    Find & Replace is literal text, not a pattern. A dot always means a full stop; for captures and `$1`, use [Regular Expression](/user-guide/operations/regular-expression).
+#### Chapter markers in one project
 
-### Replacement with a tag
+Only when `mk:chapter pj:Scene 13` · Find `Draft` · Replace `Final`
 
-Suppose the Current Name is `TEMP` and that row’s Clip Name is `A001_C002`. Set **Find** to `TEMP` and insert the `Clip Name` Metadata Tag into **Replace**. The New Name becomes `A001_C002`.
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Chapter marker in Scene 13 | `Draft – intro` | `Final – intro` |
+| To Do marker in Scene 13 | `Draft – fix` | `Draft – fix` |
 
-!!! info "Info"
-    Tags in **Replace** resolve when Find matches. If Find is not in the name, the row is unchanged and a missing tag in **Replace** does not matter — see [Metadata Tags](/user-guide/metadata-tags/#missing-tags).
+Codes separated by a space must all match.
 
-### Match case
+#### Names that look like temps
 
-Suppose the Current Name is `Cat and CAT and cat`. Set **Find** to `cat`, **Replace** to `dog`, **Occurrence** to All, leave **Case sensitive** off, and turn **Match case** on. Each match keeps the letter case of what it replaced, so the New Name is `Dog and DOG and dog`.
+Only when `nm:temp|tmp` · Find `temp` · Replace `final` · Match case on
 
-Match case only runs while Case sensitive is off. If you turn **Case sensitive** on instead, a name such as `Cat cat` becomes `Cat dog`, and Match case stays dimmed.
+| Current Name | New Name |
+|--------------|----------|
+| `Wide_TEMP` | `Wide_FINAL` |
+| `Broll_temp_01` | `Broll_final_01` |
+| `Wide_FINAL` | `Wide_FINAL` |
 
-!!! info "Info"
-    **Match case** copies the letter case of each match into the replacement text (`Cat` → `Dog`, not `DOG`). It applies per match when **Occurrence** is All.
+`|` means either. Without Match case, `Wide_TEMP` would become `Wide_final`.
 
-### No match
+#### Clips that have a scene
 
-Suppose the Current Name is `Testing`. Set **Find** to `Sky` and **Replace** to `Sea`. Find text is not in the name, so the card leaves the row alone and the New Name stays `Testing`.
+Applies to Clips · Only when `sc:*` · Find `_` · Replace `-`
 
-!!! info "Info"
-    If Find text is not in the name, the card does nothing for that row. Missing tags in **Replace** only matter when Find would have matched — see [Metadata Tags](/user-guide/metadata-tags/#missing-tags).
+| Row | Scene | Current Name | New Name |
+|-----|-------|--------------|----------|
+| Clip | `13A` | `A001_C003` | `A001-C003` |
+| Clip | *(none)* | `A001_C002` | `A001_C002` |
 
-### Wrap the current name
+`sc:*` means "has any Scene". Use `-sc:*` for clips without one.
 
-To wrap or reshape a name after other cards, put Find & Replace **above** them in the stack, or set **Replace** to the `Name` Metadata Tag after a Find that matches the whole name. For rebuilding the whole name from tags, [Rename To](/user-guide/operations/rename-to) is often clearer.
+#### The same name on different camera angles
 
-!!! info "Info"
-    The `Name` tag in **Replace** is the in-progress name from cards above this one — handy for wrapping after [Prefix](/user-guide/operations/prefix) or [Change Case](/user-guide/operations/change-case). Put this card **below** cards whose output you want in Find/Replace.
+Applies to Clips · Only when `ev:Day 03 an:A` · Find `Wide` · Replace `Wide_CamA`
 
-### Applies to: captions only
+| Row | Camera Angle | Current Name | New Name |
+|-----|--------------|--------------|----------|
+| Clip in Day 03 | `A` | `Wide` | `Wide_CamA` |
+| Clip in Day 03 | `B` | `Wide` | `Wide` |
 
-Suppose several caption rows are named `Hello_TEMP` and marker rows are named `TEMP_fix`. Tick **Captions** under **Applies to**, set **Find** to `TEMP`, **Replace** to `FINAL`, and leave **Occurrence** on All. Caption New Names become `Hello_FINAL`; marker names stay `TEMP_fix` because the card does not apply to them.
+Only when tells apart rows that share a name, using their Info fields.
 
-!!! info "Info"
-    [Applies to](/user-guide/operations/#applies-to) limits which **kinds** of row see the card. On a caption with several lines, Find & Replace works on the whole text, so it finds a match on any line.
+#### Clips whose Notes mention a pickup
 
-### Only when: chapter markers in one scene
+Only when `nt:pickup` · Find `Cue` · Replace `Pickup cue` · Occurrence First
 
-Suppose marker rows include `Cloud – intro` (Chapter) and `Cloud – fix` (To Do) in project `Scene 13`. Leave **Applies to** on All Items, set **Only when** to `mk:chapter pj:Scene 13`, set **Find** to `Cloud`, **Replace** to `Sky`, and leave **Occurrence** on All. Only Chapter markers in that project are renamed (for example `Sky – intro`). The To Do marker and rows in other projects pass through unchanged.
+| Row | Clip's Notes | Current Name | New Name |
+|-----|--------------|--------------|----------|
+| Marker | `pickup on Tuesday` | `Cue` | `Pickup cue` |
+| Marker | *(none)* | `Cue` | `Cue` |
 
-!!! info "Info"
-    [Only when](/user-guide/operations/#only-when) filters rows before the card runs; combine codes with spaces (`mk:chapter pj:Scene 13`). Same idea in [Search](/user-guide/search) to narrow the list — saved operations keep **Only when** but not Search.
+`nt:` reads the clip's Notes from Final Cut Pro's Info inspector, not a marker's note. A marker answers with the Notes of the clip it sits on.
 
-### Only when: names that look like temps
-
-Suppose clip and marker rows mix `Wide_TEMP`, `Wide_FINAL`, and `Broll_temp_01`. Set **Only when** to `nm:temp|tmp`, **Find** to `temp`, **Replace** to `final`, leave **Case sensitive** off, turn **Match case** on, and set **Occurrence** to All. Rows that match the temp name query are updated, each in its own letter case (`Wide_TEMP` → `Wide_FINAL`, `Broll_temp_01` → `Broll_final_01`). Without Match case, both would get `final` as typed (`Wide_final`). `Wide_FINAL` does not match **Only when**, so this card never runs on it.
-
-!!! info "Info"
-    `nm:temp|tmp` matches Current Names containing `temp` or `tmp` (pipe = OR), in any letter case. Keep **Case sensitive** off so **Find** also matches `TEMP` and `temp` inside the name.
-
-### Applies to clips with Only when: has a scene
-
-Suppose browser clips include `A001_C002_NoScene` and `A001_C003_13A`, and marker rows sit on those clips. Tick **Clips** under **Applies to**, set **Only when** to `sc:*`, set **Find** to `_`, **Replace** to `-`, and set **Occurrence** to All. Only clip rows with a Scene value are touched; clips with an empty Scene pass through. Marker names are never edited by this card.
-
-!!! info "Info"
-    `sc:*` means “has any Scene value”. For empty Scene rows use `-sc:*` on **Only when** instead of **Applies to** alone.
-
-### Only when: camera angle and event
-
-Suppose clips in event `Day 03` include `Wide` on Camera Angle `A` and `Wide` on Camera Angle `B`. Tick **Clips** under **Applies to**, set **Only when** to `ev:Day 03 an:A`, set **Find** to `Wide`, **Replace** to `Wide_CamA`, and leave **Occurrence** on All. Only matching clips in that event and angle are renamed; the same Current Name on angle `B` or in another event is unchanged.
-
-!!! info "Info"
-    When the same Current Name appears on many rows, **Only when** is how you target metadata (`ev:`, `an:`, `tk:`) without renaming everything called `Wide`.
-
-### Only when: Info Notes containing pickup
-
-Suppose marker and Metadata rows share Current Names such as `Cue`, but only some have Info Notes text that includes `pickup`. Leave **Applies to** on All Items, set **Only when** to `nt:pickup`, set **Find** to `Cue`, **Replace** to `Pickup cue`, and leave **Occurrence** on First. Only rows whose Notes match the query are renamed; identical names without that Notes text pass through.
-
-!!! info "Info"
-    `nt:` searches the clip's **Info Notes** (from Final Cut Pro's Info inspector), not marker notes and not the name. A marker or Metadata row answers with the Notes of the clip it belongs to. Two rows named `Cue` can behave differently when their clips' Notes differ — **Only when** cannot be replaced by the same Find text alone.
+!!! guide "[Using Find & Replace](/in-action/using-find-replace/)"
 
 !!! guide "[Operations](/user-guide/operations)"

@@ -9,196 +9,286 @@ icon: octicons/file-code-24
 From List
 ///
 
-Rename rows from a list you type, paste, or **Import…** — one name per line, old → new pairs, or a CSV from [Export Current Names](/user-guide/main-window/#export-current-names).
+Rename rows from a list of names you type, paste, or import: one new name per line, old and new names in pairs, or a spreadsheet made with [Export Current Names](/user-guide/main-window/#export-current-names).
 
-Values are always **literal**. They are never [Metadata Tags](/user-guide/metadata-tags), and they are kept exactly (only spaces around an arrow are dropped).
+<hr>
 
-## List
+## Parameters
+
+### List
+
+How the names are read.
 
 ![](/assets/rp-operations-10-1.png)
 /// caption
 List
 ///
 
-How the names are read:
+| Option | Reads |
+|--------|-------|
+| [Automatic](#automatic) | Whichever of the three below the text looks like <span class="md-badge">Default</span> |
+| [In Order](#in-order) | One new name per line, given to the rows in order |
+| [Pairs (Old → New)](#pairs-old-new) | An old name and a new name on each line |
+| [Exported Current Names](#exported-current-names) | A spreadsheet from File › Export Current Names… |
 
-| Option | Meaning |
-|--------|---------|
-| **Automatic** | Chooses from the text <span class="md-badge">Default</span> |
-| **In Order** | One new name per line, in File or Timeline Order |
-| **Pairs (Old → New)** | Old name and new name on each line |
-| **Exported Current Names** | CSV from File › Export Current Names… |
+#### Automatic
 
-### Automatic
+Reads a list with an ID and a New Name column as Exported Current Names, two columns as Pairs, and one column as In Order. The status line says which it chose.
 
-Chooses from the text: a header with ID and New Name is an exported list; two columns are pairs; one column is in order.
+#### In Order
 
-### In Order
+One new name per line. The first line goes to the first row this card counts, the second line to the second row, and so on, in File or Timeline Order. A row past the end of the list keeps its name, with the note No list entry; extra lines are ignored.
 
-One new name per line, given to the rows this card counts (after [Applies to](/user-guide/operations/#applies-to) and [Only when](/user-guide/operations/#only-when)), in File or Timeline Order. A row past the end of the list keeps its name with the note **No list entry**.
+#### Pairs (Old → New)
 
-### Pairs (Old → New)
+Each line is an old name and a new name, separated by a comma, a semicolon, a tab, `→`, or `->`. Every row whose whole name, as the cards above left it, equals an old name gets the new name. If an old name appears twice, the first line wins.
 
-Each line is an old name and a new name, separated by a comma, semicolon, tab, or `→` / `->`. Every row whose name — as the cards above left it — matches an old name gets the new one. The first of a repeated old name wins.
+#### Exported Current Names
 
-### Exported Current Names
+The CSV from File › Export Current Names…, edited in a spreadsheet. Each line is matched to its exact row by its ID, its Current Name, and its document. A row renamed since the export, or a list made from another file, is left unchanged.
 
-Use the CSV from File › Export Current Names…. Each line is matched to the exact row by its **ID** and its **current name** (and document). A row renamed since the export, or a list from another file, is left unchanged.
+!!! warning "Warning"
+    In the spreadsheet, edit only the New Name column. Changing the ID or Current Name stops a line from matching its row.
 
-!!! info "Info"
-    Edit only the **New Name** column in the spreadsheet. Changing Current Name or ID breaks the match.
+### Names
 
-## Parameters
+The list itself. Type or paste it, or choose Import… to read a `.csv`, `.tsv`, or `.txt` file. Clear empties it.
 
-| Field | What it does |
-|-------|----------------|
-| **Names** | The names — typed, pasted, or read in with **Import…** from a `.csv`, `.tsv`, or `.txt` file. **Clear** empties it |
-| **Order** | [File Order](/user-guide/operations/number-sequence/#file-order-vs-timeline-order) <span class="md-badge">Default</span> or Timeline Order — In Order only |
-| **Restart for each project** | Off <span class="md-badge">Default</span>. In Order only — count each project on its own, like Number Sequence |
-| **Case sensitive** | Off <span class="md-badge">Default</span>. Pairs only — when on, old names must match letter case |
+Under the list, a status line says how it was read and how many rows it renames now. It turns orange when some lines cannot be used, repeat an earlier old name, or no longer match their row's current name.
 
 !!! info "Info"
-    List values are always literal — never [Metadata Tags](/user-guide/metadata-tags). For tag-driven patterns use [Rename To](/user-guide/operations/rename-to) or [Number Sequence](/user-guide/operations/number-sequence) instead.
+    Names are used exactly as written. They are never [Metadata Tags](/user-guide/metadata-tags): `[Scene]` in a list is the text `[Scene]`. Spaces around an arrow are dropped. A blank new name leaves its row alone.
 
-A status line under the names says what was read and how many rows it renames now. It turns orange when some lines cannot be used, repeat an earlier old name, or no longer match their row's current name.
+!!! info "Info"
+    A caption with several text blocks needs a new name with one line per block. In the list, put that name in double quotes so its line breaks stay inside it. See [Captions](/user-guide/main-window/#captions).
 
-## When to use it
+### Order
 
-- Paste a shot list of new names in order.
-- Map `TEMP` → `FINAL` style pairs across many rows.
-- Export Current Names, edit New Name in Numbers or Excel, then Import for a precise round trip.
+Shown for In Order. The order the rows take the lines in: File Order <span class="md-badge">Default</span>, as they are listed, or Timeline Order, as they play. Rows that never play on a timeline follow, in list order. See [Number Sequence › Order](/user-guide/operations/number-sequence/#order).
 
-!!! guide "[Using From List](/in-action/using-from-list.md/)"
+### Restart for each project
+
+Shown for In Order. Off <span class="md-badge">Default</span>. When on, each project starts again from the first line of the list. Rows outside a project are counted once per document.
+
+### Case sensitive
+
+Shown for Pairs. Off <span class="md-badge">Default</span>. When off, `room tone` also matches `Room tone`. When on, old names must match letter case exactly.
+
+### Applies to
+
+Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See [Applies to](/user-guide/operations/#applies-to).
+
+### Only when
+
+A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See [Only when](/user-guide/operations/#only-when).
+
+!!! info "Info"
+    With In Order, only the rows this card changes take a line: selected, visible, inside Applies to, and matching Only when. A row left out does not use up a line.
 
 <hr>
 
 ## Examples
 
-### In order
+### In Order
 
-Suppose three visible selected rows are named `Wide`, `Close`, and `Insert`. Set **List** to In Order and paste a list with one name per line: `A`, then `B`, then `C`. The New Names become `A`, `B`, and `C` in that order.
+#### One name per line
 
-!!! info "Info"
-    In Order assigns lines to rows this card **counts** — after [Applies to](/user-guide/operations/#applies-to) and [Only when](/user-guide/operations/#only-when) — in [File Order](/user-guide/operations/number-sequence/#file-order-vs-timeline-order) or Timeline Order.
+List In Order · Names `A`, `B`, `C` (one per line)
 
-### Short list
+| Current Name | New Name |
+|--------------|----------|
+| `Wide` | `A` |
+| `Close` | `B` |
+| `Insert` | `C` |
 
-Suppose five markers are included in File Order, but the In Order list has only two lines: `A` and `B`. The first two rows become `A` and `B`. The remaining three keep their Current Names and show the note **No list entry**. Extra lines beyond the row count are ignored.
+#### A short list
 
-!!! info "Info"
-    **No list entry** is not a problem row — it means the list ran out. Add lines or tighten selection; extra list lines past the row count are ignored.
+List In Order · Names `A`, `B`
 
-### Restart per project
+| Current Name | New Name |
+|--------------|----------|
+| `Marker 1` | `A` |
+| `Marker 2` | `B` |
+| `Marker 3` | `Marker 3` · No list entry |
 
-Suppose an In Order list is `A`, `B`, and `C`, and **Restart for each project** is on. Each project starts again at `A`. With Restart off, one continuous pass walks the list across projects. Switching **Order** between File and Timeline changes which row receives which line when play order differs from list order.
+The list ran out. No list entry is a note, not a problem.
 
-!!! info "Info"
-    **Restart for each project** behaves like [Number Sequence](/user-guide/operations/number-sequence) — each project gets the first list line again when Restart is on.
+#### Restart in each project
+
+List In Order · Names `A`, `B`, `C` · Restart for each project on
+
+| Project | Current Name | New Name |
+|---------|--------------|----------|
+| Scene_01 | `Wide` | `A` |
+| Scene_01 | `CU` | `B` |
+| Scene_02 | `Wide` | `A` |
+
+With it off, Scene_02's first row would take `C`.
 
 ### Pairs
 
-Suppose the Current Name is `Scene12_Wide_TEMP`. Set **List** to Pairs and add the line `Scene12_Wide_TEMP → Scene12_Wide_FINAL` (a comma, tab, or `->` works the same way). That row’s New Name becomes `Scene12_Wide_FINAL`.
+#### Rename one name
+
+List Pairs · Names `Scene12_Wide_TEMP → Scene12_Wide_FINAL`
+
+| Current Name | New Name |
+|--------------|----------|
+| `Scene12_Wide_TEMP` | `Scene12_Wide_FINAL` |
+
+A comma, tab, semicolon, or `->` works in place of `→`.
+
+#### Every row with that name
+
+List Pairs · Names `Room tone → RT`
+
+| Current Name | New Name |
+|--------------|----------|
+| `Room tone` | `RT` |
+| `Room tone` | `RT` |
+| `Footsteps` | `Footsteps` |
 
 !!! info "Info"
-    Automatic mode picks Pairs when the pasted text has two columns — commas, tabs, semicolons, and `→` / `->` all work as separators between old and new.
+    A pair matches the whole name, not part of it. To change `TEMP` inside `Scene_TEMP`, use [Find & Replace](/user-guide/operations/find-replace).
 
-Every row whose current name equals the old side is renamed. One pair line that maps `Sound FX` to `SFX` updates all four `Sound FX` rows at once.
+#### Letter case
 
-!!! info "Info"
-    Pairs match the **whole** in-stack name, not a substring — for `TEMP` inside `Scene_TEMP`, use [Find & Replace](/user-guide/operations/find-replace) or a pair whose old side is the full Current Name.
+List Pairs · Names `room tone → RT`
 
-### Pairs and letter case
+| Case sensitive | Current Name | New Name |
+|----------------|--------------|----------|
+| Off | `Room tone` | `RT` |
+| On | `Room tone` | `Room tone` |
 
-Suppose the Current Name is `Sound FX`. Add a pair line `sound fx → SFX` and leave **Case sensitive** off. The names match ignoring case, so the New Name is `SFX`. Turn **Case sensitive** on, and that pair no longer matches `Sound FX`.
+#### Names are literal
 
-!!! info "Info"
-    **Case sensitive** applies only to **Pairs** — it does not affect In Order or Exported Current Names modes.
+List Pairs · Names `Wide → [Scene] [Name]`
 
-### Literal list text
+| Current Name | New Name |
+|--------------|----------|
+| `Wide` | `[Scene] [Name]` |
 
-List values are never Metadata Tags. Suppose a pair renames `Penguin` to `[Scene] [Name]`. The New Name is exactly `[Scene] [Name]` — those brackets stay ordinary characters.
-
-!!! info "Info"
-    Brackets in the list are never tag chips — typed `[Scene]` does not pull the `Scene` Metadata Tag.
-
-### Pairs after another card
-
-Pairs always see the name left by the cards above. Put Find & Replace above From List: Find `Sound`, Replace `Noise`. Then add a pair `Noise FX → SFX`. Rows that are now `Noise FX` are renamed; the pair would not have matched the original `Sound FX` name.
-
-!!! info "Info"
-    Stack [Find & Replace](/user-guide/operations/find-replace) or [Trim](/user-guide/operations/trim) above From List when pairs should target normalised names, not opened Current Names.
+Brackets in a list are ordinary characters, never tags.
 
 ### Exported Current Names
 
-Choose File › Export Current Names…, open the CSV in a spreadsheet, and edit only the **New Name** column — for example turn three identical `Sound FX` rows into `Sound 1`, `Sound 2`, and `Sound 3`. Import that file on a From List card (Automatic or Exported Current Names). Each line matches by ID and current name. A row you renamed by hand since the export is left alone. A CSV from another document renames nothing.
+#### Round trip through a spreadsheet
 
-!!! info "Info"
-    Exported mode matches **ID** plus **Current Name** (the row's name now, including anything applied since the file was opened) plus document — edit only **New Name** in the sheet; changing ID or Current Name breaks the round trip.
+1. Choose File › Export Current Names… and open the CSV in Numbers or Excel.
+2. Edit only the New Name column.
+3. On a From List card, choose Import… and pick the file (List Automatic or Exported Current Names).
 
-### Applies to and Only when
+| ID | Current Name | New Name (edited) | Result |
+|----|--------------|-------------------|--------|
+| `1:204:marker` | `Room tone` | `Room tone 1` | `Room tone 1` |
+| `1:212:marker` | `Room tone` | `Room tone 2` | `Room tone 2` |
+| `1:219:marker` | `Room tone` | `Room tone 3` | `Room tone 3` |
 
-Suppose the list is `First` then `Second`, **Applies to** is Marker Names, and **Only when** is `nm:sound`. Only matching marker rows consume list lines, in order among themselves. Other kinds keep their Current Names.
+Rows with the same name get different new names, because each line is matched by its ID. A row renamed by hand since the export is left alone, and so is a list made from another document.
 
-!!! info "Info"
-    Filtered-out rows do not consume list positions — line 1 goes to the first row that matches **Applies to** and **Only when**, not the first visible row in the window.
+### Edge cases
 
-### In Order with Only when: chapter markers
+#### Empty list, or card off
 
-Suppose four markers are selected: two Chapter rows and two Standard rows. Set **List** to In Order, paste lines `CH-A`, `CH-B`, `STD-A`, and `STD-B`, set **Only when** to `mk:chapter`, and leave **Applies to** ticked for **Marker Names**. Only the two Chapter markers receive the first two lines (`CH-A`, `CH-B`) in File Order among themselves; Standard markers keep their Current Names and do not consume list entries.
+An empty list, or a card that is switched off, changes nothing and shows no notes.
 
-!!! info "Info"
-    Lines `STD-A` / `STD-B` in the list are unused here — only counted Chapter markers advance the line index.
+### In the stack
 
-### Pairs with Applies to: clips on one roll
+#### Pairs after Find & Replace
 
-Tick **Clips** under **Applies to**, set **Only when** to `cl:A001_C002`, set **List** to Pairs, and add a line `TEMP → FINAL`. Clips on that roll whose Current Name is exactly `TEMP` become `FINAL`; other clips and all marker rows are out of scope for this card.
+Card 1, [Find & Replace](/user-guide/operations/find-replace): Find `Room` · Replace `Ambient` · Card 2: List Pairs · Names `Ambient tone → AMB`
 
-!!! info "Info"
-    Pairs on one roll often need `cl:` **Only when** — markers on the same roll keep their names when **Applies to** is **Clips** only.
+| Current Name | After card 1 | New Name |
+|--------------|--------------|----------|
+| `Room tone` | `Ambient tone` | `AMB` |
 
-### In Order with Only when: dialogue captions in timeline order
+Pairs match the name the cards above left, not the name in the file.
 
-Suppose dialogue captions on the timeline are named `Line 1` and `Line 2`, and narration captions are also selected. Set **List** to In Order, set **Order** to Timeline Order, set **Only when** to `rl:dialogue in:timeline`, tick **Captions** under **Applies to**, and paste `DX-01` then `DX-02`. Matching dialogue captions take those names in timeline order; narration captions pass through unchanged.
+### With Applies to and Only when
 
-!!! info "Info"
-    **Timeline Order** plus `rl:dialogue` takes dialogue in play order. A caption counts as one row, however many lines it has.
+#### Marker names that mention room tone
 
-### Pairs with Only when: temp-style names
+Applies to Marker Names · Only when `nm:room` · List In Order · Names `First`, `Second`
 
-Set **List** to Pairs, set **Only when** to `nm:temp|tmp`, leave **Case sensitive** off, and add `wide temp → Wide Final`. Any row whose Current Name matches the temp query and equals the old side of the pair (ignoring case) is renamed; rows without a temp-style name never see this card.
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Marker | `Room tone` | `First` |
+| Clip | `Room tone` | `Room tone` |
+| Marker | `Room tone 2` | `Second` |
 
-!!! info "Info"
-    `nm:temp|tmp` filters rows before pair lookup — combine with **Case sensitive** off so the old side can match mixed-case Current Names.
+Rows the card does not change do not use up a line.
 
-### Applies to and Only when: exclude chapters from in-order pass
+#### Chapter markers only
 
-Set **List** to In Order, tick **Marker Names** under **Applies to**, set **Only when** to `-mk:chapter`, and paste `M-01`, `M-02`, and `M-03`. Non-Chapter markers consume lines in order; Chapter markers keep their Current Names and are not counted towards the list position.
+Applies to Marker Names · Only when `mk:chapter` · List In Order · Names `CH-A`, `CH-B`
 
-!!! info "Info"
-    `-mk:chapter` skips Chapter markers for both renaming and line consumption — unlike [Marker Type](/user-guide/operations/marker-type), which cannot use **Applies to**.
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Chapter marker | `Intro` | `CH-A` |
+| Standard marker | `Sting` | `Sting` |
+| Chapter marker | `Act 2` | `CH-B` |
 
-### In Order with Only when: event and camera
+#### Every marker except chapters
 
-Set **List** to In Order, tick **Clips** under **Applies to**, set **Only when** to `ev:Day 03 cm:Alexa`, and paste `Alexa_A`, `Alexa_B`, and `Alexa_C`. Only Alexa clips in that event consume list lines in File Order; clips on other cameras or in other events keep their Current Names.
+Applies to Marker Names · Only when `-mk:chapter` · List In Order · Names `M-01`, `M-02`
 
-!!! info "Info"
-    `ev:` and `cm:` together narrow one camera day — saved operations keep **Only when**; [Search](/user-guide/search) does not.
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Standard marker | `Sting` | `M-01` |
+| Chapter marker | `Intro` | `Intro` |
+| To Do marker | `Fix gate` | `M-02` |
 
-### In Order with Only when: empty Reel Metadata
+#### Clips on one roll
 
-Put `st:empty` in Search so empty Info fields appear, select the Reel rows you care about, set **List** to In Order, tick **Metadata** under **Applies to**, set **Only when** to `kd:reel st:empty`, and paste `A001`, `A002`, and `A003`. Empty Reel Metadata rows consume those lines in File Order; Scene and Take Metadata rows (even empty ones) do not match **Only when** and keep their Current Names.
+Applies to Clips · Only when `cl:A001_C002` · List Pairs · Names `TEMP → FINAL`
 
-!!! info "Info"
-    `kd:reel` limits to Reel Info rows — empty Scene metadata needs `kd:scene st:empty`, not this **Only when** line alone.
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Clip A001_C002 | `TEMP` | `FINAL` |
+| Marker on A001_C002 | `TEMP` | `TEMP` |
 
-### Empty list or card off
+#### Temp-style names, ignoring case
 
-If the list is empty, every row keeps its Current Name. If the From List card is turned off, the whole card is skipped and its list is ignored until you turn it back on.
+Only when `nm:temp|tmp` · List Pairs · Names `wide temp → Wide Final`
 
-!!! info "Info"
-    An empty list, or a card that is off, changes nothing and shows no notes.
+| Current Name | New Name |
+|--------------|----------|
+| `Wide TEMP` | `Wide Final` |
+| `Wide FINAL` | `Wide FINAL` |
 
-!!! info "Info"
-    A blank new name in the list leaves that row alone. A caption with several text blocks needs a new name with one line per block: in the list, put that name in double quotes so its line breaks stay inside it (`"Line one` ⏎ `Line two"`) — see [Captions](/user-guide/main-window/#captions).
+#### One camera on one day
 
-!!! guide "[Export Current Names](/user-guide/main-window/#export-current-names) · [Operations](/user-guide/operations) · [Number Sequence](/user-guide/operations/number-sequence)"
+Applies to Clips · Only when `ev:Day 03 cm:Alexa` · List In Order · Names `Alexa_A`, `Alexa_B`
+
+| Row | Event, Camera Name | Current Name | New Name |
+|-----|--------------------|--------------|----------|
+| Clip | `Day 03`, `Alexa` | `Wide` | `Alexa_A` |
+| Clip | `Day 03`, `Venice` | `Wide` | `Wide` |
+| Clip | `Day 03`, `Alexa` | `CU` | `Alexa_B` |
+
+#### Dialogue captions in timeline order
+
+Applies to Captions · Only when `rl:dialogue in:timeline` · List In Order · Order Timeline Order · Names `DX-01`, `DX-02`
+
+| Row | Plays at | Current Name | New Name |
+|-----|----------|--------------|----------|
+| Dialogue caption | `00:00:10:00` | `Line 2` | `DX-02` |
+| Narration caption | `00:00:04:00` | `Intro` | `Intro` |
+| Dialogue caption | `00:00:02:00` | `Line 1` | `DX-01` |
+
+A caption counts as one row, however many lines it has.
+
+#### Fill empty Reel fields
+
+Show empty Info fields with `st:empty` in [Search](/user-guide/search).
+
+Applies to Metadata · Only when `kd:reel st:empty` · List In Order · Names `A001`, `A002`
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Reel (empty) | *(empty)* | `A001` |
+| Scene (empty) | *(empty)* | *(empty)* |
+| Reel (empty) | *(empty)* | `A002` |
+
+!!! guide "[Using From List](/in-action/using-from-list/)"
+
+!!! guide "[Operations](/user-guide/operations)"

@@ -9,166 +9,271 @@ icon: octicons/number-24
 Number Sequence
 ///
 
-Add a running number before or after the name — padding, step, separator, order, and optional restart per project.
+Add a running number before or after the name, such as `Wide 01`, `OTS 02`, `CU 03`. Choose where the count starts, how much it goes up by, how many digits it has, and the order the rows are counted in.
+
+<hr>
 
 ## Parameters
 
-| Field | What it does |
-|-------|----------------|
-| **Use original names** | Off <span class="md-badge">Default</span>: number a **Base name** you type. On: number each row's current name |
-| **Base name** | Text and [Metadata Tags](/user-guide/metadata-tags) used when Use original names is off |
-| **Starting number** | The first number (0–999,999) — `1` <span class="md-badge">Default</span> |
-| **Step** | How much each number increases (1–1000) — `1` <span class="md-badge">Default</span>. Step `10` with 3 digits gives `010`, `020`, `030` |
-| **Number of digits** | Minimum digit width, padded with zeros (1–12) — `2` <span class="md-badge">Default</span> |
-| **Location** | Before name, or After name <span class="md-badge">Default</span> |
-| **Order** | [File Order](#file-order-vs-timeline-order) <span class="md-badge">Default</span> or Timeline Order |
-| **Restart for each project** | Off <span class="md-badge">Default</span>. When on, numbering starts again inside each project |
+### Use original names
 
-## Separator
+On <span class="md-badge">Default</span>: each row keeps its own name and gains a number (`Wide 01`, `OTS 02`). Off: every row gets the Base name with a number (`Shot 01`, `Shot 02`).
+
+### Base name
+
+Shown when Use original names is off. The name to number. Type text, insert [Metadata Tags](/user-guide/metadata-tags) with the + button, or both. Left empty, the row's own name is used.
+
+!!! info "Info"
+    If a tag has no value for a row (for example No Event), that row keeps its name and a grey note says why. It still takes its place in the count, so the next number skips one. To keep the numbers continuous, set Only when to the matching code with `*`, such as `ev:*`.
+
+### Starting number
+
+The first number, from `0` to `999,999`. `1` <span class="md-badge">Default</span>.
+
+### Step
+
+How much each number goes up by, from `1` to `1,000`. `1` <span class="md-badge">Default</span>. A step of `10` gives `010`, `020`, `030`, leaving room to add shots later.
+
+### Number of digits
+
+The least number of digits, from `1` to `12`; shorter numbers are padded with zeros. `2` <span class="md-badge">Default</span>, so `1` is written `01`. A longer number is never cut.
+
+### Separator
+
+What goes between the number and the name.
 
 ![](/assets/rp-operations-08-1.png)
 /// caption
 Separator
 ///
 
-What sits between the number and the name:
+| Option | `Wide`, number after the name |
+|--------|-------------------------------|
+| Space | `Wide 01` <span class="md-badge">Default</span> |
+| Hyphen (-) | `Wide-01` |
+| Underscore (_) | `Wide_01` |
+| Period (.) | `Wide.01` |
+| None | `Wide01` |
 
-| Option | Example on `Wide` after name |
-|--------|------------------------------|
-| **Space** | `Wide 01` <span class="md-badge">Default</span> |
-| **Hyphen** | `Wide-01` |
-| **Underscore** | `Wide_01` |
-| **Period** | `Wide.01` |
-| **None** | `Wide01` |
+### Location
 
-## File Order vs Timeline Order
+Where the number goes: Before name or After name <span class="md-badge">Default</span>.
+
+### Order
+
+The order the rows are counted in.
 
 ![](/assets/rp-operations-08-2.png)
 /// caption
 Order
 ///
 
-| Order | Behaviour |
-|-------|-----------|
-| **File Order** | The order rows appear in the list <span class="md-badge">Default</span> |
-| **Timeline Order** | The order rows play on their project's timeline. Rows with no play time (project rows, many browser items, and similar) follow afterwards in list order |
+| Option | Counts rows |
+|--------|-------------|
+| File Order | As they are listed <span class="md-badge">Default</span> |
+| Timeline Order | As they play on their project's timeline, so markers on connected clips fall in place. Rows that never play on a timeline (project rows, browser clips) follow, in list order |
+
+### Restart for each project
+
+Off <span class="md-badge">Default</span>. When on, the count starts again from Starting number in each project. Rows outside a project, and project rows themselves, are counted once per document.
+
+### Applies to
+
+Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See [Applies to](/user-guide/operations/#applies-to).
+
+### Only when
+
+A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See [Only when](/user-guide/operations/#only-when).
 
 !!! info "Info"
-    Only selected, visible rows inside this card's [Applies to](/user-guide/operations/#applies-to) receive numbers. Rows that cannot be renamed (for example a locked caption) are skipped and do not consume a number.
-
-## Restart for each project
-
-When **Restart for each project** is on, each project in each document gets its own sequence from **Starting number**. Rows outside a project (project rows themselves, browser clips) count once per document.
-
-!!! guide "[Using Number Sequence](/in-action/using-number-sequence.md/)"
+    Only the rows this card changes are counted: selected, visible, inside Applies to, and matching Only when. A row left out takes no number, and neither does a row that cannot be renamed, such as a locked caption. Each Number Sequence card keeps its own count.
 
 <hr>
 
 ## Examples
 
-### Simple suffix numbers
+### Basic
 
-Suppose three included rows are named `Wide`, `OTS`, and `CU`. Turn **Use original names** on, set **Starting number** to `1`, **Step** to `1`, **Number of digits** to `2`, **Separator** to Underscore, and **Location** to After name. The New Names become `Wide_01`, `OTS_02`, and `CU_03`.
+#### Number each name
 
-!!! info "Info"
-    Numbers attach only to rows this card counts — selected, visible, and inside [Applies to](/user-guide/operations/#applies-to). Skipped or filtered rows do not consume a number.
+Separator Underscore (_) · the rest as default
 
-### Prefix with step 10
+| Current Name | New Name |
+|--------------|----------|
+| `Wide` | `Wide_01` |
+| `OTS` | `OTS_02` |
+| `CU` | `CU_03` |
 
-Suppose the included rows include `Wide` and `OTS`. Set **Location** to Before name, **Starting number** to `10`, **Step** to `10`, **Number of digits** to `3`, and **Separator** to Hyphen. The New Names become `010-Wide` and `020-OTS`.
+#### One base name for every row
 
-!!! info "Info"
-    **Step** adds to the counter per counted row (`10`, `20`, `30` here). **Number of digits** is a minimum width only — it does not change the step value.
+Use original names off · Base name `Shot` · Location Before name
 
-### Start mid-sequence
+| Current Name | New Name |
+|--------------|----------|
+| `Wide` | `01 Shot` |
+| `OTS` | `02 Shot` |
 
-Suppose you want numbering to begin at four. Turn **Use original names** on, set **Starting number** to `4`, **Number of digits** to `2`, **Location** to After name, and **Separator** to Space. The first included `Take` becomes `Take 04`, and the third included `Take` becomes `Take 06`.
+The rows' own names are replaced by the base name.
 
-!!! info "Info"
-    With **Use original names** on, identical Current Names still get different numbers — the stem is per row; only the counter is shared across the sequence.
+#### Every separator
 
-### Base name instead of original
+Separator varies · the rest as default
 
-Turn **Use original names** off and set **Base name** to `Shot`, **Location** to Before name, **Separator** to Space, and **Number of digits** to `2`. The Current Names (for example `Wide` and `OTS`) are ignored for the stem. The New Names become `01 Shot` and `02 Shot`.
+| Separator | Current Name | New Name |
+|-----------|--------------|----------|
+| Space | `Wide` | `Wide 01` |
+| Hyphen (-) | `Wide` | `Wide-01` |
+| Underscore (_) | `Wide` | `Wide_01` |
+| Period (.) | `Wide` | `Wide.01` |
+| None | `Wide` | `Wide01` |
 
-!!! info "Info"
-    **Base name** replaces the visible name stem — use it for uniform labels (`01 Shot`) when per-row Current Names should not appear in the result.
+### Counting
 
-### Base name with a tag
+#### Start at four
 
-Turn **Use original names** off, insert the `Project` Metadata Tag into **Base name**, set **Location** to After name, and **Separator** to Space. For rows in project `Scene_12`, the New Names become `Scene_12 01`, `Scene_12 02`, and so on.
+Starting number `4`
 
-!!! info "Info"
-    Tags in **Base name** follow the same missing-value rules as [Rename To](/user-guide/operations/rename-to): a row without `Project` keeps its name and shows a grey note. It still takes its place in the count, so the numbers show a gap there; set **Only when** to `pj:*` to count only rows that have a project.
+| Current Name | New Name |
+|--------------|----------|
+| `Take` | `Take 04` |
+| `Take` | `Take 05` |
+| `Take` | `Take 06` |
 
-### Separators
+Rows with the same name still get different numbers.
 
-Turn **Use original names** on, **Starting number** at `1`, **Number of digits** at `2`, and **Location** on After name. Changing only **Separator** on a Current Name of `Wide` gives `Wide 01` (Space), `Wide-01` (Hyphen), `Wide_01` (Underscore), `Wide.01` (Period), or `Wide01` (None).
+#### Step of ten, before the name
 
-!!! info "Info"
-    **Separator** None glues digits directly (`Wide01`) — pick Hyphen or Underscore when sorting or spotting in a spreadsheet later.
+Starting number `10` · Step `10` · Number of digits `3` · Separator Hyphen (-) · Location Before name
 
-### Restart per project
+| Current Name | New Name |
+|--------------|----------|
+| `Wide` | `010-Wide` |
+| `OTS` | `020-OTS` |
 
-Suppose two projects each have selected markers, with **Starting number** `1`, **Number of digits** `2`, **Location** After name, **Separator** Space, and **Restart for each project** on. In Scene_01, `Wide` and `CU` become `Wide 01` and `CU 02`. In Scene_02, numbering starts again, so `Wide` and `OTS` become `Wide 01` and `OTS 02`. With Restart off, Scene_02 would continue as `03`, `04`.
+#### Restart in each project
 
-!!! info "Info"
-    **Restart for each project** restarts at **Starting number** in each project in each document. Browser clips and project rows outside a project still count once per document — see the section above on restart behaviour.
+Restart for each project on
 
-### After a Prefix in the stack
+| Project | Current Name | New Name |
+|---------|--------------|----------|
+| Scene_01 | `Wide` | `Wide 01` |
+| Scene_01 | `CU` | `CU 02` |
+| Scene_02 | `Wide` | `Wide 01` |
+| Scene_02 | `OTS` | `OTS 02` |
 
-Suppose the Current Name is `A`. Put a Prefix card with `Shot ` above Number Sequence so the name becomes `Shot A` first. Then set Number Sequence to **Number of digits** `2`, **Separator** Underscore, and **Location** After name. On the third included row, the New Name is `Shot A_03`.
+With it off, Scene_02 would carry on with `03` and `04`.
 
-!!! info "Info"
-    Number Sequence numbers the name **after** cards above it — put [Prefix](/user-guide/operations/prefix) higher when the number should sit after a shared stem (`SHOT-Wide-01`).
+### Tags
 
-### Missing tag in the base name
+Tags come from the + button; each one is explained in [Metadata Tags](/user-guide/metadata-tags).
 
-Turn **Use original names** off and put the `Event` Metadata Tag in **Base name**. If a row has no Event, the card cannot build a stem. That row keeps its Current Name, with a grey note such as **No Event**.
+#### Project as the base name
 
-!!! info "Info"
-    A row skipped for a missing tag still takes its place in the count, so the next row's number shows a gap. To keep the numbers continuous, set **Only when** to `ev:*` so only rows with an event are counted.
+Use original names off · Base name the `Project` tag
 
-### Only when: count to-do markers only
+| Current Name | Project | New Name |
+|--------------|---------|----------|
+| `Wide` | `Scene_12` | `Scene_12 01` |
+| `OTS` | `Scene_12` | `Scene_12 02` |
 
-Suppose five markers are selected but only three are To Do rows named `Task A`, `Task B`, and `Task C`; Chapter and Standard markers sit in the same selection. Turn **Use original names** on, set **Only when** to `mk:todo`, set **Starting number** to `1`, **Number of digits** to `2`, **Separator** to Underscore, and **Location** to After name. Only the three To Do markers are numbered (`Task A_01`, `Task B_02`, `Task C_03`). Chapter and Standard markers keep their names and do not consume sequence numbers.
+### Edge cases
 
-!!! info "Info"
-    **Only when** `mk:todo` is the counter filter — Chapter markers in the selection are invisible to this card and do not steal `01`, `02`, `03`.
+#### Missing tag in the base name
 
-### Applies to markers with Only when: timeline order in one project
+Use original names off · Base name the `Event` tag
 
-Tick **Marker Names** under **Applies to**, set **Only when** to `in:timeline pj:Scene 13`, set **Order** to Timeline Order, **Starting number** to `1`, **Number of digits** to `2`, **Separator** to Space, and **Location** to Before name. Only timeline markers in that project receive numbers in play order (`01 Task`, `02 Task`, …). Browser-only markers and rows outside the project are skipped for counting.
+| Current Name | Event | New Name |
+|--------------|-------|----------|
+| `Wide` | `Day_01` | `Day_01 01` |
+| `OTS` | *(none)* | `OTS` · No Event |
+| `CU` | `Day_01` | `Day_01 03` |
 
-!!! info "Info"
-    **Timeline Order** follows play time on that project’s timeline; rows with no play time fall back to list order — same rules as [From List](/user-guide/operations/from-list) **In Order**.
+The row without an event keeps its name but still takes number `02`. Set Only when to `ev:*` to count only rows with an event.
 
-### Stack: prefix then number with Only when
+### In the stack
 
-Suppose two To Do markers are named `Wide` and `CU` and a Chapter marker is `Intro` in the same selection. On a Prefix card above Number Sequence, type `SHOT-` into **Prefix** and set **Only when** to `mk:todo`. On Number Sequence, set **Only when** to `mk:todo` as well, turn **Use original names** on, **Number of digits** to `2`, **Separator** to Hyphen, and **Location** to After name. To Do New Names become `SHOT-Wide-01` and `SHOT-CU-02`; the Chapter marker stays `Intro` with no prefix and no number.
+#### After a Prefix
 
-!!! info "Info"
-    Repeat `mk:todo` on both cards so Prefix and numbers never touch Chapter rows — [Marker Type](/user-guide/operations/marker-type) has no **Applies to** to narrow type changes.
+Card 1, [Prefix](/user-guide/operations/prefix): Prefix `Shot␣` · Card 2: Separator Underscore (_)
 
-### Only when: clips with a scene value
+| Current Name | After card 1 | New Name |
+|--------------|--------------|----------|
+| `A` | `Shot A` | `Shot A_01` |
 
-Set **Only when** to `kd:clip sc:*`, tick **Clips** under **Applies to**, turn **Use original names** off, set **Base name** to `Take`, **Location** to Before name, **Separator** to Space, and **Number of digits** to `3`. Only clips that have any Scene value are numbered (`001 Take`, `002 Take`, … among matching clips). Clips with an empty Scene do not join the sequence.
+The number is added to the name the cards above left.
 
-!!! info "Info"
-    `kd:clip` with **Applies to** **Clips** is redundant but documents intent; `sc:*` excludes empty Scene clips from the counter.
+#### Prefix and number To Do markers only
 
-### Applies to compounds with Only when: event
+Card 1, [Prefix](/user-guide/operations/prefix): Prefix `SHOT-` · Only when `mk:todo` · Card 2: Separator Hyphen (-) · Only when `mk:todo`
 
-Tick **Compound Clips** under **Applies to**, set **Only when** to `ev:Day 03 in:browser`, turn **Use original names** on, set **Starting number** to `1`, **Number of digits** to `2`, **Separator** to Underscore, and **Location** to After name. Browser compound clips in that event are numbered (`Comp_01`, `Comp_02`, … among themselves). Timeline compounds and clips in other events do not consume numbers.
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| To Do marker | `Wide` | `SHOT-Wide-01` |
+| To Do marker | `CU` | `SHOT-CU-02` |
+| Chapter marker | `Intro` | `Intro` |
 
-!!! info "Info"
-    The sequence runs only among rows that match **Applies to** and **Only when** — compounds elsewhere keep their names and do not shift numbering here.
+Give both cards the same Only when so neither touches the chapter.
 
-### Only when: captions already applied since open
+### With Applies to and Only when
 
-Tick **Captions** under **Applies to**, set **Only when** to `st:applied kd:caption`, turn **Use original names** on, set **Number of digits** to `2`, **Separator** to Space, and **Location** to Before name. Only caption rows that were renamed earlier in this session (since the file was opened) join the sequence; captions that still match the opened names are skipped for counting.
+#### Number To Do markers only
 
-!!! info "Info"
-    `st:applied` is useful after a first caption pass — number only lines you already changed. Locked captions are skipped and do not consume numbers.
+Only when `mk:todo` · Separator Underscore (_)
 
-!!! guide "[Operations](/user-guide/operations) · [Metadata Tags](/user-guide/metadata-tags)"
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| To Do marker | `Task A` | `Task A_01` |
+| Chapter marker | `Intro` | `Intro` |
+| To Do marker | `Task B` | `Task B_02` |
+| Standard marker | `Sting` | `Sting` |
+| To Do marker | `Task C` | `Task C_03` |
+
+Rows that do not match take no number, so the To Do markers count `01`, `02`, `03`.
+
+#### Timeline order in one project
+
+Applies to Marker Names · Only when `in:timeline pj:Scene 13` · Order Timeline Order · Location Before name
+
+| Row | Plays at | Current Name | New Name |
+|-----|----------|--------------|----------|
+| Marker in Scene 13 | `00:00:05:00` | `Task` | `01 Task` |
+| Marker in Scene 13 | `00:00:12:00` | `Task` | `02 Task` |
+| Marker in Scene 09 | `00:00:02:00` | `Task` | `Task` |
+
+#### Clips that have a scene
+
+Applies to Clips · Only when `sc:*` · Use original names off · Base name `Take` · Number of digits `3` · Location Before name
+
+| Row | Scene | Current Name | New Name |
+|-----|-------|--------------|----------|
+| Clip | `13A` | `A001_C002` | `001 Take` |
+| Clip | *(none)* | `A001_C003` | `A001_C003` |
+| Clip | `13B` | `A001_C004` | `002 Take` |
+
+#### Browser compound clips in one event
+
+Applies to Compound Clips · Only when `ev:Day 03 in:browser` · Separator Underscore (_)
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Compound clip in Day 03 | `Comp` | `Comp_01` |
+| Compound clip in Day 03 | `Comp` | `Comp_02` |
+| Compound clip on a timeline | `Comp` | `Comp` |
+
+Duplicate names in the browser are easy to mix up; numbering them makes each one unique.
+
+#### Captions renamed earlier
+
+Applies to Captions · Only when `st:applied` · Location Before name
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Caption applied earlier | `Hello there` | `01 Hello there` |
+| Caption not yet renamed | `Good night` | `Good night` |
+| Caption applied earlier | `See you` | `02 See you` |
+
+`st:applied` finds rows renamed by an earlier Apply since the file was opened.
+
+!!! guide "[Using Number Sequence](/in-action/using-number-sequence/)"
+
+!!! guide "[Operations](/user-guide/operations)"

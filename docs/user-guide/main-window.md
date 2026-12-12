@@ -9,18 +9,18 @@ icon: octicons/browser-24
 Main Window
 ///
 
-**ReEntry Pro** opens as a single dark window: an **operations sidebar** on the left and the **item list** on the right. The [kind filter](#kind-filter) sits in the toolbar.
+**ReEntry Pro** opens as a single dark window: an operations sidebar on the left and the item list on the right. The [kind filter](#kind-filter) sits in the toolbar.
 
 ## Opening a document
 
-**ReEntry Pro** opens both **timeline** and **library** Final Cut Pro XML — a single project export (`.fcpxml`) or a library package (`.fcpxmld`). Bring either into the app in any of these ways:
+**ReEntry Pro** opens both timeline and library Final Cut Pro XML — a single project export (`.fcpxml`) or a library package (`.fcpxmld`). Bring either into the app in any of these ways:
 
 - File › Open XML… (++cmd+o++)
 - Drag a `.fcpxml` or `.fcpxmld` onto the window
-- Drag a **timeline** or a **library** out of Final Cut Pro
+- Drag a timeline or a library out of Final Cut Pro
 - Double-click a Final Cut XML file that opens with **ReEntry Pro**
 
-With nothing open, the list area shows a drop zone: **Drag and Drop FCP XML**, plus a Choose File button.
+With nothing open, the list area shows a drop zone: Drag and Drop FCP XML, plus a Choose File button.
 
 !!! info "Info"
     The file or library you open is never modified. Save and Send always write a new copy. Suggested Save names add `-ReEntry Pro` to the original stem.
@@ -31,29 +31,31 @@ Once a document is open, the list shows two columns:
 
 | Column | Shows |
 |--------|--------|
-| **Current Name** | The name as it stands now (after any Applies), with a kind icon and a short subtitle |
-| **New Name** | The live preview from your [operation stack](/user-guide/operations) |
+| Current Name | The name as it stands now (after any Applies), with a kind icon and a short subtitle |
+| New Name | The live preview from your [operation stack](/user-guide/operations) |
 
-A pinned **Current Name / New Name** header stays visible while you scroll.
+A pinned Current Name / New Name header stays visible while you scroll.
+
+The icon beside each name is Final Cut Pro's own glyph for the row's kind. A clip shows its [media type](#clips-and-media-types) and a multicam angle shows the [angle](#multicam-angles) glyph. The subtitle under the name says the kind, then details such as the marker type, the media type, and the project.
 
 - Characters an operation would remove appear in red on Current Name.
 - Characters an operation would add appear in green on New Name.
-- When a [Marker Type](/user-guide/operations/marker-type) card would change a marker, New Name also shows a green **From → To** type line.
+- When a [Marker Type](/user-guide/operations/marker-type) card would change a marker, New Name also shows a green From → To type line.
 
 ### Selection
 
 - Click a row to tick or untick it.
 - ++shift++-click selects a range among the visible rows.
-- Operation › Select All Items selects every **visible** row.
+- Operation › Select All Items selects every visible row.
 - Operation › Deselect All Items clears the ticks.
-- Footer buttons **Select All** and **Deselect All** do the same.
+- Footer buttons Select All and Deselect All do the same.
 
 !!! info "Info"
-    Only **selected** rows that the [kind filter](#kind-filter) and [Search](/user-guide/search) are currently showing can be renamed by the stack. Rows that are hidden keep their selection for later, but they are not renamed until they are visible again.
+    Only selected rows that the [kind filter](#kind-filter) and [Search](/user-guide/search) are currently showing can be renamed by the stack. Rows that are hidden keep their selection for later, but they are not renamed until they are visible again.
 
 ### Rename by hand
 
-Double-click a row (or choose **Rename…** from its context menu) to edit the New Name field directly.
+Double-click a row (or choose Rename… from its context menu) to edit the New Name field directly.
 
 - ++return++ commits the name (one undo step, like a single-row Apply).
 - ++escape++ cancels.
@@ -64,16 +66,33 @@ Double-click a row (or choose **Rename…** from its context menu) to edit the N
 
 ### Duplicate names
 
-If the preview would give a project the same name as another project in its event, or a compound / multicam clip the same name as another of its kind in the document, changing rows show Final Cut's duplicate stripes behind New Name and a short **Same name as N others** note.
+Changing rows show Final Cut's duplicate stripes behind New Name, and a short Same name as N others note, when the preview would give:
+
+- a project the same name as another project in its event,
+- a compound or multicam clip the same name as another of its kind in the document, or
+- a [multicam angle](#multicam-angles) the same name as another angle of the same multicam clip.
 
 !!! info "Info"
     This is a warning only. Apply still works — Final Cut Pro allows duplicate names. Pre-existing duplicates already in the file are not flagged. Markers, notes, ordinary clips, and captions are not checked.
 
 ## Kind filter
 
-The toolbar filter (and the Filter menu) shows **All Items** or one kind at a time: Marker Names, Marker Notes, Projects, Clips, Compound Clips, Multicam, Synchronized Clips, Captions, and [Metadata](#metadata). Each row in the filter popover shows a count. Every launch starts on **All Items**.
+The toolbar filter (and the Filter menu) shows All Items or one kind at a time. Each row in the filter popover shows a count. Every launch starts on All Items.
 
-Filter keys (++cmd+0++ through ++cmd+9++) are listed under [Keyboard Shortcuts › Filter](/user-guide/keyboard-shortcuts/#filter).
+| Kind | Shortcut | Lists | Search |
+|------|----------|-------|--------|
+| All Items | ++cmd+0++ | Every row | |
+| Marker Names | ++cmd+1++ | The names of markers, with their type (Standard, To Do, Completed, Chapter) | `kd:marker name` |
+| Marker Notes | ++cmd+2++ | The notes of markers | `kd:note` |
+| Projects | ++cmd+3++ | Projects | `kd:project` |
+| Clips | ++cmd+4++ | Clips in the browser and on timelines, of every [media type](#clips-and-media-types) | `kd:clip` |
+| Compound Clips | ++cmd+5++ | Compound clips in the browser, and their uses on timelines | `kd:compound` |
+| Multicam | ++cmd+6++ | Multicam clips and their [angles](#multicam-angles) | `kd:multicam` |
+| Synchronized Clips | ++cmd+7++ | Synchronised clips | `kd:sync` |
+| Captions | ++cmd+8++ | The on-screen text of [captions](#captions) | `kd:caption` |
+| Metadata | ++cmd+9++ | The Info fields of clips and media files ([Metadata](#metadata)) | `kd:metadata` |
+
+Within a kind, Search narrows further: `kd:audio` or `kd:still` within Clips, `kd:angle` within Multicam, `kd:reel` within Metadata. See [Search › Kind](/user-guide/search/#kind).
 
 !!! info "Info"
     A card's [Applies to](/user-guide/operations/#applies-to) and [Only when](/user-guide/operations/#only-when) fields only narrow further inside that card. They never reach rows the kind filter or search has already hidden.
@@ -84,26 +103,26 @@ The search field sits above the list. Press the `i` button for a quick cheat she
 
 ## Status bar and footer
 
-Above the footer, the **status bar** always shows the running task (with progress), a short result, or a document and selection summary. A problems count opens the problems sheet for selected rows that will not rename.
+Above the footer, the status bar always shows the running task (with progress), a short result, or a document and selection summary. A problems count opens the problems sheet for selected rows that will not rename.
 
 Footer controls:
 
 | Control | Role |
 |---------|------|
-| **Clear** | Closes every open document and empties undo |
-| **Select All / Deselect All** | Selection among visible rows |
-| **Apply** (++cmd+s++) | Commits the preview in the open document |
-| **Save** (++shift+cmd+s++) | Writes a new XML file |
-| **Send to Final Cut Pro** (++option+cmd+s++) | Writes a renamed copy and opens it in Final Cut Pro |
-| **?** | Help for Send |
+| Clear | Closes every open document and empties undo |
+| Select All / Deselect All | Selection among visible rows |
+| Apply (++cmd+s++) | Commits the preview in the open document |
+| Save (++shift+cmd+s++) | Writes a new XML file |
+| Send to Final Cut Pro (++option+cmd+s++) | Writes a renamed copy and opens it in Final Cut Pro |
+| ? | Help for Send |
 
 ### Apply, Save, and Send
 
-**Apply** commits the New Name preview (and any Marker Type changes) into the open document. Nothing is written to disk yet. You can Undo / Redo those batches from the Edit menu.
+Apply commits the New Name preview (and any Marker Type changes) into the open document. Nothing is written to disk yet. You can Undo / Redo those batches from the Edit menu.
 
-**Save** writes a new `.fcpxml` or `.fcpxmld`. The save panel offers a Format menu (Final Cut Pro Bundle or Final Cut Pro XML). If a newer preview is waiting after an earlier Apply, Save asks whether to apply that preview too.
+Save writes a new `.fcpxml` or `.fcpxmld`. The save panel offers a Format menu (Final Cut Pro Bundle or Final Cut Pro XML). If a newer preview is waiting after an earlier Apply, Save asks whether to apply that preview too.
 
-**Send to Final Cut Pro** writes a renamed copy and opens it in Final Cut Pro. Only documents that actually have renamed items are sent, so Final Cut Pro does not import an unchanged timeline again.
+Send to Final Cut Pro writes a renamed copy and opens it in Final Cut Pro. Only documents that actually have renamed items are sent, so Final Cut Pro does not import an unchanged timeline again.
 
 !!! info "Info"
     Apply, Save, and Send stay unavailable while a task is running. Send also needs Final Cut Pro installed on your Mac.
@@ -117,31 +136,59 @@ File › Export Rename Report… (++shift+cmd+e++) writes a CSV of every item yo
 
 ### Export Current Names
 
-File › Export Current Names… (++option+shift+cmd+e++) writes a CSV of the rows in the list **now** (kind filter and Search decide which) — ID, Document, Project, Kind, Current Name, and New Name. Edit only the **New Name** column in a spreadsheet, then Import the file into a [From List](/user-guide/operations/from-list) card.
+File › Export Current Names… (++option+shift+cmd+e++) writes a CSV of the rows in the list now (kind filter and Search decide which) — ID, Document, Project, Kind, Current Name, and New Name. Edit only the New Name column in a spreadsheet, then Import the file into a [From List](/user-guide/operations/from-list) card.
 
 !!! info "Info"
     Exported lists match each row by ID and current name. If you rename a row after exporting, or change Current Name in the sheet, that line is left unchanged on Import.
-
-## Captions
-
-Caption rows show the on-screen text, one line per text block. Renames — by the stack or by hand — keep each line in place so layout and styling stay intact. Operations that trim ends or change case work on each line and never remove a line break.
-
-!!! info "Info"
-    Captions with mixed styling, or captions **ReEntry Pro** cannot safely rewrite, stay **locked**. A rename that would change how many lines a multi-line caption has is listed as a problem and skipped. Hand rename a multi-line caption with one line per block (Option-Return for a new line); empty lines are refused.
-
-## Metadata
-
-**Metadata** (++cmd+9++) lists Final Cut Pro Info fields for clips: Notes, Reel, Scene, Take, Camera Angle, and Camera Name (on the media file). Empty fields appear only when Search includes `st:empty`. Renaming fills a value in place, or adds one where Final Cut expects it when the field was empty.
-
-!!! info "Info"
-    What you can fill depends on the clip and the XML version — for example a multicam has no Notes, and older exports may list Notes only. Inherited values (from the media a clip plays) show in grey until you set one of your own. See [Search › Status](/user-guide/search/#status-values-st) and the Info tags under [Metadata Tags](/user-guide/metadata-tags).
 
 ## Hidden markers
 
 Final Cut Pro exports markers that sit outside the used part of a clip. Those markers are hidden in the timeline. **ReEntry Pro** leaves them out of the list, the kind counts, numbering, and renames unless Search includes `st:hidden`.
 
 !!! info "Info"
-    The open status mentions how many hidden markers were left out. See [Search › Status](/user-guide/search/#status-values-st).
+    The open status mentions how many hidden markers were left out. See [Search › Status](/user-guide/search/#status).
+
+## Clips and media types
+
+Every clip is listed under Clips, whatever it plays. Its icon and subtitle show the media type, read from the media file:
+
+| Media type | Example | Search |
+|------------|---------|--------|
+| Video with Audio | A camera clip with sound | `kd:av` |
+| Video Only | A clip with no sound | `kd:videoonly` |
+| Audio Only | Music, a sound effect, a voice-over | `kd:audio` |
+| Still Image | A `.jpg`, `.png`, or single-layer `.psd` | `kd:still` |
+| Layered Graphic | A Photoshop file with several layers | `kd:layered` |
+
+`kd:video` finds both kinds of video, and `kd:image` finds still images and layered graphics.
+
+!!! info "Info"
+    A layered graphic is renamed as one item; its layers are never listed. A clip whose media is not described in the file, or a generator, shows the plain Clips icon and has no media type.
+
+## Multicam angles
+
+The angles of each multicam clip (A, B, C, and so on) are listed under Multicam, with the multicam clip's name in their subtitle. Search `kd:angle` lists them alone; `kd:multicam -kd:angle` leaves them out.
+
+Renaming an angle changes only its name. Clips in a project pick their angle by an internal ID, never by name, so nothing else changes.
+
+!!! info "Info"
+    An angle's name is not Final Cut Pro's Camera Angle Info field. When Final Cut Pro builds a multicam clip, it copies each angle's name into the Camera Angle of the clips inside that angle; after that, the two are separate. See [Metadata](#metadata).
+
+## Captions
+
+Caption rows show the on-screen text, one line per text block. Renames — by the stack or by hand — keep each line in place so layout and styling stay intact. Operations that trim ends or change case work on each line and never remove a line break.
+
+!!! info "Info"
+    Captions with mixed styling, or captions **ReEntry Pro** cannot safely rewrite, stay locked. A rename that would change how many lines a multi-line caption has is listed as a problem and skipped. Hand rename a multi-line caption with one line per block (Option-Return for a new line); empty lines are refused.
+
+## Metadata
+
+Metadata (++cmd+9++) lists Final Cut Pro Info fields for clips: Notes, Reel, Scene, Take, Camera Angle, and Camera Name (on the media file). Empty fields appear only when Search includes `st:empty`. Renaming fills a value in place, or adds one where Final Cut expects it when the field was empty.
+
+The clips inside a multicam clip's angles are Final Cut Pro's own copies of the browser clips, with Info fields of their own. Their rows say which multicam clip and angle they belong to, such as Camera Angle · Cam 1 · Interview › A, and Search `in:multicam` lists them alone. Changing a copy never changes the browser clip, and the other way round.
+
+!!! info "Info"
+    What you can fill depends on the clip and the XML version: for example, a multicam has no Notes, and older exports may list Notes only. An empty field shows No value in grey, or Inherits “…” when the media the clip plays has a value; filling it in gives the clip a value of its own. See [Search › Status](/user-guide/search/#status) and the Info tags under [Metadata Tags](/user-guide/metadata-tags).
 
 ## Cache
 

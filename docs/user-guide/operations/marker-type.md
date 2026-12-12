@@ -9,158 +9,201 @@ icon: octicons/bookmark-24
 Marker Type
 ///
 
-Change a marker's **type** in Final Cut Pro — Standard, To Do, Completed, or Chapter — without changing its name. Marker notes and every other kind of row are left alone.
+Change a marker's type in Final Cut Pro (Standard, To Do, Completed, or Chapter) without changing its name. Only marker names can change type; notes and every other kind of row are left alone.
 
-## From
+<hr>
 
-![From(/assets/rp-operations-01.png)
+## Parameters
+
+### From
+
+Which markers the card changes, by their type.
+
+![](/assets/rp-operations-09-1.png)
 /// caption
 From
 ///
 
-Which markers this card touches:
-
-| Option | Meaning |
+| Option | Changes |
 |--------|---------|
-| **Any Type** | Every included editable marker <span class="md-badge">Default</span> |
-| **Standard** | Ordinary markers only |
-| **To Do** | Incomplete to-do markers only |
-| **Completed** | Completed to-do markers only |
-| **Chapter** | Chapter markers only |
+| Any Type | Every marker it reaches <span class="md-badge">Default</span> |
+| Standard | Standard markers only |
+| To Do | To Do markers only |
+| Completed | Completed markers only |
+| Chapter | Chapter markers only |
 
-## To
+A marker that is already the To type needs no change and is left as it is.
 
-![To(/assets/rp-operations-02.png)
+### To
+
+The type those markers become.
+
+![](/assets/rp-operations-09-2.png)
 /// caption
 To
 ///
 
-The type those markers become:
-
-| Option | Meaning |
+| Option | Becomes |
 |--------|---------|
-| **Standard** | Ordinary marker |
-| **To Do** | Incomplete to-do marker |
-| **Completed** | Completed to-do marker <span class="md-badge">Default</span> |
-| **Chapter** | Chapter marker |
-
-Cards run in stack order, so a later Marker Type card sees an earlier card's result.
+| Standard | A standard marker |
+| To Do | A to-do marker, not yet done |
+| Completed | A to-do marker marked done <span class="md-badge">Default</span> |
+| Chapter | A chapter marker |
 
 !!! info "Info"
-    Marker Type has no [Applies to](/user-guide/operations/#applies-to) field — only marker rows can change type. Narrow with Search (`kd:marker`, `mk:todo`), the kind filter, selection, or [Only when](/user-guide/operations/#only-when) on the card.
+    A marker that becomes a Chapter uses Final Cut Pro's default poster frame; ReEntry Pro has no poster frame setting. A Chapter marker that changes to another type loses any poster frame that was set. A Chapter that stays a Chapter keeps it.
 
-!!! guide "[Using Marker Type](/in-action/using-marker-type.md/)"
+!!! warning "Warning"
+    A few unusual markers cannot change type, such as one Final Cut Pro did not write as a single self-closing tag. Such a row shows a problem only when this card would change it. Its name can still be changed by the other cards. Final Cut Pro's hidden clip markers are never changed.
+
+### Only when
+
+A search that a marker must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:todo` or `cl:A001`). Empty means every marker. It reads each row as it is before the cards run. See [Only when](/user-guide/operations/#only-when).
+
+!!! info "Info"
+    Marker Type has no Applies to: it only ever changes marker names. Use From to choose by type and Only when for anything else, such as one clip or one project.
 
 <hr>
 
 ## Examples
 
-### Complete every To Do
+### Basic
 
-Set **From** to To Do and **To** to Completed. Every selected, visible To Do marker becomes Completed. Marker names stay the same; the New Name column shows a green **To Do → Completed** type line so you can preview the change before Apply.
+#### Complete every To Do
 
-!!! info "Info"
-    Names are unchanged — add [Suffix](/user-guide/operations/suffix) above this card when completed markers should gain ` ✓` or similar in the title.
+From To Do · To Completed
 
-### Promote Standard markers to Chapter
+| Current type | Current Name | New Name |
+|--------------|--------------|----------|
+| To Do | `Fix colour` | `Fix colour` · To Do → Completed |
 
-Set **From** to Standard and **To** to Chapter. Only Standard markers are promoted. To Do, Completed, and Chapter markers on the same selection are left alone.
+The name stays the same. The New Name column shows the type change in green before you Apply.
 
-!!! info "Info"
-    Turning a marker into Chapter uses Final Cut Pro’s default poster behaviour — there is no poster-frame control in ReEntry Pro. Leaving Chapter drops a custom poster that was set; a Chapter that stays Chapter keeps its poster.
+#### Promote Standard markers to Chapter
 
-### From filter leaves other types alone
+From Standard · To Chapter
 
-Set **From** to Chapter and **To** to Standard to change Chapter markers only. Or set **From** to To Do and **To** to Completed — a Chapter marker on the same clip stays a Chapter, because it does not match From.
+| Current type | Current Name | New type |
+|--------------|--------------|----------|
+| Standard | `Act 1` | Chapter |
+| To Do | `Fix gate` | To Do |
+| Chapter | `Intro` | Chapter |
 
-!!! info "Info"
-    **From** is a type gate, not a name match — a marker named `Fix` stays Chapter if **From** is To Do and its type is Chapter.
+Only Standard markers match From.
 
-### Any Type → Completed
+#### Any type to Completed
 
-Set **From** to Any Type and **To** to Completed. Every included editable marker becomes Completed. Non-marker rows are never touched. Markers that are already Completed need no change and stay as they are.
+From Any Type · To Completed
 
-!!! info "Info"
-    Clips, captions, and Metadata rows in the selection are always ignored — unlike name cards, there is no **Applies to** tick to include them.
+| Current type | New type |
+|--------------|----------|
+| Standard | Completed |
+| To Do | Completed |
+| Chapter | Completed |
+| Completed | Completed (unchanged) |
 
-### Two cards in sequence
+Clips, captions, and every other kind of row are never touched.
 
-Cards see each other’s results. Put one Marker Type card From **To Do** → **Completed**, then another below it From **Completed** → **Chapter**. A selected To Do marker ends as Chapter. If you reverse the cards, the To Do may never match the second From, so order matters.
+### In the stack
 
-!!! info "Info"
-    The lower card sees types after the upper card runs — plan **From** on the second card for the type you expect mid-stack, not the type at open.
+#### Two Marker Type cards
 
-### Rename and change type together
+Card 1: From To Do · To Completed · Card 2: From Completed · To Chapter
 
-Put a Suffix card with ` ✓` above a Marker Type card set From **To Do** → **Completed**. For a Current Name of `Fix colour`, the New Name becomes `Fix colour ✓` and the type line shows **To Do → Completed**. One Apply updates both the name and the marker type.
+| Current type | After card 1 | New type |
+|--------------|--------------|----------|
+| To Do | Completed | Chapter |
 
-!!! info "Info"
-    Set matching `mk:todo` on **Only when** for both cards when Chapter markers sit in the same selection — see the stack example later on this page.
+The lower card sees the type the upper card left. In the other order, card 2 would find no Completed marker to change.
 
-### Narrow with Only when
+#### Rename and change type together
 
-Marker Type has no Applies to field. To limit which markers the card sees, set **Only when** to `mk:todo`, or use Search such as `kd:marker mk:todo`. Then set **From** to To Do and **To** to Chapter so only those markers are candidates.
+Card 1, [Suffix](/user-guide/operations/suffix): Suffix `␣✓` (`␣` marks a space) · Card 2: From To Do · To Completed
 
-!!! info "Info"
-    [Search](/user-guide/search) narrows what you see while editing; **Only when** is what a saved operation remembers. Hidden markers need `st:hidden` in Search to appear — see the note at the end of this page.
+| Current type | Current Name | New Name |
+|--------------|--------------|----------|
+| To Do | `Fix colour` | `Fix colour ✓` · To Do → Completed |
 
-### Only when: chapter markers on the timeline
+One Apply changes both the name and the type.
 
-Suppose Chapter marker `Part 1` sits on the timeline and another Chapter marker `Part 2` exists only in the browser. Set **Only when** to `mk:chapter in:timeline`, set **From** to Chapter, and **To** to Standard. Timeline Chapter markers change type; browser Chapter markers and non-marker rows pass through this card unchanged.
+#### Suffix and type for To Do markers only
 
-!!! info "Info"
-    `in:timeline` and `in:browser` split the same Chapter title by where the marker lives — **From** must still be Chapter for demotion to Standard.
+Card 1, [Suffix](/user-guide/operations/suffix): Suffix `␣(done)` · Only when `mk:todo` · Card 2: From To Do · To Completed · Only when `mk:todo`
 
-### Only when: to-dos on one clip
+| Current type | Current Name | New Name |
+|--------------|--------------|----------|
+| To Do | `Fix audio` | `Fix audio (done)` · To Do → Completed |
+| Chapter | `Part 1` | `Part 1` |
 
-Suppose clip `Nature_Broll` has To Do markers `Fix wind` and `Fix colour`, and another clip has To Do `Fix gate`. Set **Only when** to `cl:Nature mk:todo`, set **From** to To Do, and **To** to Completed. Only To Do markers on that clip complete; other markers keep their types.
+### With Only when
 
-!!! info "Info"
-    `cl:` matches clip name; `mk:todo` matches type — together they beat completing every To Do in the project when only one clip should change.
+#### Chapter markers on a timeline
 
-### Only when: exclude chapters when completing
+Only when `in:timeline` · From Chapter · To Standard
 
-Set **Only when** to `kd:marker -mk:chapter`, set **From** to To Do, and **To** to Completed. To Do markers complete; Chapter markers are never candidates even if **From** would otherwise match their prior type.
+| Where | Current type | New type |
+|-------|--------------|----------|
+| On a timeline | Chapter | Standard |
+| In the browser | Chapter | Chapter |
 
-!!! info "Info"
-    `-mk:chapter` excludes Chapter rows from the card — same pattern as [Suffix](/user-guide/operations/suffix) with `-mk:chapter` when only non-chapter markers get a tick.
+#### To Do markers on one clip
 
-### Only when: project-scoped promotion
+Only when `cl:Broll_01` · From To Do · To Completed
 
-Suppose Standard markers `Beat 1` and `Beat 2` live in project `Scene 13`, and Standard markers in `Scene 09` should stay Standard. Set **Only when** to `pj:Scene 13 kd:marker`, set **From** to Standard, and **To** to Chapter. Only markers in that project promote; markers elsewhere are unchanged.
+| Clip | Current Name | Current type | New type |
+|------|--------------|--------------|----------|
+| `Broll_01` | `Fix wind` | To Do | Completed |
+| `Broll_02` | `Fix gate` | To Do | To Do |
 
-!!! info "Info"
-    `pj:` scopes by project name — duplicate marker titles in other projects stay Standard when **Only when** names one project.
+`cl:` matches the clip a marker sits on.
 
-### Stack: Only when on Suffix and Marker Type
+#### Every type except chapters
 
-Suppose To Do marker `Fix audio` and Chapter marker `Part 1` are both selected. On a Suffix card, type ` (done)` into **Suffix** and set **Only when** to `mk:todo`. On Marker Type below it, set **Only when** to `mk:todo`, **From** to To Do, and **To** to Completed. The To Do row becomes `Fix audio (done)` with a **To Do → Completed** type line; the Chapter marker’s name and type stay unchanged because neither card’s **Only when** matches it.
+Only when `-mk:chapter` · From Any Type · To Completed
 
-!!! info "Info"
-    Name cards and Marker Type share **Only when** on one selection — Chapter rows fail the filter before **From** is evaluated, so they keep name and type.
+| Current type | New type |
+|--------------|----------|
+| Standard | Completed |
+| To Do | Completed |
+| Chapter | Chapter |
 
-### Only when: take and reel on one roll’s markers
+A `-` before a code leaves out what it matches.
 
-Suppose markers on reel `A001` include To Do `Fix wind` on Take `1` and To Do `Fix colour` on Take `2`. Set **Only when** to `re:A001 tk:1 mk:todo`, set **From** to To Do, and **To** to Completed. Only the Take `1` to-do on that reel completes; Take `2` and markers on other reels keep their types.
+#### One project
 
-!!! info "Info"
-    `re:` and `tk:` narrow by clip metadata — identical To Do titles on different takes can complete independently.
+Only when `pj:Scene 13` · From Standard · To Chapter
 
-### Only when: already-applied markers stay Standard
+| Project | Current Name | Current type | New type |
+|---------|--------------|--------------|----------|
+| Scene 13 | `Beat 1` | Standard | Chapter |
+| Scene 09 | `Beat 1` | Standard | Standard |
 
-Suppose some Standard markers were applied earlier (`st:applied`) and others still show as changed. Set **Only when** to `mk:standard -st:applied`, set **From** to Standard, and **To** to Chapter. Only Standard markers that are not yet applied promote; already-applied Standard markers stay Standard for this card.
+#### One reel and take
 
-!!! info "Info"
-    `st:applied` means the marker already changed since open — useful for a second pass that should not re-promote markers you already fixed.
+Only when `re:A001 tk:1` · From To Do · To Completed
 
-### Markers that cannot change type
+| Clip's reel, take | Current Name | Current type | New type |
+|-------------------|--------------|--------------|----------|
+| `A001`, `1` | `Fix wind` | To Do | Completed |
+| `A001`, `2` | `Fix colour` | To Do | To Do |
 
-A few unusual markers (for example ones Final Cut did not write as a self-closing tag) cannot change type. Those rows show as a problem only if this card would try to change them. You can still rename their **names** with Prefix, Suffix, Rename To, and the other name cards.
+`re:` and `tk:` read the Info fields of the clip a marker sits on.
 
-!!! info "Info"
-    When type change is blocked, name cards still run — use [Rename To](/user-guide/operations/rename-to) or [Prefix](/user-guide/operations/prefix) if only the title needed fixing.
+#### Markers not yet changed
 
-!!! info "Info"
-    Hidden markers outside a clip's used range stay out of the list unless Search includes `st:hidden`.
+Only when `-st:applied` · From Standard · To Chapter
 
-!!! guide "[Operations](/user-guide/operations) · [Search](/user-guide/search)"
+| Changed by an earlier Apply | Current type | New type |
+|-----------------------------|--------------|----------|
+| No | Standard | Chapter |
+| Yes | Standard | Standard |
+
+`st:applied` finds rows changed by an earlier Apply since the file was opened, so a second pass leaves them alone.
+
+#### Hidden markers
+
+Hidden markers are outside the used part of their clip, so Final Cut Pro does not show them. They are not listed, or changed, unless Search includes `st:hidden`.
+
+!!! guide "[Using Marker Type](/in-action/using-marker-type/)"
+
+!!! guide "[Operations](/user-guide/operations)"

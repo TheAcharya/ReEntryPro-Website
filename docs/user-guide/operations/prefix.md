@@ -9,113 +9,208 @@ icon: octicons/move-to-start-24
 Prefix
 ///
 
-Add text at the **start** of the name. The field accepts plain text, [Metadata Tags](/user-guide/metadata-tags), or both.
+Add text to the start of the name. The text can mix what you type with [Metadata Tags](/user-guide/metadata-tags).
+
+<hr>
 
 ## Parameters
 
-| Field | What it does |
-|-------|----------------|
-| **Prefix** | Text and optional tags inserted before the current name |
+### Prefix
+
+The text to add in front of the name. Type text, insert [Metadata Tags](/user-guide/metadata-tags) with the + button, or both. Empty adds nothing.
 
 !!! info "Info"
-    Prefix runs on the name left by cards **above** it. Put [Change Case](/user-guide/operations/change-case) or [Trim](/user-guide/operations/trim) higher when those should run on the original spelling first.
+    What you type is always kept as typed, including spaces, brackets, and `$1`. Only a tag inserted with + is a tag; typing `[Project]` gives the text `[Project]`.
 
-!!! guide "[Using Prefix](/in-action/using-prefix.md/)"
+!!! info "Info"
+    If a tag has no value for a row (for example No Project), that row keeps its name and a grey note says why. See [Missing tags](/user-guide/metadata-tags/#missing-tags).
+
+### Applies to
+
+Which kinds of row this card changes: All Items <span class="md-badge">Default</span>, or any set of kinds you tick. It only narrows: the card never reaches a row the selection, the Filter, or Search leaves out. See [Applies to](/user-guide/operations/#applies-to).
+
+### Only when
+
+A search that a row must match for this card to change it, written like the list's [Search](/user-guide/search) (for example `mk:chapter` or `sc:*`). Empty means every row. It reads each row as it is before the cards run. See [Only when](/user-guide/operations/#only-when).
 
 <hr>
 
 ## Examples
 
-### Fixed prefix
+### Basic
 
-Suppose the Current Name is `Wide`. Type `Sc12_` into the **Prefix** field. The New Name becomes `Sc12_Wide`.
+#### Fixed text
 
-!!! info "Info"
-    Fixed text is always literal — including `$1`, brackets, and spaces. It is never interpreted as a capture from [Regular Expression](/user-guide/operations/regular-expression).
+Prefix `Sc12_`
 
-### Clip name as prefix
+| Current Name | New Name |
+|--------------|----------|
+| `Wide` | `Sc12_Wide` |
 
-Suppose the Current Name is `Pickup` and that row’s Clip Name is `A001_C004`. Insert the `Clip Name` Metadata Tag into **Prefix**, then type `_` after it. The New Name becomes `A001_C004_Pickup`.
+#### Text with a space
 
-!!! info "Info"
-    Tags read each row’s own metadata (`Clip Name`, `Project`, etc.) — not another row’s preview. See [Metadata Tags](/user-guide/metadata-tags).
+Prefix `Draft␣` (`␣` marks a space)
 
-### Project and separator
+| Current Name | New Name |
+|--------------|----------|
+| `Interview` | `Draft Interview` |
 
-Suppose the Current Name is `OTS` and the Project is `Scene_09`. Insert the `Project` Metadata Tag into **Prefix**, then type `-` after it. The New Name becomes `Scene_09-OTS`.
+Spaces you type are kept.
 
-### Draft label
+### Tags
 
-Suppose the Current Name is `Interview`. Type `Draft ` (including the trailing space) into **Prefix**. The New Name becomes `Draft Interview`.
+Tags come from the + button; each one is explained in [Metadata Tags](/user-guide/metadata-tags).
 
-!!! info "Info"
-    Spaces you type in **Prefix** are kept — useful for readable labels. For a separator-only stem, [Rename To](/user-guide/operations/rename-to) can be clearer than Prefix plus [Suffix](/user-guide/operations/suffix).
+#### Clip name
 
-### Empty prefix
+Prefix the `Clip Name` tag, then `_`
 
-Suppose the Current Name is `Interview` and the **Prefix** field is empty. The card adds nothing, so the New Name stays `Interview`.
+| Current Name | Clip Name | New Name |
+|--------------|-----------|----------|
+| `Pickup` | `A001_C004` | `A001_C004_Pickup` |
 
-### Typed brackets stay literal
+#### Project and a separator
 
-Anything you type is ordinary text — it is never turned into a Metadata Tag. Suppose the Current Name is `Take`. If you type `$1 ` into **Prefix**, the New Name is `$1 Take`. If you type `[MUSIC]_`, those brackets stay literal characters in the name.
+Prefix the `Project` tag, then `-`
 
-!!! info "Info"
-    Only chips inserted from the tag picker become Metadata Tags — typed `[Project]` is not the `Project` tag.
+| Current Name | Project | New Name |
+|--------------|---------|----------|
+| `OTS` | `Scene_09` | `Scene_09-OTS` |
 
-### Two Prefix cards in the stack
+Each row reads its own project.
 
-Cards run from top to bottom, so a later Prefix sits further to the left. Suppose the Current Name is `Take`. Add one Prefix card with `A `, then another below it with `B `. After both run, the New Name is `B A Take`.
+### Edge cases
 
-!!! info "Info"
-    Stack order matters: the **lower** card’s prefix is outermost. Mirror with two [Suffix](/user-guide/operations/suffix) cards for trailing segments in reverse order.
+#### Empty Prefix
 
-### Missing tag
+Prefix empty
 
-Suppose the Current Name is `Wide` and the row has no Project. If **Prefix** uses the `Project` tag followed by `-`, the card cannot build a complete prefix. The New Name stays `Wide`, and a grey note such as **No Project** appears under it.
+| Current Name | New Name |
+|--------------|----------|
+| `Interview` | `Interview` |
 
-!!! info "Info"
-    If any required tag is missing, Prefix leaves the row unchanged — see [Metadata Tags](/user-guide/metadata-tags/#missing-tags). For empty Scene rows, `-sc:*` on **Only when** targets rows without a scene value.
+#### Typed brackets stay as text
 
-### Stack: chapter and to-do prefixes (Only when)
+| Prefix | Current Name | New Name |
+|--------|--------------|----------|
+| `$1␣` | `Take` | `$1 Take` |
+| `[MUSIC]_` | `Take` | `[MUSIC]_Take` |
 
-Suppose selected markers include Chapter row `Intro` and To Do row `Fix gate`. Leave **Applies to** on All Items for both cards. On the **top** Prefix card, type `CH – ` into **Prefix** and set **Only when** to `mk:chapter`. On the **second** Prefix card below it, type `TODO – ` into **Prefix** and set **Only when** to `mk:todo`. After both run, the New Names become `CH – Intro` and `TODO – Fix gate`. Clips and captions in the same selection keep their Current Names because neither card’s **Only when** matches them.
+#### Missing tag
 
-!!! info "Info"
-    Two Prefix cards with different `mk:` filters beat one card when Chapter and To Do need different stems. [Marker Type](/user-guide/operations/marker-type) changes type, not the prefix text.
+Prefix the `Project` tag, then `-`
 
-### Applies to: clips missing a scene value
+| Current Name | Project | New Name |
+|--------------|---------|----------|
+| `Wide` | *(none)* | `Wide` · No Project |
 
-Suppose clips are named `Wide` and `OTS`, and some have no Scene while others have `13A`. Tick **Clips** under **Applies to**, set **Only when** to `-sc:*`, and type `NO-SCENE_` into **Prefix**. Only clips with an empty Scene get the prefix (`NO-SCENE_Wide`); clips with a scene and all non-clip rows pass through unchanged.
+The row keeps its name, with a grey note.
 
-!!! info "Info"
-    `-sc:*` means “no Scene value”. To fill the empty Scene field itself rather than rename the clip, list the empty Metadata rows with `st:empty` in [Search](/user-guide/search).
+### In the stack
 
-### Only when: markers on the timeline
+#### Two Prefix cards
 
-Suppose browser clips are named `A001_C002` and timeline markers are named `Pickup`. Set **Only when** to `in:timeline kd:marker`, type `TL_` into **Prefix**, and leave **Applies to** on All Items. Timeline marker New Names become `TL_Pickup`; browser clips and project rows are unchanged.
+Card 1: Prefix `A␣` · Card 2: Prefix `B␣`
 
-!!! info "Info"
-    `in:timeline` and `in:browser` distinguish where the row lives — same Current Name on a browser clip and a timeline marker can get different prefixes.
+| Current Name | After card 1 | New Name |
+|--------------|--------------|----------|
+| `Take` | `A Take` | `B A Take` |
 
-### Only when: exclude chapter markers
+Cards run from top to bottom, so the lower card's prefix ends up first.
 
-Suppose markers mix Chapter `Part 1` and Standard `Sting`. Set **Only when** to `kd:marker -mk:chapter`, type `M_` into **Prefix**, and leave **Applies to** ticked for **Marker Names** only. Standard and To Do markers become `M_Sting` (and similar); Chapter markers are filtered out by **Only when** and keep `Part 1`.
+#### Chapter and To Do prefixes
 
-!!! info "Info"
-    Ticking **Marker Names** under [Applies to](/user-guide/operations/#applies-to) stops clip and caption rows from gaining `M_` even when they are selected.
+Card 1: Prefix `CH – ` · Only when `mk:chapter` · Card 2: Prefix `TODO – ` · Only when `mk:todo`
 
-### Applies to Metadata with Only when: empty Reel
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Chapter marker | `Intro` | `CH – Intro` |
+| To Do marker | `Fix gate` | `TODO – Fix gate` |
+| Clip | `Wide` | `Wide` |
 
-Press ++cmd+9++ (or leave All Items) so empty Info fields can appear, and put `st:empty` in Search if those rows are hidden. Tick **Metadata** under **Applies to**, set **Only when** to `kd:reel st:empty`, and type `TBD_` into **Prefix**. Empty Reel Metadata rows become `TBD_` (or `TBD_` plus whatever Current Name the empty field shows); Scene and Take Metadata rows, and non-empty Reel values, are left alone.
+Two cards with different Only when give different prefixes in one Apply.
 
-!!! info "Info"
-    Metadata row names reflect the Info field — prefixing an empty Reel is how you flag placeholders before fill-in. Saved operations keep **Only when**; Search does not.
+### With Applies to and Only when
 
-### Only when: camera name on browser clips
+#### Timeline markers only
 
-Suppose browser clips include `Wide` shot on Camera Name `Alexa` and `Wide` on another camera. Tick **Clips** under **Applies to**, set **Only when** to `cm:Alexa in:browser`, and type `ALX_` into **Prefix**. Matching browser clips become `ALX_Wide`; timeline instances and clips on other cameras keep their Current Names.
+Only when `in:timeline kd:marker` · Prefix `TL_`
 
-!!! info "Info"
-    `cm:` is the clip's Camera Name (its own, otherwise its media file's) — duplicate `Wide` labels split by camera without renaming every wide shot in the project.
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Marker on a timeline | `Pickup` | `TL_Pickup` |
+| Clip in the browser | `A001_C002` | `A001_C002` |
 
-!!! guide "[Suffix](/user-guide/operations/suffix) · [Metadata Tags](/user-guide/metadata-tags)"
+`in:timeline` is anything inside a project; `in:browser` is everything else.
+
+#### Every marker except chapters
+
+Applies to Marker Names · Only when `-mk:chapter` · Prefix `M_`
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Standard marker | `Sting` | `M_Sting` |
+| Chapter marker | `Part 1` | `Part 1` |
+
+#### Clips without a scene
+
+Applies to Clips · Only when `-sc:*` · Prefix `NO-SCENE_`
+
+| Row | Scene | Current Name | New Name |
+|-----|-------|--------------|----------|
+| Clip | *(none)* | `Wide` | `NO-SCENE_Wide` |
+| Clip | `13A` | `OTS` | `OTS` |
+
+`-sc:*` means "has no Scene". To fill in the Scene itself, list the empty Scene rows with `st:empty` in [Search](/user-guide/search).
+
+#### One camera in the browser
+
+Applies to Clips · Only when `cm:Alexa in:browser` · Prefix `ALX_`
+
+| Row | Camera Name | Current Name | New Name |
+|-----|-------------|--------------|----------|
+| Clip in the browser | `Alexa` | `Wide` | `ALX_Wide` |
+| Clip in the browser | `Venice` | `Wide` | `Wide` |
+
+`cm:` is the clip's Camera Name, its own or else its media file's.
+
+#### Multicam angles
+
+Only when `kd:angle` · Prefix `Cam␣`
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Multicam angle | `A` | `Cam A` |
+| Multicam angle | `B` | `Cam B` |
+| Multicam clip | `Interview` | `Interview` |
+
+`kd:angle` finds the angles of a multicam clip, listed under Multicam. Only the angle's name changes; clips still pick their angle the same way.
+
+#### Camera Angle inside a multicam clip
+
+Only when `kd:camera angle in:multicam` · Prefix `Boy-`
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Camera Angle · Cam 1 · Interview › A | `A` | `Boy-A` |
+| Camera Angle · Cam 1 (browser clip) | `A` | `A` |
+
+Final Cut Pro copies each angle's name into the Camera Angle of the clips inside it. Those copies are separate from the browser clips they came from; `in:multicam` finds them. Leave out `in:multicam` to change both.
+
+#### Empty Reel fields
+
+Show empty Info fields with `st:empty` in [Search](/user-guide/search).
+
+Applies to Metadata · Only when `kd:reel st:empty` · Prefix `TBD`
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Reel (empty) | *(empty)* | `TBD` |
+| Reel | `A001` | `A001` |
+| Scene (empty) | *(empty)* | *(empty)* |
+
+A Metadata row's name is the field's value, so this fills the empty Reel fields with a placeholder.
+
+!!! guide "[Using Prefix](/in-action/using-prefix/)"
+
+!!! guide "[Operations](/user-guide/operations)"
