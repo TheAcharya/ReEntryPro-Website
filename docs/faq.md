@@ -257,7 +257,3 @@ As an independent developer, we have elected to support the current major releas
 Yes, though the extent varied across different parts of the application. Reading Final Cut Pro XML relies on [OpenFCPXMLKit](https://github.com/TheAcharya/OpenFCPXMLKit), which was developed with substantial assistance from various large language models. The rest of the application was also developed with AI and LLM tools used alongside conventional review and testing.
 
 In short, AI played a meaningful role throughout the development process. All changes are reviewed and tested before release.
-
-## Why is ReEntry Pro a paid application?
-
-This is a fair and reasonable question. Generating revenue from application development has never been a particular interest or priority; it has always been, first and foremost, a side project undertaken for workflow experimentation. That said, developing software for the Apple ecosystem carries genuine and ongoing costs, not least the annual Apple Developer Programme fee. Given that [OpenFCPXMLKit](https://github.com/TheAcharya/OpenFCPXMLKit) is provided entirely free of charge and as open-source software, it seemed only fair to position **ReEntry Pro** as a modest paid application, offering a polished graphical interface — including the operation stack, live preview, Save, and Send — for those users who would rather not engage with the macOS Terminal or are unfamiliar with it.

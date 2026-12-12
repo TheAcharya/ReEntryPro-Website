@@ -14,36 +14,111 @@ social:
 
 ## Basic Setup
 
-1. [Create Your Configuration](/user-guide/configurations/#add-configuration).
-2. Select your desired Export Destination by clicking on the [Folder Icon](/user-guide/general/#export-folder).
-3. Duplicate the [Shot Data Notion Template](/user-guide/databases/#notion-template), then create your [Database Profile](/user-guide/databases). Click `Test Connection` before you save.
-4. Under [File](/user-guide/general/#extraction-format), set Extraction Format to that Database Profile.
-5. Set [Scene Number](/user-guide/general/#scene-number) and [Folder Format](/user-guide/general/#folder-format) under [File](/user-guide/general).
-6. Return to Configurations to [Update Active Configuration](/user-guide/configurations/#update-active-configuration).
+1. Open **ReEntry Pro**.
+2. Bring in a timeline or a library, in any of these ways:
+    - Drag a project or a library out of Final Cut Pro onto the **ReEntry Pro** window.
+    - Drop a `.fcpxml` or `.fcpxmld` file onto the window.
+    - Choose File › Open XML… (++cmd+o++).
+3. The list shows every item **ReEntry Pro** can rename, all ticked. Untick any row you want to leave alone.
 
 !!! info "Info"
-    This walkthrough extracts and uploads in one run. The app default is `Notion (No Upload)`, which writes a local Notion JSON manifest and PNGs only. `CSV` extracts are local only and do not appear in [Notion Queue](/user-guide/notion-queue). To extract first and upload later, see [Notion Queue](/in-action/notion-queue). Extraction begins as soon as a valid timeline is received.
+    The file or library you open is never changed. Apply changes the names inside **ReEntry Pro**, and Save or Send always write a new copy.
 
-## Final Cut Pro to Shot List
+## Demo
 
 <video class="docs-videojs" controls playsinline preload="auto" width="1920">
-  <source src="/assets/rp-in-action-using-find-replace.mp4" type="video/mp4">
+  <source src="/assets/rp-in-action-using-from-list.mp4" type="video/mp4">
 Your browser does not support the video tag.
 </video>
 
-<br>
+A short demo of the basics. The steps below go further.
 
-1. Drag and drop your `.fcpxml` or `.fcpxmld` file onto [Extract](/user-guide/extract), or drag a timeline / compound clip from Final Cut Pro.
-2. **Shot Data** will begin the extraction. If it cannot open the source stills, `Choose Media Folder` will appear — see [Choose Media Folder](/user-guide/extract#choose-media-folder).
-3. Extract runs to completion, then upload shows `Upload (n/total)`.
-4. **Shot Data** will write one PNG per shot and a Notion manifest into a uniquely named folder in your Export Destination, then upload that shot list to Notion.
-5. When the run finishes, press `Open Notion Database` to view the uploaded shot list, and `Show in Finder` to review the PNGs and manifest.
+<hr>
+
+## Step by Step
+
+### Paste a list of new names
+
+1. Press ++cmd+1++ to show only Marker Names.
+2. Choose From List from the card's menu.
+3. Type or paste the new names in Names, one per line, in the order the rows are listed.
+4. Check the status line under the list: it says how the list was read and how many rows it renames.
+5. Check the New Name column, then save or send the names, as described in [Save or send](#save-or-send).
+
+| Current Name | New Name |
+|--------------|----------|
+| `Marker 1` | `Intro` |
+| `Marker 2` | `Interview` |
+| `Marker 3` | `Outro` |
 
 !!! info "Info"
-    `Open Notion Database` appears after extract-and-upload. It is not shown for `Notion (No Upload)` or CSV. Option-click to open the database in your web browser.
+    A row past the end of the list keeps its name, with the note No list entry.
 
-<br>
+<hr>
 
-## Afterthoughts
+## More Examples
 
-Sample Text
+### Old and new names in pairs
+
+1. In Names, type one pair per line, such as `Room tone → RT`. A comma or tab works in place of `→`.
+
+| Current Name | New Name |
+|--------------|----------|
+| `Room tone` | `RT` |
+| `Footsteps` | `Footsteps` |
+
+Every row with that exact name is renamed.
+
+### Round trip through a spreadsheet
+
+1. Choose File › Export Current Names… (++option+shift+cmd+e++) and save the CSV.
+2. Open it in Numbers or Excel, and edit only the New Name column.
+3. On a From List card, choose Import… and pick the file.
+
+| Current Name | New Name in the sheet | Result |
+|--------------|-----------------------|--------|
+| `Room tone` | `Room tone 1` | `Room tone 1` |
+| `Room tone` | `Room tone 2` | `Room tone 2` |
+
+Each line matches its row by an ID, so rows with the same name can get different names.
+
+### Number dialogue captions in play order
+
+1. Choose Applies to Captions, and set Only when to `rl:dialogue`.
+2. Set List to In Order and Order to Timeline Order.
+3. In Names, type `DX-01`, `DX-02`, one per line.
+
+| Row | Plays at | New Name |
+|-----|----------|----------|
+| Dialogue caption | `00:00:02:00` | `DX-01` |
+| Dialogue caption | `00:00:10:00` | `DX-02` |
+
+### Fill empty Reel fields
+
+1. Type `st:empty` in Search, so empty Info fields appear.
+2. Set Only when to `kd:reel st:empty`.
+3. In Names, type `A001`, `A002`, one per line.
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Reel (empty) | *(empty)* | `A001` |
+| Reel (empty) | *(empty)* | `A002` |
+
+<hr>
+
+## Save or Send
+
+When the New Name column looks right, choose how to keep the names:
+
+| Button | Shortcut | What it does |
+|--------|----------|--------------|
+| Apply | ++cmd+s++ | Changes the names inside **ReEntry Pro**. Nothing is written yet, and Edit › Undo Rename takes it back |
+| Send to Final Cut Pro | ++option+cmd+s++ | Writes a renamed copy and opens it in Final Cut Pro, which asks which library to import it into |
+| Save | ++shift+cmd+s++ | Writes a new `.fcpxmld` or `.fcpxml` file |
+
+!!! info "Info"
+    Save and Send include the preview, so you can skip Apply. Final Cut Pro imports the renamed copy beside the original; the original is never changed.
+
+!!! guide "[From List](/user-guide/operations/from-list)"
+
+!!! guide "[Operations](/user-guide/operations)"

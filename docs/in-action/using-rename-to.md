@@ -14,36 +14,100 @@ social:
 
 ## Basic Setup
 
-1. [Create Your Configuration](/user-guide/configurations/#add-configuration).
-2. Select your desired Export Destination by clicking on the [Folder Icon](/user-guide/general/#export-folder).
-3. Duplicate the [Shot Data Notion Template](/user-guide/databases/#notion-template), then create your [Database Profile](/user-guide/databases). Click `Test Connection` before you save.
-4. Under [File](/user-guide/general/#extraction-format), set Extraction Format to that Database Profile.
-5. Set [Scene Number](/user-guide/general/#scene-number) and [Folder Format](/user-guide/general/#folder-format) under [File](/user-guide/general).
-6. Return to Configurations to [Update Active Configuration](/user-guide/configurations/#update-active-configuration).
+1. Open **ReEntry Pro**.
+2. Bring in a timeline or a library, in any of these ways:
+    - Drag a project or a library out of Final Cut Pro onto the **ReEntry Pro** window.
+    - Drop a `.fcpxml` or `.fcpxmld` file onto the window.
+    - Choose File › Open XML… (++cmd+o++).
+3. The list shows every item **ReEntry Pro** can rename, all ticked. Untick any row you want to leave alone.
 
 !!! info "Info"
-    This walkthrough extracts and uploads in one run. The app default is `Notion (No Upload)`, which writes a local Notion JSON manifest and PNGs only. `CSV` extracts are local only and do not appear in [Notion Queue](/user-guide/notion-queue). To extract first and upload later, see [Notion Queue](/in-action/notion-queue). Extraction begins as soon as a valid timeline is received.
+    The file or library you open is never changed. Apply changes the names inside **ReEntry Pro**, and Save or Send always write a new copy.
 
-## Final Cut Pro to Shot List
+## Demo
 
 <video class="docs-videojs" controls playsinline preload="auto" width="1920">
-  <source src="/assets/rp-in-action-using-find-replace.mp4" type="video/mp4">
+  <source src="/assets/rp-in-action-using-rename-to.mp4" type="video/mp4">
 Your browser does not support the video tag.
 </video>
 
-<br>
+A short demo of the basics. The steps below go further.
 
-1. Drag and drop your `.fcpxml` or `.fcpxmld` file onto [Extract](/user-guide/extract), or drag a timeline / compound clip from Final Cut Pro.
-2. **Shot Data** will begin the extraction. If it cannot open the source stills, `Choose Media Folder` will appear — see [Choose Media Folder](/user-guide/extract#choose-media-folder).
-3. Extract runs to completion, then upload shows `Upload (n/total)`.
-4. **Shot Data** will write one PNG per shot and a Notion manifest into a uniquely named folder in your Export Destination, then upload that shot list to Notion.
-5. When the run finishes, press `Open Notion Database` to view the uploaded shot list, and `Show in Finder` to review the PNGs and manifest.
+<hr>
+
+## Step by Step
+
+### Rebuild marker names from their project and clip
+
+1. Press ++cmd+1++ to show only Marker Names.
+2. Choose Rename To from the card's menu. New name starts as the Name tag, so nothing changes yet.
+3. Click before the Name tag. Press + and choose Project, type `_`, press + and choose Clip Name, and type `_`.
+4. Check the New Name column, then save or send the names, as described in [Save or send](#save-or-send).
+
+| Current Name | Project | Clip | New Name |
+|--------------|---------|------|----------|
+| `Pickup` | `Scene_12` | `A001_C003` | `Scene_12_A001_C003_Pickup` |
 
 !!! info "Info"
-    `Open Notion Database` appears after extract-and-upload. It is not shown for `Notion (No Upload)` or CSV. Option-click to open the database in your web browser.
+    If any tag has no value for a row, that row keeps its whole name, with a grey note such as No Project.
 
-<br>
+<hr>
 
-## Afterthoughts
+## More Examples
 
-Sample Text
+### One name for every row
+
+1. Delete the Name tag and type a new name, such as `TBD`.
+
+| Current Name | New Name |
+|--------------|----------|
+| `Wide` | `TBD` |
+
+### Label markers with their type
+
+1. Press ++cmd+1++ for Marker Names.
+2. Set New name to the Marker Type tag, `␣·␣`, and the Name tag.
+
+| Type | Current Name | New Name |
+|------|--------------|----------|
+| To Do | `Fix audio` | `To Do · Fix audio` |
+
+### Captions with their language
+
+1. Press ++cmd+8++ for Captions.
+2. Set New name to Caption Format, `-`, Caption Language, `:␣`, and Name.
+
+| Caption | Current Name | New Name |
+|---------|--------------|----------|
+| ITT, English | `Hello there` | `ITT-English: Hello there` |
+
+### Fill empty Scene fields
+
+1. Type `st:empty` in Search, so empty Info fields appear.
+2. Press ++cmd+9++ for Metadata.
+3. Set Only when to `kd:scene st:empty`.
+4. Delete the Name tag and type `TBD`.
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Scene (empty) | *(empty)* | `TBD` |
+| Scene | `13A` | `13A` |
+
+<hr>
+
+## Save or Send
+
+When the New Name column looks right, choose how to keep the names:
+
+| Button | Shortcut | What it does |
+|--------|----------|--------------|
+| Apply | ++cmd+s++ | Changes the names inside **ReEntry Pro**. Nothing is written yet, and Edit › Undo Rename takes it back |
+| Send to Final Cut Pro | ++option+cmd+s++ | Writes a renamed copy and opens it in Final Cut Pro, which asks which library to import it into |
+| Save | ++shift+cmd+s++ | Writes a new `.fcpxmld` or `.fcpxml` file |
+
+!!! info "Info"
+    Save and Send include the preview, so you can skip Apply. Final Cut Pro imports the renamed copy beside the original; the original is never changed.
+
+!!! guide "[Rename To](/user-guide/operations/rename-to)"
+
+!!! guide "[Operations](/user-guide/operations)"

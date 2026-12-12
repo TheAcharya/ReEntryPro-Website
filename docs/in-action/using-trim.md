@@ -14,36 +14,127 @@ social:
 
 ## Basic Setup
 
-1. [Create Your Configuration](/user-guide/configurations/#add-configuration).
-2. Select your desired Export Destination by clicking on the [Folder Icon](/user-guide/general/#export-folder).
-3. Duplicate the [Shot Data Notion Template](/user-guide/databases/#notion-template), then create your [Database Profile](/user-guide/databases). Click `Test Connection` before you save.
-4. Under [File](/user-guide/general/#extraction-format), set Extraction Format to that Database Profile.
-5. Set [Scene Number](/user-guide/general/#scene-number) and [Folder Format](/user-guide/general/#folder-format) under [File](/user-guide/general).
-6. Return to Configurations to [Update Active Configuration](/user-guide/configurations/#update-active-configuration).
+1. Open **ReEntry Pro**.
+2. Bring in a timeline or a library, in any of these ways:
+    - Drag a project or a library out of Final Cut Pro onto the **ReEntry Pro** window.
+    - Drop a `.fcpxml` or `.fcpxmld` file onto the window.
+    - Choose File › Open XML… (++cmd+o++).
+3. The list shows every item **ReEntry Pro** can rename, all ticked. Untick any row you want to leave alone.
 
 !!! info "Info"
-    This walkthrough extracts and uploads in one run. The app default is `Notion (No Upload)`, which writes a local Notion JSON manifest and PNGs only. `CSV` extracts are local only and do not appear in [Notion Queue](/user-guide/notion-queue). To extract first and upload later, see [Notion Queue](/in-action/notion-queue). Extraction begins as soon as a valid timeline is received.
+    The file or library you open is never changed. Apply changes the names inside **ReEntry Pro**, and Save or Send always write a new copy.
 
-## Final Cut Pro to Shot List
+## Demo
 
 <video class="docs-videojs" controls playsinline preload="auto" width="1920">
   <source src="/assets/rp-in-action-using-trim.mp4" type="video/mp4">
 Your browser does not support the video tag.
 </video>
 
-<br>
+A short demo of the basics. The steps below go further.
 
-1. Drag and drop your `.fcpxml` or `.fcpxmld` file onto [Extract](/user-guide/extract), or drag a timeline / compound clip from Final Cut Pro.
-2. **Shot Data** will begin the extraction. If it cannot open the source stills, `Choose Media Folder` will appear — see [Choose Media Folder](/user-guide/extract#choose-media-folder).
-3. Extract runs to completion, then upload shows `Upload (n/total)`.
-4. **Shot Data** will write one PNG per shot and a Notion manifest into a uniquely named folder in your Export Destination, then upload that shot list to Notion.
-5. When the run finishes, press `Open Notion Database` to view the uploaded shot list, and `Show in Finder` to review the PNGs and manifest.
+<hr>
+
+## Step by Step
+
+### Cut captions at a character
+
+1. Press ++cmd+8++ to show only Captions.
+2. Choose Trim from the card's menu. Trim type starts on Crop.
+3. In Text, type the character to cut at, such as `#`.
+4. Leave Position on Before, so the `#` and everything after it are removed.
+5. Check the New Name column, then save or send the names, as described in [Save or send](#save-or-send).
+
+| Current Name | New Name |
+|--------------|----------|
+| `Subtitle #1` | `Subtitle ` |
+| `Subtitle #2` | `Subtitle ` |
 
 !!! info "Info"
-    `Open Notion Database` appears after extract-and-upload. It is not shown for `Notion (No Upload)` or CSV. Option-click to open the database in your web browser.
+    Crop cuts at the first match only, and keeps the space in front of it. Add a second Trim card set to Spaces to tidy the end.
 
-<br>
+<hr>
 
-## Afterthoughts
+## More Examples
 
-Sample Text
+### Keep everything up to a character
+
+1. Choose Trim type Crop.
+2. Set Text to `_` and Position to After.
+
+| Current Name | New Name |
+|--------------|----------|
+| `Take_FINAL_v2` | `Take_` |
+
+### Tidy spaces
+
+1. Choose Trim type Spaces.
+2. Leave Position on Both to tidy the ends, or choose All to remove every space.
+
+| Position | Current Name | New Name |
+|----------|--------------|----------|
+| Both | `␣␣Wide Shot␣␣` | `Wide Shot` |
+| All | `␣␣Wide Shot␣␣` | `WideShot` |
+
+`␣` marks a space.
+
+### Remove characters by position
+
+1. Choose Trim type Character Range.
+2. Set From and To. Positive numbers count from the start (`1` is the first character), negative from the end (`-1` is the last).
+
+| From, To | Current Name | New Name |
+|----------|--------------|----------|
+| `1`, `1` | `Subtitle #1` | `ubtitle #1` |
+| `1`, `3` | `XX_Wide_YY` | `Wide_YY` |
+| `-2`, `-1` | `ABCDEF` | `ABCD` |
+
+### Remove a number of characters from the ends
+
+1. Choose Trim type First & Last Character.
+2. Set Count, and choose First, Last, or Both.
+
+| Count, Position | Current Name | New Name |
+|-----------------|--------------|----------|
+| `2`, First | `xxWideShotyy` | `WideShotyy` |
+| `2`, Both | `xxWideShotyy` | `WideShot` |
+
+### Remove characters you choose
+
+1. Choose Trim type Custom Characters.
+2. In Custom Characters, type the characters, such as `_-`.
+3. Choose Both for the ends, or All for everywhere.
+
+| Position | Current Name | New Name |
+|----------|--------------|----------|
+| Both | `__Wide__Shot__` | `Wide__Shot` |
+| All | `A_B-C__D` | `ABCD` |
+
+### Trim only temp-style To Do markers
+
+1. Choose Trim type Crop, set Text to `__`, and leave Position on Before.
+2. In Only when, type `nm:temp|tmp mk:todo`.
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| To Do marker | `Pickup__TEMP` | `Pickup` |
+| Chapter marker | `Pickup__FINAL` | `Pickup__FINAL` |
+
+<hr>
+
+## Save or Send
+
+When the New Name column looks right, choose how to keep the names:
+
+| Button | Shortcut | What it does |
+|--------|----------|--------------|
+| Apply | ++cmd+s++ | Changes the names inside **ReEntry Pro**. Nothing is written yet, and Edit › Undo Rename takes it back |
+| Send to Final Cut Pro | ++option+cmd+s++ | Writes a renamed copy and opens it in Final Cut Pro, which asks which library to import it into |
+| Save | ++shift+cmd+s++ | Writes a new `.fcpxmld` or `.fcpxml` file |
+
+!!! info "Info"
+    Save and Send include the preview, so you can skip Apply. Final Cut Pro imports the renamed copy beside the original; the original is never changed.
+
+!!! guide "[Trim](/user-guide/operations/trim)"
+
+!!! guide "[Operations](/user-guide/operations)"

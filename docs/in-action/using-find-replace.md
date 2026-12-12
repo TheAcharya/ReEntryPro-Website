@@ -14,36 +14,115 @@ social:
 
 ## Basic Setup
 
-1. [Create Your Configuration](/user-guide/configurations/#add-configuration).
-2. Select your desired Export Destination by clicking on the [Folder Icon](/user-guide/general/#export-folder).
-3. Duplicate the [Shot Data Notion Template](/user-guide/databases/#notion-template), then create your [Database Profile](/user-guide/databases). Click `Test Connection` before you save.
-4. Under [File](/user-guide/general/#extraction-format), set Extraction Format to that Database Profile.
-5. Set [Scene Number](/user-guide/general/#scene-number) and [Folder Format](/user-guide/general/#folder-format) under [File](/user-guide/general).
-6. Return to Configurations to [Update Active Configuration](/user-guide/configurations/#update-active-configuration).
+1. Open **ReEntry Pro**.
+2. Bring in a timeline or a library, in any of these ways:
+    - Drag a project or a library out of Final Cut Pro onto the **ReEntry Pro** window.
+    - Drop a `.fcpxml` or `.fcpxmld` file onto the window.
+    - Choose File › Open XML… (++cmd+o++).
+3. The list shows every item **ReEntry Pro** can rename, all ticked. Untick any row you want to leave alone.
 
 !!! info "Info"
-    This walkthrough extracts and uploads in one run. The app default is `Notion (No Upload)`, which writes a local Notion JSON manifest and PNGs only. `CSV` extracts are local only and do not appear in [Notion Queue](/user-guide/notion-queue). To extract first and upload later, see [Notion Queue](/in-action/notion-queue). Extraction begins as soon as a valid timeline is received.
+    The file or library you open is never changed. Apply changes the names inside **ReEntry Pro**, and Save or Send always write a new copy.
 
-## Final Cut Pro to Shot List
+## Demo
 
 <video class="docs-videojs" controls playsinline preload="auto" width="1920">
   <source src="/assets/rp-in-action-using-find-replace.mp4" type="video/mp4">
 Your browser does not support the video tag.
 </video>
 
-<br>
+A short demo of the basics. The steps below go further.
 
-1. Drag and drop your `.fcpxml` or `.fcpxmld` file onto [Extract](/user-guide/extract), or drag a timeline / compound clip from Final Cut Pro.
-2. **Shot Data** will begin the extraction. If it cannot open the source stills, `Choose Media Folder` will appear — see [Choose Media Folder](/user-guide/extract#choose-media-folder).
-3. Extract runs to completion, then upload shows `Upload (n/total)`.
-4. **Shot Data** will write one PNG per shot and a Notion manifest into a uniquely named folder in your Export Destination, then upload that shot list to Notion.
-5. When the run finishes, press `Open Notion Database` to view the uploaded shot list, and `Show in Finder` to review the PNGs and manifest.
+<hr>
+
+## Step by Step
+
+### Rename every marker
+
+1. Press ++cmd+1++ to show only Marker Names.
+2. In the sidebar, choose Find & Replace from the card's menu. A new stack starts with this card.
+3. In Find, type the word to replace, such as `Marker`.
+4. In Replace, type the new word, such as `Shot`.
+5. Check the New Name column. The text being removed shows in red under Current Name, and the new text in green under New Name.
+6. Save or send the names, as described in [Save or send](#save-or-send).
+
+| Current Name | New Name |
+|--------------|----------|
+| `Marker 1` | `Shot 1` |
+| `Marker 2` | `Shot 2` |
 
 !!! info "Info"
-    `Open Notion Database` appears after extract-and-upload. It is not shown for `Notion (No Upload)` or CSV. Option-click to open the database in your web browser.
-    
-<br>
+    Find is matched ignoring letter case, so `marker` also finds `Marker`. Turn on Case sensitive to match the exact case.
 
-## Afterthoughts
+<hr>
 
-Sample Text
+## More Examples
+
+### Replace only the first or last match
+
+1. Set Find to `take` and Replace to `Take`.
+2. Under Occurrence, choose First (or Last).
+
+| Occurrence | Current Name | New Name |
+|------------|--------------|----------|
+| First | `take_take_take` | `Take_take_take` |
+| Last | `take_take_take` | `take_take_Take` |
+
+### Delete a word
+
+1. Set Find to `_TEMP`.
+2. Leave Replace empty.
+
+| Current Name | New Name |
+|--------------|----------|
+| `Wide_TEMP` | `Wide` |
+
+### Keep each name's letter case
+
+1. Set Find to `cat` and Replace to `dog`.
+2. Leave Case sensitive off and turn on Match case.
+
+| Current Name | New Name |
+|--------------|----------|
+| `Cat and CAT and cat` | `Dog and DOG and dog` |
+
+### Put the clip's name in
+
+1. Press ++cmd+1++ for Marker Names.
+2. Set Find to `TEMP`.
+3. In Replace, press + and choose Clip Name.
+
+| Current Name | Clip | New Name |
+|--------------|------|----------|
+| `TEMP` | `A001_C002` | `A001_C002` |
+
+### Change only chapter markers in one project
+
+1. Set Find to `Draft` and Replace to `Final`.
+2. In Only when, type `mk:chapter pj:Scene 13`.
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| Chapter marker in Scene 13 | `Draft – intro` | `Final – intro` |
+| To Do marker in Scene 13 | `Draft – fix` | `Draft – fix` |
+
+Only when picks the rows this card changes; every other row passes through. See [Only when](/user-guide/operations/#only-when).
+
+<hr>
+
+## Save or Send
+
+When the New Name column looks right, choose how to keep the names:
+
+| Button | Shortcut | What it does |
+|--------|----------|--------------|
+| Apply | ++cmd+s++ | Changes the names inside **ReEntry Pro**. Nothing is written yet, and Edit › Undo Rename takes it back |
+| Send to Final Cut Pro | ++option+cmd+s++ | Writes a renamed copy and opens it in Final Cut Pro, which asks which library to import it into |
+| Save | ++shift+cmd+s++ | Writes a new `.fcpxmld` or `.fcpxml` file |
+
+!!! info "Info"
+    Save and Send include the preview, so you can skip Apply. Final Cut Pro imports the renamed copy beside the original; the original is never changed.
+
+!!! guide "[Find & Replace](/user-guide/operations/find-replace)"
+
+!!! guide "[Operations](/user-guide/operations)"

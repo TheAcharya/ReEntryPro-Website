@@ -14,36 +14,108 @@ social:
 
 ## Basic Setup
 
-1. [Create Your Configuration](/user-guide/configurations/#add-configuration).
-2. Select your desired Export Destination by clicking on the [Folder Icon](/user-guide/general/#export-folder).
-3. Duplicate the [Shot Data Notion Template](/user-guide/databases/#notion-template), then create your [Database Profile](/user-guide/databases). Click `Test Connection` before you save.
-4. Under [File](/user-guide/general/#extraction-format), set Extraction Format to that Database Profile.
-5. Set [Scene Number](/user-guide/general/#scene-number) and [Folder Format](/user-guide/general/#folder-format) under [File](/user-guide/general).
-6. Return to Configurations to [Update Active Configuration](/user-guide/configurations/#update-active-configuration).
+1. Open **ReEntry Pro**.
+2. Bring in a timeline or a library, in any of these ways:
+    - Drag a project or a library out of Final Cut Pro onto the **ReEntry Pro** window.
+    - Drop a `.fcpxml` or `.fcpxmld` file onto the window.
+    - Choose File › Open XML… (++cmd+o++).
+3. The list shows every item **ReEntry Pro** can rename, all ticked. Untick any row you want to leave alone.
 
 !!! info "Info"
-    This walkthrough extracts and uploads in one run. The app default is `Notion (No Upload)`, which writes a local Notion JSON manifest and PNGs only. `CSV` extracts are local only and do not appear in [Notion Queue](/user-guide/notion-queue). To extract first and upload later, see [Notion Queue](/in-action/notion-queue). Extraction begins as soon as a valid timeline is received.
+    The file or library you open is never changed. Apply changes the names inside **ReEntry Pro**, and Save or Send always write a new copy.
 
-## Final Cut Pro to Shot List
+## Demo
 
 <video class="docs-videojs" controls playsinline preload="auto" width="1920">
-  <source src="/assets/rp-in-action-using-find-replace.mp4" type="video/mp4">
+  <source src="/assets/rp-in-action-using-number-sequence.mp4" type="video/mp4">
 Your browser does not support the video tag.
 </video>
 
-<br>
+A short demo of the basics. The steps below go further.
 
-1. Drag and drop your `.fcpxml` or `.fcpxmld` file onto [Extract](/user-guide/extract), or drag a timeline / compound clip from Final Cut Pro.
-2. **Shot Data** will begin the extraction. If it cannot open the source stills, `Choose Media Folder` will appear — see [Choose Media Folder](/user-guide/extract#choose-media-folder).
-3. Extract runs to completion, then upload shows `Upload (n/total)`.
-4. **Shot Data** will write one PNG per shot and a Notion manifest into a uniquely named folder in your Export Destination, then upload that shot list to Notion.
-5. When the run finishes, press `Open Notion Database` to view the uploaded shot list, and `Show in Finder` to review the PNGs and manifest.
+<hr>
+
+## Step by Step
+
+### Number markers in the order they play
+
+1. Press ++cmd+1++ to show only Marker Names.
+2. Choose Number Sequence from the card's menu. Use original names is on, so each marker keeps its name and gains a number.
+3. In Order, choose Timeline Order.
+4. Check the New Name column, then save or send the names, as described in [Save or send](#save-or-send).
+
+| Plays at | Current Name | New Name |
+|----------|--------------|----------|
+| `00:00:05:00` | `Beat` | `Beat 01` |
+| `00:00:12:00` | `Beat` | `Beat 02` |
 
 !!! info "Info"
-    `Open Notion Database` appears after extract-and-upload. It is not shown for `Notion (No Upload)` or CSV. Option-click to open the database in your web browser.
+    Only the rows this card changes are counted: selected, visible, and matching Applies to and Only when.
 
-<br>
+<hr>
 
-## Afterthoughts
+## More Examples
 
-Sample Text
+### One base name for every row
+
+1. Turn off Use original names.
+2. In Base name, type `Shot`.
+3. In Location, choose Before name.
+
+| Current Name | New Name |
+|--------------|----------|
+| `Wide` | `01 Shot` |
+| `OTS` | `02 Shot` |
+
+### Leave room between numbers
+
+1. Set Starting number to `10`, Step to `10`, and Number of digits to `3`.
+2. Choose Separator Hyphen (-).
+
+| Current Name | New Name |
+|--------------|----------|
+| `Wide` | `Wide-010` |
+| `OTS` | `OTS-020` |
+| `CU` | `CU-030` |
+
+### Start again in each project
+
+1. Turn on Restart for each project.
+
+| Project | Current Name | New Name |
+|---------|--------------|----------|
+| Scene_01 | `Wide` | `Wide 01` |
+| Scene_01 | `CU` | `CU 02` |
+| Scene_02 | `Wide` | `Wide 01` |
+
+### Number only To Do markers
+
+1. Set Only when to `mk:todo`.
+2. Choose Separator Underscore (_).
+
+| Row | Current Name | New Name |
+|-----|--------------|----------|
+| To Do marker | `Task A` | `Task A_01` |
+| Chapter marker | `Intro` | `Intro` |
+| To Do marker | `Task B` | `Task B_02` |
+
+Rows that do not match take no number, so the count has no gaps.
+
+<hr>
+
+## Save or Send
+
+When the New Name column looks right, choose how to keep the names:
+
+| Button | Shortcut | What it does |
+|--------|----------|--------------|
+| Apply | ++cmd+s++ | Changes the names inside **ReEntry Pro**. Nothing is written yet, and Edit › Undo Rename takes it back |
+| Send to Final Cut Pro | ++option+cmd+s++ | Writes a renamed copy and opens it in Final Cut Pro, which asks which library to import it into |
+| Save | ++shift+cmd+s++ | Writes a new `.fcpxmld` or `.fcpxml` file |
+
+!!! info "Info"
+    Save and Send include the preview, so you can skip Apply. Final Cut Pro imports the renamed copy beside the original; the original is never changed.
+
+!!! guide "[Number Sequence](/user-guide/operations/number-sequence)"
+
+!!! guide "[Operations](/user-guide/operations)"
