@@ -9,66 +9,43 @@ You can use keyboard shortcuts to quickly accomplish common tasks in **ReEntry P
 !!! info "Info"
     Some keyboard shortcuts can be changed in System Settings and may not match what is listed here.
 
-## File
+## File Menu
 
-| Command | Shortcut |
-|---------|----------|
-| Open XML… | ++cmd+o++ |
-| Apply | ++cmd+s++ |
-| Save | ++shift+cmd+s++ |
-| Send to Final Cut Pro | ++option+cmd+s++ |
-| Export Rename Report… | ++shift+cmd+e++ |
-| Export Current Names… | ++option+shift+cmd+e++ |
-| Clean Cache | ++cmd+k++ |
+| Action | Shortcut |
+|---|---|
+| [Open XML…](/user-guide/main-window/#opening-a-document) | ++cmd+o++ |
+| [Apply](/user-guide/main-window/#apply-save-and-send) | ++cmd+s++ |
+| [Save](/user-guide/main-window/#apply-save-and-send) | ++shift+cmd+s++ |
+| [Send to Final Cut Pro](/user-guide/main-window/#apply-save-and-send) | ++option+cmd+s++ |
+| [Export Rename Report…](/user-guide/main-window/#export-rename-report) | ++shift+cmd+e++ |
+| [Export Current Names…](/user-guide/main-window/#export-current-names) | ++option+shift+cmd+e++ |
+| [Clean Cache](/user-guide/main-window/#cache) | ++cmd+k++ |
 | Close | ++cmd+w++ |
 
-!!! info "Info"
-    ++cmd+s++ is Apply. Save is ++shift+cmd+s++. Close stays on ++cmd+w++.
+## Edit Menu
 
-## Edit
+| Action | Shortcut |
+|---|---|
+| Undo Rename | ++cmd+z++ |
+| Redo Rename | ++shift+cmd+z++ |
 
-| Command | Shortcut |
-|---------|----------|
-| Undo Rename / Undo Typing | ++cmd+z++ |
-| Redo Rename / Redo Typing | ++shift+cmd+z++ |
+## Filter Menu
 
-!!! info "Info"
-    While a text field is being edited (search, an operation field, Settings, Save Operation), ++cmd+z++ / ++shift+cmd+z++ undo and redo typing and never fall back to a rename. Otherwise they undo and redo Apply batches (up to 100 each).
-
-## Operation
-
-| Command | Shortcut |
-|---------|----------|
-| Select All Items | — (menu) |
-| Deselect All Items | — (menu) |
-| Save Operation | — (menu) |
-
-## Filter
-
-| Command | Shortcut |
-|---------|----------|
-| All Items | ++cmd+0++ |
-| Marker Names | ++cmd+1++ |
-| Marker Notes | ++cmd+2++ |
-| Projects | ++cmd+3++ |
-| Clips | ++cmd+4++ |
-| Compound Clips | ++cmd+5++ |
-| Multicam | ++cmd+6++ |
-| Synchronized Clips | ++cmd+7++ |
-| Captions | ++cmd+8++ |
-| Metadata | ++cmd+9++ |
-
-!!! info "Info"
-    Filter shortcuts work even when no document is open. They appear on the Filter menu and on the toolbar filter popover.
+| Action | Shortcut |
+|---|---|
+| [All Items](/user-guide/main-window/#kind-filter) | ++cmd+0++ |
+| [Marker Names](/user-guide/main-window/#kind-filter) | ++cmd+1++ |
+| [Marker Notes](/user-guide/main-window/#kind-filter) | ++cmd+2++ |
+| [Projects](/user-guide/main-window/#kind-filter) | ++cmd+3++ |
+| [Clips](/user-guide/main-window/#clips-and-media-types) | ++cmd+4++ |
+| [Compound Clips](/user-guide/main-window/#kind-filter) | ++cmd+5++ |
+| [Multicam](/user-guide/main-window/#multicam-angles) | ++cmd+6++ |
+| [Synchronized Clips](/user-guide/main-window/#kind-filter) | ++cmd+7++ |
+| [Captions](/user-guide/main-window/#captions) | ++cmd+8++ |
+| [Metadata](/user-guide/main-window/#metadata) | ++cmd+9++ |
 
 ## Settings
 
-| Command | Shortcut |
-|---------|----------|
-| Settings… | ++cmd+,++ |
-
-## See also
-
-- [Main Window](/user-guide/main-window) — Apply, Save, Send, selection, hand rename, exports
-- [Operations](/user-guide/operations) — stack, Applies to, Only when, Save / Load
-- [Search](/user-guide/search) — short codes, `|`, `*`
+| Action | Shortcut |
+|---|---|
+| [Settings…](/user-guide/settings) | ++cmd+comma++ |

@@ -31,9 +31,7 @@ social:
 Your browser does not support the video tag.
 </video>
 
-A short demo of the basics. The steps below go further.
-
-<hr>
+<br>
 
 ## Step by Step
 
@@ -43,7 +41,7 @@ A short demo of the basics. The steps below go further.
 2. Press ++cmd+3++ to show only Projects.
 3. Choose Suffix from the card's menu.
 4. In Suffix, type `-`, then press + and choose Event.
-5. Check the New Name column, then save or send the names, as described in [Save or send](#save-or-send).
+5. Check the New Name column, then save or send the names, as described in [Save or Send](#save-or-send).
 
 | Current Name | Event | New Name |
 |--------------|-------|----------|
@@ -52,8 +50,6 @@ A short demo of the basics. The steps below go further.
 
 !!! info "Info"
     A project dragged out of Final Cut Pro on its own often has no event in the file, so its rows show No Event. Export the library, or drag it in, to include the event.
-
-<hr>
 
 ## More Examples
 
@@ -97,8 +93,6 @@ A short demo of the basics. The steps below go further.
 
 One Apply changes both the name and the marker type.
 
-<hr>
-
 ## Save or Send
 
 When the New Name column looks right, choose how to keep the names:
@@ -111,7 +105,3 @@ When the New Name column looks right, choose how to keep the names:
 
 !!! info "Info"
     Save and Send include the preview, so you can skip Apply. Final Cut Pro imports the renamed copy beside the original; the original is never changed.
-
-!!! guide "[Suffix](/user-guide/operations/suffix)"
-
-!!! guide "[Operations](/user-guide/operations)"

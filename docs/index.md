@@ -19,10 +19,12 @@ The advanced batch renaming application crafted for [Final Cut Pro](https://www.
 ## Core Features
 
 - Batch rename markers, clips, captions, and metadata from Final Cut Pro timelines and libraries
-- Mix and stack any of 10 rename operations in any order, with live before-and-after previews
-- Save and Load reusable operation stacks for repeatable workflows across projects
+- Stack any of 10 rename operations in any order, with a live before-and-after preview
 - Target exact items with Applies to, Only when, and metadata-aware Search short codes
-- Build dynamic names with Metadata Tags in Rename To, Prefix, and Suffix
+- Build dynamic names with Metadata Tags such as Clip Name, Scene, and Timecode
+- Rename from a list, or export current names to a spreadsheet and bring them back
+- Change marker types in bulk, such as To Do to Completed
+- Save and Load reusable operation stacks for repeatable workflows across projects
 - Drag and drop `.fcpxml` / `.fcpxmld` files, or drag timelines and libraries directly from Final Cut Pro
 - Lossless saving: your original file is never touched, and every save goes to a fresh copy for Final Cut Pro
 - Written in Apple Swift language and SwiftUI framework
@@ -47,11 +49,11 @@ The advanced batch renaming application crafted for [Final Cut Pro](https://www.
 - Marker Names
 - Marker Notes
 - Projects
-- Clips
+- Clips (Video, Audio, Stills & Layered Graphics)
 - Compound Clips
-- Multicam
+- Multicam (Clips & Angles)
 - Synchronized Clips
-- Captions
+- Captions (ITT, SRT & CEA-608)
 - Metadata (Limited)
 
 ## Demo
@@ -106,11 +108,6 @@ Regular Expression
 Trim
 ///
 
-![](/assets/rp-operations-06.png)
-/// caption
-Rename To
-///
-
 ![](/assets/rp-operations-04.png)
 /// caption
 Suffix
@@ -151,8 +148,7 @@ From List
 macOS 26.0 or later<br>
 Final Cut Pro 12.0 (Lifetime / Perpetual Version) or later<br>
 Final Cut Pro Creator Studio 12.0 (Subscription Version) or later<br>
-Runs only on Apple silicon Macs<br>
-Internet connection is necessary for Notion upload
+Runs only on Apple silicon Macs
 
 ## Use Cases
 

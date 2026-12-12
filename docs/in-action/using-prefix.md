@@ -31,9 +31,7 @@ social:
 Your browser does not support the video tag.
 </video>
 
-A short demo of the basics. The steps below go further.
-
-<hr>
+<br>
 
 ## Step by Step
 
@@ -42,7 +40,7 @@ A short demo of the basics. The steps below go further.
 1. Press ++cmd+4++ to show only Clips.
 2. Choose Prefix from the card's menu.
 3. In Prefix, type the text to add, such as `Sc12_`.
-4. Check the New Name column, then save or send the names, as described in [Save or send](#save-or-send).
+4. Check the New Name column, then save or send the names, as described in [Save or Send](#save-or-send).
 
 | Current Name | New Name |
 |--------------|----------|
@@ -51,8 +49,6 @@ A short demo of the basics. The steps below go further.
 
 !!! info "Info"
     Spaces you type are kept, so `Draft␣` gives `Draft Interview`.
-
-<hr>
 
 ## More Examples
 
@@ -101,8 +97,6 @@ If a row has no value for a tag, it keeps its name and a grey note such as No Pr
 
 Cards run from top to bottom, and each one changes only the rows its Only when finds.
 
-<hr>
-
 ## Save or Send
 
 When the New Name column looks right, choose how to keep the names:
@@ -115,7 +109,3 @@ When the New Name column looks right, choose how to keep the names:
 
 !!! info "Info"
     Save and Send include the preview, so you can skip Apply. Final Cut Pro imports the renamed copy beside the original; the original is never changed.
-
-!!! guide "[Prefix](/user-guide/operations/prefix)"
-
-!!! guide "[Operations](/user-guide/operations)"

@@ -31,9 +31,7 @@ social:
 Your browser does not support the video tag.
 </video>
 
-A short demo of the basics. The steps below go further.
-
-<hr>
+<br>
 
 ## Step by Step
 
@@ -44,7 +42,7 @@ A short demo of the basics. The steps below go further.
 3. In Find, type the word to replace, such as `Marker`.
 4. In Replace, type the new word, such as `Shot`.
 5. Check the New Name column. The text being removed shows in red under Current Name, and the new text in green under New Name.
-6. Save or send the names, as described in [Save or send](#save-or-send).
+6. Save or send the names, as described in [Save or Send](#save-or-send).
 
 | Current Name | New Name |
 |--------------|----------|
@@ -53,8 +51,6 @@ A short demo of the basics. The steps below go further.
 
 !!! info "Info"
     Find is matched ignoring letter case, so `marker` also finds `Marker`. Turn on Case sensitive to match the exact case.
-
-<hr>
 
 ## More Examples
 
@@ -108,8 +104,6 @@ A short demo of the basics. The steps below go further.
 
 Only when picks the rows this card changes; every other row passes through. See [Only when](/user-guide/operations/#only-when).
 
-<hr>
-
 ## Save or Send
 
 When the New Name column looks right, choose how to keep the names:
@@ -122,7 +116,3 @@ When the New Name column looks right, choose how to keep the names:
 
 !!! info "Info"
     Save and Send include the preview, so you can skip Apply. Final Cut Pro imports the renamed copy beside the original; the original is never changed.
-
-!!! guide "[Find & Replace](/user-guide/operations/find-replace)"
-
-!!! guide "[Operations](/user-guide/operations)"

@@ -31,9 +31,7 @@ social:
 Your browser does not support the video tag.
 </video>
 
-A short demo of the basics. The steps below go further.
-
-<hr>
+<br>
 
 ## Step by Step
 
@@ -43,7 +41,7 @@ A short demo of the basics. The steps below go further.
 2. Choose Marker Type from the card's menu.
 3. Set From to To Do and To to Completed.
 4. Check the New Name column: each change shows as a green To Do → Completed line under the name.
-5. Save or send, as described in [Save or send](#save-or-send).
+5. Save or send, as described in [Save or Send](#save-or-send).
 
 | Type | Current Name | New type |
 |------|--------------|----------|
@@ -52,8 +50,6 @@ A short demo of the basics. The steps below go further.
 
 !!! info "Info"
     Marker Type changes only marker names, so it has no Applies to. Use From to choose by type, and Only when for anything else.
-
-<hr>
 
 ## More Examples
 
@@ -96,8 +92,6 @@ A short demo of the basics. The steps below go further.
 
 The second card sees the type the first card left.
 
-<hr>
-
 ## Save or Send
 
 When the New Name column looks right, choose how to keep the names:
@@ -110,7 +104,3 @@ When the New Name column looks right, choose how to keep the names:
 
 !!! info "Info"
     Save and Send include the preview, so you can skip Apply. Final Cut Pro imports the renamed copy beside the original; the original is never changed.
-
-!!! guide "[Marker Type](/user-guide/operations/marker-type)"
-
-!!! guide "[Operations](/user-guide/operations)"

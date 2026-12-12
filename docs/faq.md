@@ -16,34 +16,130 @@ Yes. **ReEntry Pro** opens both timeline and library Final Cut Pro XML — a sin
 
 See also [Opening a document](/user-guide/main-window/#opening-a-document).
 
-## Does ReEntry Pro modify the file I opened?
+## Can I open several files at once?
 
-No. The file or library you open is never overwritten. Save and Send always write a new copy. Suggested Save names add `-ReEntry Pro` to the original stem.
+Yes. Choose several files in File › Open XML…, or drop several onto the window. Each document's rows appear in the same list, and one stack renames them all.
 
-## What is the difference between Apply, Save, and Send?
+| Action | With several documents open |
+|--------|-----------------------------|
+| Apply | Renames rows in every document |
+| Save | Works with one document at a time; clear the others first |
+| Send to Final Cut Pro | Sends every document that has renamed items |
+| Export Current Names | One spreadsheet, with a Document column |
 
-- Apply (++cmd+s++) commits the New Name preview (and any Marker Type changes) in the open document. Nothing is written to disk yet. You can Undo / Redo those batches from the Edit menu.
-- Save (++shift+cmd+s++) writes a new `.fcpxml` or `.fcpxmld`. Save works with one open document at a time.
-- Send to Final Cut Pro (++option+cmd+s++) writes a renamed copy and opens it in Final Cut Pro. Only documents that actually have renamed items are sent.
+If some files fail to open, the others stay open and an alert names each failed file.
 
-See also [Apply, Save, and Send](/user-guide/main-window/#apply-save-and-send).
+## Which Final Cut Pro XML versions can I open?
+
+Timeline and library exports from current and recent versions of Final Cut Pro open as they are, whether `.fcpxml` or `.fcpxmld`. Older XML opens too, with two limits that come from the format itself:
+
+| Final Cut XML version | Open | Save as `.fcpxml` | Save as `.fcpxmld` | Metadata |
+|-----------------------|------|-------------------|--------------------|----------|
+| 1.10 and newer | Yes | Yes | Yes | Every Info field |
+| 1.2 to 1.9 | Yes | Yes | No | Every Info field |
+| Before 1.2 | Yes | Yes | No | Notes only |
 
 ## Do I need Final Cut Pro installed?
 
-No for opening, renaming, Apply, and Save. Yes for Send to Final Cut Pro.
+| Task | Needs Final Cut Pro? |
+|------|----------------------|
+| Open an `.fcpxml` or `.fcpxmld` file | No |
+| Drag a timeline or library out of Final Cut Pro | Yes, to drag from it |
+| Rename, Apply, Save, export reports and lists | No |
+| Send to Final Cut Pro | Yes |
 
 !!! info "Info"
     Without Final Cut Pro, Send stays unavailable. The rest of the app continues to work.
+
+## Does ReEntry Pro modify the file I opened?
+
+No. The file or library you open is never overwritten. Save and Send always write a new copy. Suggested Save names add `-ReEntry Pro` to the original stem.
 
 ## What kinds of items can be renamed?
 
 Marker Names, Marker Notes, Projects, Clips, Compound Clips, Multicam, Synchronized Clips, Captions, and Metadata (Notes, Reel, Scene, Take, Camera Angle, Camera Name). Use the [kind filter](/user-guide/main-window/#kind-filter) (++cmd+0++ through ++cmd+9++) to show one kind at a time.
 
-Event names, keywords, titles, gaps, multicam angles, and media file (asset) names are left alone. A media file's Camera Name can still be filled in through Metadata.
+- Clips of every media type: video with audio, video only, audio only, still images, and layered graphics such as Photoshop files. See [Clips and media types](/user-guide/main-window/#clips-and-media-types).
+- The angles of multicam clips, listed under Multicam. See [Multicam angles](/user-guide/main-window/#multicam-angles).
+- The Info fields of the clips inside multicam angles, under Metadata.
+
+Events, titles, generators, keywords, collections, effects, transitions, gaps, and media files on disk are not renamed. See [Why doesn't ReEntry Pro rename events, titles, or keywords?](#why-doesnt-reentry-pro-rename-events-titles-or-keywords)
+
+## Why doesn't ReEntry Pro rename events, titles, or keywords?
+
+**ReEntry Pro** renames the items editors name themselves and look up by name, where a batch rename is safe. Everything else is left to Final Cut Pro, for these reasons:
+
+| Item | Why it is left alone |
+|------|----------------------|
+| Events | Rename events in Final Cut Pro, which updates everything that refers to them. Changing an event's name in the XML and importing it back can bring in a new event beside the old one, splitting clips and the information you expect to find together |
+| Titles and generators | Their names are Final Cut Pro's own names for the effect they use; the words on screen are part of the title itself |
+| Keywords and keyword collections | A keyword is stored as text on every clip that uses it. Renaming one safely means rewriting all of those clips, which Final Cut Pro does in one step |
+| Smart collections and folders | They organise the browser; they are not names on the timeline |
+| Effects, filters, and transitions | Their names are Final Cut Pro's names for the effect, not names you gave |
+| Gaps | A gap is always called Gap |
+| Media files | **ReEntry Pro** never renames or moves files on disk. See [Does ReEntry Pro rename my media files or change my library?](#does-reentry-pro-rename-my-media-files-or-change-my-library) |
+
+Keeping to this scope is what lets **ReEntry Pro** write a renamed copy that Final Cut Pro imports exactly as before, with only the names you chose changed.
+
+## Does ReEntry Pro rename my media files or change my library?
+
+No. **ReEntry Pro** only changes names inside the Final Cut Pro XML. It never renames media files on disk, never touches your Final Cut Pro library, and never modifies the XML you opened. To use the new names, import the file you saved into Final Cut Pro, or use Send to Final Cut Pro, which does the import for you.
+
+!!! info "Info"
+    A clip's name in Final Cut Pro is not the same as its media file's name. Renaming a clip here leaves `A001_C002.mov` on disk exactly as it is.
+
+## What is the difference between a multicam angle and Camera Angle?
+
+They are two separate things:
+
+- A multicam angle is one camera inside a multicam clip, such as A, B, or C. Its name is listed under Multicam, and Search `kd:angle` finds it.
+- Camera Angle is an Info field on a clip, listed under Metadata, and Search `an:` or `kd:camera angle` finds it.
+
+When Final Cut Pro builds a multicam clip, it copies each angle's name into the Camera Angle of the clips inside that angle. After that, they are separate: renaming one never changes the other.
+
+!!! info "Info"
+    The clips inside each angle are Final Cut Pro's own copies of the browser clips, with Info fields of their own. To change the Camera Angle Final Cut Pro shows inside a multicam clip, search `kd:camera angle in:multicam`. Changing the browser clip's Camera Angle leaves those copies as they are.
+
+## How are captions handled?
+
+Caption rows show the on-screen text, one line per text block. Renames keep each line in place so layout and styling stay intact. Captions with mixed styling, or captions **ReEntry Pro** cannot safely rewrite, stay locked. Hand rename a multi-line caption with one line per block (Option-Return for a new line).
+
+See also [Captions](/user-guide/main-window/#captions).
+
+## Which caption formats are supported?
+
+ITT, SRT, and CEA-608 captions, in any language. Rename them like any other row; captions with several lines keep one line per text block, so their layout in Final Cut Pro is unchanged. Captions with mixed styling inside a line stay locked so that styling is never lost.
+
+Search captions by language and format with `lg:` and `cf:` — for example `lg:english cf:srt`.
+
+## What is Metadata (⌘9)?
+
+Metadata lists Final Cut Pro Info fields — Notes, Reel, Scene, Take, Camera Angle, and Camera Name — so you can rename or fill them like other rows. Empty fields appear only with `st:empty` in Search.
+
+See also [Main Window › Metadata](/user-guide/main-window/#metadata).
+
+## Why can't I fill some Metadata fields?
+
+Final Cut Pro's format decides which Info fields each item can hold, and **ReEntry Pro** only offers those:
+
+| Item | Fields it can hold |
+|------|--------------------|
+| Clip, compound clip, synchronised clip | Notes, Reel, Scene, Take, Camera Angle |
+| Multicam clip | Reel, Scene, Take, Camera Angle (no Notes) |
+| Media file | Camera Name, listed once per media file rather than per clip |
+| Any item in files older than Final Cut XML 1.2 | Notes only |
+
+An existing value that **ReEntry Pro** cannot locate safely in the file is shown as locked (`This value could not be matched to the file`) and is never changed.
+
+## Why are some markers missing from the list?
+
+Final Cut Pro exports markers that sit outside the used part of a clip. Those markers are hidden in the timeline. **ReEntry Pro** leaves them out of the list, the kind counts, numbering, and renames unless Search includes `st:hidden`.
+
+See also [Hidden markers](/user-guide/main-window/#hidden-markers).
 
 ## What is the operation stack?
 
-The left sidebar holds ordered rename cards that run top to bottom. Each card sees the name the card above produced. You can turn cards off, narrow them with Applies to and Only when, and Save / Load named stacks.
+The left sidebar holds ordered rename cards that run top to bottom. Each card sees the name the card above produced. You can turn cards off, narrow them with Applies to and Only when, and Save / Load named stacks. A stack holds between 1 and 50 cards.
 
 Modes include Find & Replace, Regular Expression, Trim, Prefix, Suffix, Rename To, Change Case, Number Sequence, Marker Type, and From List.
 
@@ -57,24 +153,48 @@ If a tag has no value for a row, that card leaves the name unchanged rather than
 
 See also [Metadata Tags](/user-guide/metadata-tags).
 
+## Can I rename a single row by hand?
+
+Yes. Double-click a row, or choose Rename… from its context menu, and type the new name. ++return++ confirms it as one undo step; ++escape++ cancels. A caption can have several lines — press ++option+return++ for a new line.
+
+See also [Rename by hand](/user-guide/main-window/#rename-by-hand).
+
+## Can I rename from a spreadsheet or a shot list?
+
+Yes, with a [From List](/user-guide/operations/from-list) card. There are three ways in:
+
+| Way | What you paste or import | Which rows get the names |
+|-----|--------------------------|--------------------------|
+| In Order | One new name per line | The rows in File or Timeline Order |
+| Pairs | `Old, New` lines, or two columns copied from Numbers or Excel | Every row with that old name |
+| Round trip | File › Export Current Names… (++option+shift+cmd+e++), with only the New Name column edited, then Import… on the card | The exact row each line came from, even when several rows share a name |
+
+!!! info "Info"
+    Save the spreadsheet as CSV UTF-8 or tab-separated text. See [Troubleshooting › Import](/troubleshooting/#cannot-import-this-file) if a file will not import.
+
+## Can I change a marker's type without renaming it?
+
+Yes. A [Marker Type](/user-guide/operations/marker-type) card turns markers into Standard, To Do, Completed, or Chapter markers and leaves their names alone. Use From to choose which markers change, and Only when to narrow them further — for example `cl:A001` for one clip's markers.
+
+## Can I keep the letter case when replacing a word?
+
+Yes. Turn on Match case on a [Find & Replace](/user-guide/operations/find-replace) card: replacing `cat` with `dog` then turns `Cat` into `Dog` and `CAT` into `DOG`. Match case works while Case sensitive is off.
+
+## Why didn’t Number Sequence use consecutive numbers?
+
+Number Sequence only counts rows that card still reaches after Applies to, Only when, Search, the kind filter, and selection. Skipped kinds and non-matching Only when rows do not consume a number. A row whose Base name tag has no value (for example No Project) keeps its name but does keep its place in the count, so the numbers show a gap there — set Only when to `pj:*` (or the tag's own code) so only rows with that value are counted. Turn on Restart for each project only when you want each project to start again from Starting number.
+
+See also [Number Sequence](/user-guide/operations/number-sequence) and [Troubleshooting](/troubleshooting/#number-sequence-skipped-numbers-or-restarted-oddly).
+
+## Does ReEntry Pro warn me about duplicate names?
+
+Yes, for the names Final Cut Pro users most often look up by name: projects in the same event, compound or multicam clips in the same document, and angles of the same multicam clip. When the preview would create a duplicate, the row shows Final Cut's duplicate stripes and Same name as N others. It is a warning only — Final Cut Pro allows duplicates. Search `st:duplicate` lists them.
+
 ## How does Search work?
 
 The search field narrows which rows you see — and therefore which rows the stack can rename. Type free words, or short codes such as `nm:`, `kd:`, `sc:`, and `st:`. Use `|` for OR and `sc:*` for “has any value”. Press the `i` button in the field for a compact cheat sheet inside the app.
 
 See also [Search](/user-guide/search).
-
-## What is the difference between Search and Only when?
-
-They use the same short-code syntax, but they work at different levels.
-
-- Search decides which rows the whole stack can touch right now. Matching rows stay visible; everything else is hidden. Search is not saved with an operation.
-- Only when decides which of those rows one card touches. The list still shows every row. The condition is saved and loaded with the card.
-
-With a single card, Search `mk:chapter` and Only when `mk:chapter` rename the same rows — the difference is only whether other rows stay on screen. With several cards, Only when can give each step its own filter in one Apply (for example Prefix `CH – ` only when `mk:chapter`, and Prefix `TODO – ` only when `mk:todo`), which Search alone cannot do.
-
-Rule of thumb: Search means “I only want to work on these rows right now.” Only when means “this step of the recipe applies only to these rows every time the operation is loaded.”
-
-See also [Operations › Only when](/user-guide/operations/#only-when).
 
 ## What does Applies to do?
 
@@ -84,11 +204,26 @@ Marker Type always targets marker name rows and has no Applies to field — use 
 
 See also [Operations › Applies to](/user-guide/operations/#applies-to).
 
-## Can I use Search, Applies to, and Only when together?
+## What is the difference between Search and Only when?
 
-Yes. A common pattern is Search `cl:A001_C002` (or `pj:Scene 13`) to narrow the workspace, Applies to Marker Names on a card, and Only when `mk:todo` so that card only changes To Do markers inside the search. Other cards in the stack can use different Only when values in the same Apply.
+They use the same short-code syntax, but they work at different levels.
 
-See also [Search](/user-guide/search) and the examples under each [operation](/user-guide/operations).
+| | Search field | Only when |
+|--|--------------|-----------|
+| Where | Above the list | On each card |
+| What you see | Only the rows it finds; the rest are hidden | Every row; nothing is hidden |
+| Which cards it affects | Every card: only visible rows are renamed | That one card; the others still run on every selected row |
+| Apply | Renames only the visible, selected rows | Renames every selected row, each card on the rows its Only when finds |
+| Saved with the operation | No: it is your current view | Yes: saved and loaded with the card |
+| Number Sequence | Counts the visible rows | That card counts only the rows its Only when finds |
+| Hidden markers and empty fields | Lists them with `st:hidden` or `st:empty` | Reaches them only when Search lists them |
+| Tests a row's | Current Name or New Name | Current Name, before any card runs |
+
+With a single card, Search `mk:chapter` and Only when `mk:chapter` rename the same rows — the difference is only whether other rows stay on screen. With several cards, Only when can give each step its own filter in one Apply (for example Prefix `CH – ` only when `mk:chapter`, and Prefix `TODO – ` only when `mk:todo`), which Search alone cannot do.
+
+Rule of thumb: Search means “I only want to work on these rows right now.” Only when means “this step of the recipe applies only to these rows every time the operation is loaded.”
+
+See also [Operations › Only when](/user-guide/operations/#only-when).
 
 ## Which short codes work in Only when?
 
@@ -108,37 +243,29 @@ Useful Only when recipes:
 | Dialogue captions | `rl:dialogue kd:caption` |
 | Empty Reel Metadata | `kd:reel st:empty` |
 | Exclude chapters | `kd:marker -mk:chapter` |
+| Audio-only clips | `kd:audio` |
+| Multicam angles | `kd:angle` |
+| Camera Angle inside multicam clips | `kd:camera angle in:multicam` |
 
-## Why didn’t Number Sequence use consecutive numbers?
+## Can I use Search, Applies to, and Only when together?
 
-Number Sequence only counts rows that card still reaches after Applies to, Only when, Search, the kind filter, and selection. Skipped kinds and non-matching Only when rows do not consume a number. A row whose Base name tag has no value (for example No Project) keeps its name but does keep its place in the count, so the numbers show a gap there — set Only when to `pj:*` (or the tag's own code) so only rows with that value are counted. Turn on Restart for each project only when you want each project to start again from Starting number.
+Yes. A common pattern is Search `cl:A001_C002` (or `pj:Scene 13`) to narrow the workspace, Applies to Marker Names on a card, and Only when `mk:todo` so that card only changes To Do markers inside the search. Other cards in the stack can use different Only when values in the same Apply.
 
-See also [Number Sequence](/user-guide/operations/number-sequence) and [Troubleshooting](/troubleshooting/#number-sequence-skipped-numbers-or-restarted-oddly).
+See also [Search](/user-guide/search) and the examples under each [operation](/user-guide/operations).
 
-## How are captions handled?
+## What is the difference between Apply, Save, and Send?
 
-Caption rows show the on-screen text, one line per text block. Renames keep each line in place so layout and styling stay intact. Captions with mixed styling, or captions **ReEntry Pro** cannot safely rewrite, stay locked. Hand rename a multi-line caption with one line per block (Option-Return for a new line).
+| | Apply | Save | Send to Final Cut Pro |
+|--|-------|------|-----------------------|
+| Shortcut | ++cmd+s++ | ++shift+cmd+s++ | ++option+cmd+s++ |
+| What it does | Commits the New Name preview (and any Marker Type changes) in the open document | Writes a new `.fcpxml` or `.fcpxmld` | Writes a renamed copy and opens it in Final Cut Pro |
+| Writes a file | No | Yes | Yes, into the app's cache |
+| Documents | Every open document | One open document at a time | Every document that has renamed items |
+| Undo | Edit › Undo Rename | Not needed: the opened file is never changed | Not needed: the original stays in Final Cut Pro |
 
-See also [Captions](/user-guide/main-window/#captions).
+Save and Send include the New Name preview, so you do not need to press Apply first.
 
-## What is Metadata (⌘9)?
-
-Metadata lists Final Cut Pro Info fields — Notes, Reel, Scene, Take, Camera Angle, and Camera Name — so you can rename or fill them like other rows. Empty fields appear only with `st:empty` in Search.
-
-See also [Main Window › Metadata](/user-guide/main-window/#metadata).
-
-## Why are some markers missing from the list?
-
-Final Cut Pro exports markers that sit outside the used part of a clip. Those markers are hidden in the timeline. **ReEntry Pro** leaves them out of the list, the kind counts, numbering, and renames unless Search includes `st:hidden`.
-
-See also [Hidden markers](/user-guide/main-window/#hidden-markers).
-
-## Does ReEntry Pro rename my media files or change my library?
-
-No. **ReEntry Pro** only changes names inside the Final Cut Pro XML. It never renames media files on disk, never touches your Final Cut Pro library, and never modifies the XML you opened. To use the new names, import the file you saved into Final Cut Pro, or use Send to Final Cut Pro, which does the import for you.
-
-!!! info "Info"
-    A clip's name in Final Cut Pro is not the same as its media file's name. Renaming a clip here leaves `A001_C002.mov` on disk exactly as it is.
+See also [Apply, Save, and Send](/user-guide/main-window/#apply-save-and-send).
 
 ## Will Final Cut Pro accept the renamed file?
 
@@ -146,73 +273,19 @@ Yes. **ReEntry Pro** does not rebuild the XML. It writes a copy of the original 
 
 If **ReEntry Pro** cannot match a value safely to the original text, it refuses to save rather than risk a damaged file. See [Troubleshooting](/troubleshooting/#the-final-cut-xml-structure-could-not-be-matched).
 
-## Which Final Cut Pro XML versions can I open?
+## Final Cut Pro shows FCPXML warnings when I import the renamed file. Why?
 
-Timeline and library exports from current and recent versions of Final Cut Pro open as they are, whether `.fcpxml` or `.fcpxmld`. Older XML opens too, with two limits that come from the format itself:
+Most likely the warnings come from the original timeline or library, not from the renaming. **ReEntry Pro** changes only the names you chose and leaves every other character as Final Cut Pro wrote it.
 
-- Saving as an `.fcpxmld` bundle needs Final Cut XML 1.10 or newer. Save older files as `.fcpxml`.
-- Before Final Cut XML 1.2, clips cannot hold Info fields, so Metadata lists only Notes for those files.
+To check, export an FCPXML from the original library in Final Cut Pro and import that file back, without opening it in **ReEntry Pro**. If the same warnings appear, they come from the original library or timeline. If the original imports cleanly but the renamed file does not, please contact support and include both files.
 
-## Can I open several files at once?
-
-Yes. Choose several files in File › Open XML…, or drop several onto the window. Each document's rows appear in the same list, and one stack renames them all.
-
-- Save works with one document at a time, so clear the others first.
-- Send to Final Cut Pro sends every document that has renamed items.
-- Export Current Names includes a Document column, so one spreadsheet can cover several files.
-
-If some files fail to open, the others stay open and an alert names each failed file.
-
-## Can I rename a single row by hand?
-
-Yes. Double-click a row, or choose Rename… from its context menu, and type the new name. ++return++ confirms it as one undo step; ++escape++ cancels. A caption can have several lines — press ++option+return++ for a new line.
-
-See also [Rename by hand](/user-guide/main-window/#rename-by-hand).
-
-## Can I rename from a spreadsheet or a shot list?
-
-Yes, with a [From List](/user-guide/operations/from-list) card. There are three ways in:
-
-- In order — paste one new name per line; the rows take them in file or timeline order.
-- Pairs — paste `Old, New` lines (or two columns copied from Numbers or Excel); every row with that old name gets the new one.
-- Round trip — choose File › Export Current Names… (++option+shift+cmd+e++), edit only the New Name column in Numbers or Excel, then press Import… on a From List card. Each line goes back to the exact row it came from, even when several rows share a name.
-
-!!! info "Info"
-    Save the spreadsheet as CSV UTF-8 or tab-separated text. See [Troubleshooting › Import](/troubleshooting/#cannot-import-this-file) if a file will not import.
+See also [Troubleshooting › FCPXML warnings](/troubleshooting/#final-cut-pro-shows-fcpxml-warnings-on-import).
 
 ## How do I keep a record of what I renamed?
 
 Choose File › Export Rename Report… (++shift+cmd+e++) after Apply. The CSV lists every applied change since the file was opened — document, project, kind, original and new name, original and new marker type, and timecode. It opens in Numbers or Excel.
 
 Exported file names include the document, -ReEntry Pro, and the date and time, such as `Edit Rename Report-ReEntry Pro 2026-12-08-1430.csv`, so earlier exports are never replaced.
-
-## Can I change a marker's type without renaming it?
-
-Yes. A [Marker Type](/user-guide/operations/marker-type) card turns markers into Standard, To Do, Completed, or Chapter markers and leaves their names alone. Use From to choose which markers change, and Only when to narrow them further — for example `cl:A001` for one clip's markers.
-
-## Can I keep the letter case when replacing a word?
-
-Yes. Turn on Match case on a [Find & Replace](/user-guide/operations/find-replace) card: replacing `cat` with `dog` then turns `Cat` into `Dog` and `CAT` into `DOG`. Match case works while Case sensitive is off.
-
-## Which caption formats are supported?
-
-ITT, SRT, and CEA-608 captions, in any language. Rename them like any other row; captions with several lines keep one line per text block, so their layout in Final Cut Pro is unchanged. Captions with mixed styling inside a line stay locked so that styling is never lost.
-
-Search captions by language and format with `lg:` and `cf:` — for example `lg:english cf:srt`.
-
-## Why can't I fill some Metadata fields?
-
-Final Cut Pro's format decides which Info fields each item can hold, and **ReEntry Pro** only offers those:
-
-- A multicam clip has no Notes field.
-- Camera Name belongs to the media file, so it is listed once per media file rather than per clip.
-- Files older than Final Cut XML 1.2 offer Notes only.
-
-An existing value that **ReEntry Pro** cannot locate safely in the file is shown as locked (`This value could not be matched to the file`) and is never changed.
-
-## Does ReEntry Pro warn me about duplicate names?
-
-Yes, for the names Final Cut Pro users most often look up by name: projects in the same event, and compound or multicam clips in the same document. When the preview would create a duplicate, the row shows Final Cut's duplicate stripes and Same name as N others. It is a warning only — Final Cut Pro allows duplicates. Search `st:duplicate` lists them.
 
 ## Where are my saved operations stored, and can I move them to another Mac?
 

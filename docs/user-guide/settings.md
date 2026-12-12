@@ -17,11 +17,11 @@ The Operations tab lists every saved operation by Name and Steps. Save and Load 
 
 ### Rename
 
-Select a row and edit the name. A name already in use is refused; the field stays open.
+Select a row, then press the pencil button under the table. Type the new name and press ++return++, or press the button again (it shows a tick). A name already in use is refused, and you are asked to choose a different one.
 
 ### Delete
 
-Select a row and delete — you will be asked to confirm.
+Select a row, then press the − button under the table, and confirm. The operation is removed from Load; the stack in the sidebar stays as it is.
 
 ### Open Preference Folder
 

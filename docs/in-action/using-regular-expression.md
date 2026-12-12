@@ -31,9 +31,7 @@ social:
 Your browser does not support the video tag.
 </video>
 
-A short demo of the basics. The steps below go further.
-
-<hr>
+<br>
 
 ## Step by Step
 
@@ -44,7 +42,7 @@ A short demo of the basics. The steps below go further.
 3. In Pattern, type `^Marker\s+(\d+)$`. The brackets capture the number.
 4. Look at the list: every row shows the problem Name cannot be empty. The pattern matches the whole name, and Replace with is still empty, so the whole name would be deleted.
 5. In Replace with, type `$1 Marker`. `$1` puts the captured number back.
-6. Check the New Name column, then save or send the names, as described in [Save or send](#save-or-send).
+6. Check the New Name column, then save or send the names, as described in [Save or Send](#save-or-send).
 
 | Current Name | New Name |
 |--------------|----------|
@@ -53,8 +51,6 @@ A short demo of the basics. The steps below go further.
 
 !!! info "Info"
     A problem row is never renamed: Apply, Save, and Send skip it. Fix the card, and the problem goes away.
-
-<hr>
 
 ## More Examples
 
@@ -105,8 +101,6 @@ A short demo of the basics. The steps below go further.
 
 More ready-made patterns are on the [Regular Expression](/user-guide/operations/regular-expression/#ready-made-patterns) page.
 
-<hr>
-
 ## Save or Send
 
 When the New Name column looks right, choose how to keep the names:
@@ -119,7 +113,3 @@ When the New Name column looks right, choose how to keep the names:
 
 !!! info "Info"
     Save and Send include the preview, so you can skip Apply. Final Cut Pro imports the renamed copy beside the original; the original is never changed.
-
-!!! guide "[Regular Expression](/user-guide/operations/regular-expression)"
-
-!!! guide "[Operations](/user-guide/operations)"

@@ -31,9 +31,7 @@ social:
 Your browser does not support the video tag.
 </video>
 
-A short demo of the basics. The steps below go further.
-
-<hr>
+<br>
 
 ## Step by Step
 
@@ -43,7 +41,7 @@ A short demo of the basics. The steps below go further.
 2. Choose Trim from the card's menu. Trim type starts on Crop.
 3. In Text, type the character to cut at, such as `#`.
 4. Leave Position on Before, so the `#` and everything after it are removed.
-5. Check the New Name column, then save or send the names, as described in [Save or send](#save-or-send).
+5. Check the New Name column, then save or send the names, as described in [Save or Send](#save-or-send).
 
 | Current Name | New Name |
 |--------------|----------|
@@ -52,8 +50,6 @@ A short demo of the basics. The steps below go further.
 
 !!! info "Info"
     Crop cuts at the first match only, and keeps the space in front of it. Add a second Trim card set to Spaces to tidy the end.
-
-<hr>
 
 ## More Examples
 
@@ -120,8 +116,6 @@ A short demo of the basics. The steps below go further.
 | To Do marker | `Pickup__TEMP` | `Pickup` |
 | Chapter marker | `Pickup__FINAL` | `Pickup__FINAL` |
 
-<hr>
-
 ## Save or Send
 
 When the New Name column looks right, choose how to keep the names:
@@ -134,7 +128,3 @@ When the New Name column looks right, choose how to keep the names:
 
 !!! info "Info"
     Save and Send include the preview, so you can skip Apply. Final Cut Pro imports the renamed copy beside the original; the original is never changed.
-
-!!! guide "[Trim](/user-guide/operations/trim)"
-
-!!! guide "[Operations](/user-guide/operations)"

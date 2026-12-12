@@ -31,9 +31,7 @@ social:
 Your browser does not support the video tag.
 </video>
 
-A short demo of the basics. The steps below go further.
-
-<hr>
+<br>
 
 ## Step by Step
 
@@ -43,7 +41,7 @@ A short demo of the basics. The steps below go further.
 2. Choose From List from the card's menu.
 3. Type or paste the new names in Names, one per line, in the order the rows are listed.
 4. Check the status line under the list: it says how the list was read and how many rows it renames.
-5. Check the New Name column, then save or send the names, as described in [Save or send](#save-or-send).
+5. Check the New Name column, then save or send the names, as described in [Save or Send](#save-or-send).
 
 | Current Name | New Name |
 |--------------|----------|
@@ -53,8 +51,6 @@ A short demo of the basics. The steps below go further.
 
 !!! info "Info"
     A row past the end of the list keeps its name, with the note No list entry.
-
-<hr>
 
 ## More Examples
 
@@ -104,8 +100,6 @@ Each line matches its row by an ID, so rows with the same name can get different
 | Reel (empty) | *(empty)* | `A001` |
 | Reel (empty) | *(empty)* | `A002` |
 
-<hr>
-
 ## Save or Send
 
 When the New Name column looks right, choose how to keep the names:
@@ -118,7 +112,3 @@ When the New Name column looks right, choose how to keep the names:
 
 !!! info "Info"
     Save and Send include the preview, so you can skip Apply. Final Cut Pro imports the renamed copy beside the original; the original is never changed.
-
-!!! guide "[From List](/user-guide/operations/from-list)"
-
-!!! guide "[Operations](/user-guide/operations)"

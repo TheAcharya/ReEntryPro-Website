@@ -31,9 +31,7 @@ social:
 Your browser does not support the video tag.
 </video>
 
-A short demo of the basics. The steps below go further.
-
-<hr>
+<br>
 
 ## Step by Step
 
@@ -42,7 +40,7 @@ A short demo of the basics. The steps below go further.
 1. Press ++cmd+1++ to show only Marker Names.
 2. Choose Rename To from the card's menu. New name starts as the Name tag, so nothing changes yet.
 3. Click before the Name tag. Press + and choose Project, type `_`, press + and choose Clip Name, and type `_`.
-4. Check the New Name column, then save or send the names, as described in [Save or send](#save-or-send).
+4. Check the New Name column, then save or send the names, as described in [Save or Send](#save-or-send).
 
 | Current Name | Project | Clip | New Name |
 |--------------|---------|------|----------|
@@ -50,8 +48,6 @@ A short demo of the basics. The steps below go further.
 
 !!! info "Info"
     If any tag has no value for a row, that row keeps its whole name, with a grey note such as No Project.
-
-<hr>
 
 ## More Examples
 
@@ -93,8 +89,6 @@ A short demo of the basics. The steps below go further.
 | Scene (empty) | *(empty)* | `TBD` |
 | Scene | `13A` | `13A` |
 
-<hr>
-
 ## Save or Send
 
 When the New Name column looks right, choose how to keep the names:
@@ -107,7 +101,3 @@ When the New Name column looks right, choose how to keep the names:
 
 !!! info "Info"
     Save and Send include the preview, so you can skip Apply. Final Cut Pro imports the renamed copy beside the original; the original is never changed.
-
-!!! guide "[Rename To](/user-guide/operations/rename-to)"
-
-!!! guide "[Operations](/user-guide/operations)"

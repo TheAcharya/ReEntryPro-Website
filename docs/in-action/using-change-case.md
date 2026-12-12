@@ -31,9 +31,7 @@ social:
 Your browser does not support the video tag.
 </video>
 
-A short demo of the basics. The steps below go further.
-
-<hr>
+<br>
 
 ## Step by Step
 
@@ -42,7 +40,7 @@ A short demo of the basics. The steps below go further.
 1. Press ++cmd+4++ to show only Clips.
 2. Choose Change Case from the card's menu.
 3. In Case type, choose Title Case.
-4. Check the New Name column, then save or send the names, as described in [Save or send](#save-or-send).
+4. Check the New Name column, then save or send the names, as described in [Save or Send](#save-or-send).
 
 | Current Name | New Name |
 |--------------|----------|
@@ -51,8 +49,6 @@ A short demo of the basics. The steps below go further.
 
 !!! info "Info"
     Title Case keeps capitals already in a word, so `WIDE SHOT` stays `WIDE SHOT`. See the next example.
-
-<hr>
 
 ## More Examples
 
@@ -95,8 +91,6 @@ A short demo of the basics. The steps below go further.
 | English | `Hello there` | `HELLO THERE` |
 | French | `Bonjour` | `Bonjour` |
 
-<hr>
-
 ## Save or Send
 
 When the New Name column looks right, choose how to keep the names:
@@ -109,7 +103,3 @@ When the New Name column looks right, choose how to keep the names:
 
 !!! info "Info"
     Save and Send include the preview, so you can skip Apply. Final Cut Pro imports the renamed copy beside the original; the original is never changed.
-
-!!! guide "[Change Case](/user-guide/operations/change-case)"
-
-!!! guide "[Operations](/user-guide/operations)"
