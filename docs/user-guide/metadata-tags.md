@@ -4,7 +4,7 @@ icon: octicons/tag-24
 ---
 # Metadata Tags
 
-![](/assets/rp-main-04.gif)
+![](/assets/rp-main-04.png)
 /// caption
 Metadata Tags
 ///
@@ -24,9 +24,9 @@ Metadata Tags put a row's own information into a new name, such as its clip, pro
 
 ## The tag field
 
-![](/assets/rp-main-05.png)
+![](/assets/rp-main-04.gif)
 /// caption
-Tag field
+Metadata Tags
 ///
 
 Each tag is a chip in the field.
@@ -35,6 +35,11 @@ Each tag is a chip in the field.
 - A chip deletes and moves as one character.
 - ++return++ ends editing; ++tab++ moves on.
 - Pasted line breaks become spaces.
+
+![](/assets/rp-main-05.png)
+/// caption
+Tag field
+///
 
 !!! info "Info"
     Typed and pasted text is always literal. Typing `[MUSIC]` or `[Project]` gives exactly those characters; only a chip from + is a tag. There is nothing to escape.
