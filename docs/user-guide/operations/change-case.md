@@ -28,7 +28,7 @@ Case type
 |--------|--------|
 | [UPPERCASE](#uppercase) | Every letter in capitals |
 | [lowercase](#lowercase) | Every letter in lower case <span class="md-badge">Default</span> |
-| [Title Case](#title-case) | A capital at the start of each word; the rest of each word as it is |
+| [Title Case](#title-case) | A capital at the start of each word; the rest of each word in lower case |
 | [camelCase](#camelcase) | Words joined, each new word starting with a capital, no spaces |
 | [snake_case](#snake_case) | Words joined with underscores, all in lower case |
 
@@ -45,15 +45,15 @@ Every letter becomes lower case, accented letters included.
 
 #### Title Case
 
-The first letter of each word becomes a capital. The rest of each word is left as it is, so capitals already in a word stay:
+The first letter of each word becomes a capital, and the rest of each word becomes lower case, as in Microsoft Word's Capitalize Each Word:
 
-- A word in capitals stays in capitals (`WIDE SHOT` stays `WIDE SHOT`).
+- A word in capitals is changed too (`WIDE SHOT` → `Wide Shot`).
 - A hyphen starts a new word (`b-roll` → `B-Roll`); an apostrophe does not (`don't` → `Don't`).
 - A word that starts with a digit keeps it (`take 01a` → `Take 01a`).
 - Camera names such as `A001_C002` are left alone, and spacing is kept.
 
 !!! info "Info"
-    For a conventional title from a name in capitals, put a lowercase card above Title Case. See also [Title Case from capitals](#title-case-from-capitals).
+    To keep capitals already in a name, such as `BBC` or `iPhone`, turn on [Keep capitals](#keep-capitals).
 
 #### camelCase
 
@@ -65,6 +65,10 @@ Spaces, hyphens, and full stops split words, and so does a change from lower to 
 
 !!! info "Info"
     On a caption or note with several lines, camelCase and snake_case join the words of each line on its own and keep the line breaks.
+
+### Keep capitals
+
+Shown for Title Case. Off <span class="md-badge">Default</span> lowers the rest of each word. On leaves every letter after the first as it is, so capitals already in a word stay: `BBC interview` becomes `BBC Interview`, and a word in capitals stays in capitals.
 
 ### Applies to
 
@@ -99,9 +103,20 @@ A search that a row must match for this card to change it, written like the list
 
 ### Title Case
 
-#### Capitals already in the name
+#### Names in capitals
 
 Case type `Title Case`
+
+| Current Name | New Name |
+|--------------|----------|
+| `WIDE SHOT` | `Wide Shot` |
+| `BBC interview` | `Bbc Interview` |
+| `iPhone clip` | `Iphone Clip` |
+| `A001_C002` | `A001_C002` |
+
+#### Keep capitals
+
+Case type `Title Case` · `Keep capitals` on
 
 | Current Name | New Name |
 |--------------|----------|
@@ -110,7 +125,7 @@ Case type `Title Case`
 | `iPhone clip` | `IPhone Clip` |
 | `A001_C002` | `A001_C002` |
 
-Capitals inside a word are kept.
+Capitals already in a word are kept.
 
 #### Hyphens, apostrophes, digits, and spaces
 
@@ -136,18 +151,6 @@ Case type `Title Case`
 | snake_case | `Hello-World.Name` | `hello_world_name` |
 | snake_case | `myClip` | `my_clip` |
 | snake_case | `__Hello__` | `hello` |
-
-### In the stack
-
-#### Title Case from capitals
-
-Card 1: lowercase · Card 2: Title Case
-
-| Current Name | After card 1 | New Name |
-|--------------|--------------|----------|
-| `BBC INTERVIEW` | `bbc interview` | `Bbc Interview` |
-
-Title Case keeps capitals, so lower-case the name first.
 
 ### With Applies to and Only when
 

@@ -45,21 +45,23 @@ Your browser does not support the video tag.
 | Current Name | New Name |
 |--------------|----------|
 | `wide shot v2` | `Wide Shot V2` |
+| `WIDE SHOT` | `Wide Shot` |
 | `b-roll` | `B-Roll` |
 
 !!! info "Info"
-    Title Case keeps capitals already in a word, so `WIDE SHOT` stays `WIDE SHOT`. See the next example.
+    Title Case lowers the rest of each word, so `BBC` becomes `Bbc`. To keep capitals already in a name, see the next example.
 
 ## More Examples
 
-### Title Case from names in capitals
+### Title Case that keeps capitals
 
-1. Choose Case type `lowercase` on the first card.
-2. Press `Add Operation`, choose Change Case, and choose Title Case.
+1. Choose Case type `Title Case`.
+2. Turn on `Keep capitals`.
 
-| Current Name | After card 1 | New Name |
-|--------------|--------------|----------|
-| `BBC INTERVIEW` | `bbc interview` | `Bbc Interview` |
+| Current Name | New Name |
+|--------------|----------|
+| `BBC interview` | `BBC Interview` |
+| `iPhone clip` | `IPhone Clip` |
 
 ### Every case type
 
