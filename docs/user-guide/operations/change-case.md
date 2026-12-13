@@ -57,11 +57,21 @@ The first letter of each word becomes a capital, and the rest of each word becom
 
 #### camelCase
 
-Spaces, hyphens, underscores, and full stops split words. The words are joined with no spaces; the first starts in lower case and each later word starts with a capital.
+The words are joined with no spaces; the first is in lower case and each later word starts with a capital.
 
 #### snake_case
 
-Spaces, hyphens, and full stops split words, and so does a change from lower to upper case (`myClip`). The words are joined with underscores, all in lower case. Underscores at the ends are removed.
+The words are joined with underscores, all in lower case.
+
+#### How words are found
+
+camelCase and snake_case find the words in a name the same way:
+
+- Spaces, hyphens, underscores, full stops, brackets, and other punctuation and symbols separate words, and are dropped.
+- A capital after a lower-case letter starts a new word (`wideShot` → wide, Shot).
+- A run of capitals is one word, and the word after it starts at its last capital (`HTTPServer` → HTTP, Server).
+- An apostrophe is dropped without splitting the word (`don't` → dont).
+- Digits, accented letters, and emoji stay with their word (`v2`, `01a`, `café`).
 
 !!! info "Info"
     On a caption or note with several lines, camelCase and snake_case join the words of each line on its own and keep the line breaks.
@@ -151,6 +161,17 @@ Case type `Title Case`
 | snake_case | `Hello-World.Name` | `hello_world_name` |
 | snake_case | `myClip` | `my_clip` |
 | snake_case | `__Hello__` | `hello` |
+
+#### Words already joined, and punctuation
+
+| Case type | Current Name | New Name |
+|-----------|--------------|----------|
+| camelCase | `WideShot two` | `wideShotTwo` |
+| camelCase | `HTTP server` | `httpServer` |
+| camelCase | `Shot (A)` | `shotA` |
+| snake_case | `HTTPServer` | `http_server` |
+| snake_case | `Fish & Chips` | `fish_chips` |
+| snake_case | `don't stop` | `dont_stop` |
 
 ### With Applies to and Only when
 
