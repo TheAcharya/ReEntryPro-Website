@@ -366,9 +366,9 @@ Press ++cmd+0++ and clear Search to export every row, or choose a kind first to 
 
 ## Export Rename Report is unavailable
 
-`File` → `Export Rename Report…` (++shift+cmd+e++) is available only after you have applied changes. The CSV lists applied renames only — matching what Save and Send write.
+`File` → `Export Rename Report…` (++shift+cmd+e++) is available only after you have applied changes, and not while a task is running. The CSV lists applied renames only — matching what Save and Send write.
 
-Apply first, then export.
+Apply first, wait for the status bar to finish, then export.
 
 ## Apply, Save, or Send is unavailable
 
@@ -377,7 +377,7 @@ Apply first, then export.
 | No document is open | Unavailable | Unavailable | Unavailable |
 | A task is running (the status bar shows progress) | Unavailable | Unavailable | Unavailable |
 | No selected, visible row would change | Unavailable | Unavailable unless names were applied earlier | Unavailable unless names were applied earlier |
-| More than one timeline or library is open | | Asks you to clear the others | |
+| More than one timeline or library is open | | Unavailable | |
 | Final Cut Pro is not installed | | | Unavailable |
 
 Read the button tooltip for the exact reason. Wait for the status bar to finish if a task is running.
@@ -386,7 +386,7 @@ See also [Main Window › Apply, Save, and Send](/user-guide/main-window/#apply-
 
 ## Buttons greyed out while a task runs
 
-While Opening, Applying, or Saving, the status bar shows progress. Apply, Save, Send, Clear, and Clean Cache wait until the task finishes.
+While Opening, Applying, or Saving, the status bar shows progress. Apply, Save, Send, Clear, Clean Cache, Export Rename Report, and Export Current Names wait until the task finishes, in the footer and the menus alike.
 
 Wait for the status bar to clear, then try again.
 
@@ -402,9 +402,9 @@ After an earlier Apply, if the preview shows further new names (for example afte
 
 ## Saving works with one timeline or library open
 
-Save works with a single open document. With several open, **ReEntry Pro** asks you to clear the others first.
+Save works with a single open document. With several open, `Save` is unavailable, and its tooltip reads `Saving works with one timeline or library open.`
 
-Clear extra documents, then Save — or use Send to Final Cut Pro, which can send several renamed documents at once.
+Press `Clear`, open only the document you want to save, then Save — or use Send to Final Cut Pro, which can send several renamed documents at once.
 
 ## Choose another name or folder
 

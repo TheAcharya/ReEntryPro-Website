@@ -10,6 +10,21 @@ icon: octicons/question-24
 
 See also [Overview](/user-guide/overview) and [Main Window](/user-guide/main-window).
 
+## How is ReEntry Pro different from renaming in Final Cut Pro?
+
+Final Cut Pro offers two ways to rename in bulk, each for one job:
+
+| | Final Cut Pro | **ReEntry Pro** |
+|--|---------------|-----------------|
+| What it renames | Find and Replace Title Text: the words in title clips. Apply Custom Name: clips selected in the browser | Markers, marker notes, projects, clips (in the browser and on every timeline), compound, multicam, and synchronised clips, captions, and Info fields |
+| How names change | Literal find and replace, or a whole new name built from a naming preset | A stack of operations: find and replace, patterns, trimming, case, numbering, tags, and lists |
+| Preview | None for Find and Replace; one sample name in the Naming Presets window | Every row's new name, side by side with the current one, before anything is applied |
+| Reuse | Naming presets, for clips | Saved operations, for every kind of item |
+
+**ReEntry Pro** works alongside Final Cut Pro rather than replacing these tools: it reads the XML you export, and the renamed copy goes back into Final Cut Pro.
+
+See also [Find and Replace Problem](/case-study/find-and-replace-problem).
+
 ## Can I open a timeline and a library?
 
 Yes. **ReEntry Pro** opens both timeline and library Final Cut Pro XML — a single project export (`.fcpxml`) or a library package (`.fcpxmld`). Drag either from Final Cut Pro, drop a file onto the window, or use `File` → `Open XML…` (++cmd+o++).
@@ -118,6 +133,17 @@ Metadata lists Final Cut Pro Info fields — Notes, Reel, Scene, Take, Camera An
 
 See also [Main Window › Metadata](/user-guide/main-window/#metadata).
 
+## Which metadata does ReEntry Pro support?
+
+**ReEntry Pro** supports the metadata editors use most, in two ways:
+
+| Use | Metadata |
+|-----|----------|
+| Renamed or filled in as rows | Notes, Reel, Scene, Take, Camera Angle, and Camera Name |
+| Read into new names as [Metadata Tags](/user-guide/metadata-tags) | Everything above, plus event, project, clip, timecode, marker, role, and caption details; dates such as Import Date and Date Modified; media details such as File Name, Duration, Resolution, Frame Rate, and Audio Rate; and the camera's ISO and White Balance |
+
+Every value is read from the Final Cut Pro XML itself. **ReEntry Pro** never opens your media files, so information that only the media file holds, such as its codec or the camera's manufacturer, is not available.
+
 ## Why can't I fill some Metadata fields?
 
 Final Cut Pro's format decides which Info fields each item can hold, and **ReEntry Pro** only offers those:
@@ -147,9 +173,9 @@ See also [Operations](/user-guide/operations).
 
 ## What are Metadata Tags?
 
-Metadata Tags such as `Name`, `Clip Name`, `Project`, and Info tags such as `Scene` or `Reel` let you mix Final Cut metadata with ordinary text in Prefix, Suffix, Find & Replace's replacement, Number Sequence's base name, and Rename To.
+Metadata Tags let you mix Final Cut Pro metadata with ordinary text in Prefix, Suffix, Find & Replace's replacement, Number Sequence's base name, and Rename To. There are over 30, in groups: names and places (such as `Clip Name`, `Project`, and `Timecode`), Info fields (such as `Scene` and `Reel`), markers, roles, and captions, dates and times (such as `Current Date` and `Import Date`), and media (such as `Resolution` and `Frame Rate`).
 
-If a tag has no value for a row, that card leaves the name unchanged rather than writing half a name.
+If a tag has no value for a row, that card leaves the name unchanged rather than writing half a name. The current date and time are read once for the whole preview, so every row gets the same value and Apply writes exactly what the preview showed.
 
 See also [Metadata Tags](/user-guide/metadata-tags).
 
@@ -171,6 +197,8 @@ Yes, with a [From List](/user-guide/operations/from-list) card. There are three 
 
 !!! info "Info"
     Save the spreadsheet as CSV UTF-8 or tab-separated text. See also [Troubleshooting › Import](/troubleshooting/#cannot-import-this-file) if a file will not import.
+
+    Only captions and marker notes can have several lines. A new name with line breaks for any other row is shown as a problem and skipped. See also [Troubleshooting › Name cannot have line breaks](/troubleshooting/#name-cannot-have-line-breaks).
 
 ## Can I change a marker's type without renaming it?
 
@@ -261,7 +289,7 @@ See also [Search](/user-guide/search) and the examples under each [operation](/u
 | What it does | Commits the New Name preview (and any Marker Type changes) in the open document | Writes a new `.fcpxml` or `.fcpxmld` | Writes a renamed copy and opens it in Final Cut Pro |
 | Writes a file | No | Yes | Yes, into the app's cache |
 | Documents | Every open document | One open document at a time | Every document that has renamed items |
-| Undo | `Edit` → `Undo Rename` | Not needed: the opened file is never changed | Not needed: the original stays in Final Cut Pro |
+| Undo | `Edit` → `Undo Rename`, up to 100 steps | Not needed: the opened file is never changed | Not needed: the original stays in Final Cut Pro |
 
 Save and Send include the New Name preview, so you do not need to press `Apply` first.
 
@@ -293,6 +321,12 @@ Saved operations live in a file called `operations.json` in **ReEntry Pro**'s su
 
 A saved operation keeps every card exactly as it was, including Applies to, Only when, Match case, and any From List list. A list exported with Export Current Names only matches the file it came from; Pairs and In Order lists work on any file.
 
+## Will my saved operations still work after an update?
+
+Yes. Operations saved in an earlier version of **ReEntry Pro** open in later versions exactly as they were saved, including when an update adds new operations, options, or Metadata Tags. Each release is tested to make sure every saved operation from an earlier version still loads.
+
+An operation saved in a newer version may use an operation or tag that an older version does not have. Keep **ReEntry Pro** up to date to open it in full.
+
 ## How large a file can ReEntry Pro handle?
 
 Large timelines and libraries with many thousands of rows are fine. On an Apple silicon Mac, a library export of almost 30 MB opens in a couple of seconds, and searching or editing a card updates the preview in a fraction of a second.
@@ -302,6 +336,12 @@ Large timelines and libraries with many thousands of rows are fine. On an Apple 
 Yes. Renaming runs entirely on your Mac. **ReEntry Pro** does not connect to any server operated by Us, and it does not collect, store, transmit, or track personal or usage data.
 
 See also [Privacy Policy](/privacy).
+
+## Can support for more metadata or a new feature be added?
+
+It may be. Suggestions are welcome, and each one is reviewed on its own merits: how it would be used, how many users it would help, and whether it can be added without affecting the reliability of the files **ReEntry Pro** writes. Metadata is added only where Final Cut Pro stores it in its XML, so that every value can be read and written back exactly.
+
+There is no guarantee that a suggestion will be added, or a set timeframe for one that is. To make a suggestion, contact us [here](https://tech.theacharya.co), with a short description of your workflow and an example of the names you would like to produce.
 
 ## Is there a trial version of ReEntry Pro?
 
