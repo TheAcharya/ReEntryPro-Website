@@ -4,7 +4,7 @@ icon: octicons/tag-24
 ---
 # Metadata Tags
 
-![](/assets/rp-main-04.png)
+![](/assets/rp-main-04.gif)
 /// caption
 Metadata Tags
 ///

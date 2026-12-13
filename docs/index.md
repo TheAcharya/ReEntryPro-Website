@@ -18,13 +18,16 @@ The advanced batch renaming application crafted for [Final Cut Pro](https://www.
 
 ## Core Features
 
-- Batch rename markers, clips, captions, and metadata from Final Cut Pro timelines and libraries
-- Stack any of 10 rename operations in any order, with a live before-and-after preview
+- A batch renaming engine built for Final Cut Pro: markers, clips, captions, and metadata across timelines and libraries
+- Stack any of 10 rename operations in any order, and switch each one on or off
+- Live preview of every new name, with changes highlighted and problems flagged before you apply
 - Target exact items with Applies to, Only when, and metadata-aware Search short codes
-- Build dynamic names with Metadata Tags such as Clip Name, Scene, and Timecode
+- Build dynamic names from over 30 Metadata Tags, such as Clip Name, Scene, Timecode, and Frame Rate
+- Number items in file or play order, with custom start, step, padding, and separator
 - Rename from a list, or export current names to a spreadsheet and bring them back
 - Change marker types in bulk, such as To Do to Completed
 - Save and Load reusable operation stacks for repeatable workflows across projects
+- Undo and redo up to 100 renames, and export a report of every applied change
 - Drag and drop `.fcpxml` / `.fcpxmld` files, or drag timelines and libraries directly from Final Cut Pro
 - Lossless saving that never touches your original file, writing every change to a fresh copy for Final Cut Pro
 - Written in Apple Swift language and SwiftUI framework
@@ -166,12 +169,15 @@ Runs only on Apple silicon Macs
 
 ## Use Cases
 
-- Standardising clip, compound clip, and project names across a Final Cut Pro library
-- Cleaning up and renumbering markers for VFX, colour, and sound handoffs
-- Converting marker types in bulk, such as To Do to Completed or Standard to Chapter
-- Batch editing and formatting captions across roles and languages
-- Applying naming conventions from external CSV or text lists
-- Building consistent names from scene, take, camera, and reel metadata
+- Camera clip renaming across the browser and timelines
+- Marker renumbering in play order for VFX, colour, and sound turnovers
+- Bulk marker type changes for review and delivery
+- Caption corrections across roles and languages
+- Scene and Take metadata filled in bulk
+- Metadata-driven naming conventions
+- Shot list renaming from spreadsheets
+- House naming presets reused across episodes and versions
+- Multi-timeline renaming sent back to Final Cut Pro
 
 ## Support
 

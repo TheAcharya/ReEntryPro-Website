@@ -25,40 +25,52 @@ As its name says, it works on title text. It can look in the selected title or, 
 
     *"Search for text across all the title clips in your project"*
 
-    **[Apple](https://support.apple.com/guide/final-cut-pro/welcome/mac)** — *Final Cut Pro User Guide for Mac*
+    **[Apple](https://support.apple.com/guide/final-cut-pro/find-and-replace-text-verc5d34470/mac)** — *Final Cut Pro User Guide for Mac*
 
 That is the whole of its reach: the words on screen in title clips, within one project.
 
 ## Everything It Does Not Reach
 
-Marker names, marker notes, clip names, compound and multicam clips, synchronised clips, captions, project names, and Info fields all sit outside the Find and Replace window. Renaming them in Final Cut Pro means working through them one at a time, or rebuilding them by hand:
+Marker names, marker notes, clip names, compound and multicam clips, synchronised clips, captions, project names, and Info fields all sit outside the Find and Replace window. Renaming them in Final Cut Pro means working through them one at a time:
 
 - A marker is renamed by opening it, typing the new name, and moving on to the next.
 - A caption is edited one caption at a time, with care to keep each line in place.
 - An Info field such as Scene or Take is typed into the Info inspector. Several selected clips can share one value, but each clip cannot get its own value, such as a number in sequence.
 - A naming change across several projects means opening each project and repeating the same work.
 
-Final Cut Pro does offer a batch rename for clips: in the Info inspector, `Apply Custom Name` renames the clips selected in the browser using a naming preset built from metadata tokens such as Clip Info, Date/Time, Format, and Camera. A preset can number clips with a counter and keep the current name as one of its tokens. It is designed for tidying camera names after import.
+On a feature with hundreds of markers, a series with thousands of captions, or a multicam shoot with dozens of angles, that is hours of careful, repetitive typing, and every keystroke is a chance for a typo that nobody notices until delivery.
+
+## Apply Custom Name
+
+Final Cut Pro does have one batch rename, and it is for clips. The [Final Cut Pro User Guide](https://support.apple.com/guide/final-cut-pro/ver16e105/mac) presents it as a way to replace the names a camera gives clips, once the media is imported: select the clips in the browser, open the Info inspector, and choose a naming preset from the `Apply Custom Name` pop-up menu.
 
 ![](/assets/fcp_naming_presets.png)
 /// caption
 Final Cut Pro's Naming Presets
 ///
 
-It works only on clips in the browser, not on their copies in a timeline, markers, captions, projects, or Info fields. And it always builds a whole new name from its tokens: it cannot change part of an existing name, show each clip's new name before it is applied, or take names from a list.
+A naming preset is built in the Naming Presets window by dragging tokens from four groups, Clip Info, Date/Time, Format, and Camera, into a Format field, with characters such as spaces or underscores typed between them. Final Cut Pro comes with four presets: `Clip Date/Time`, `Custom Name with Counter`, `Original Name from Camera`, and `Scene/Shot/Take/Angle`. A preset can include the clip's `Current Name`, a `Counter` that starts at a chosen number with a chosen number of digits, and one line of `Custom Name` text.
 
-On a feature with hundreds of markers, a series with thousands of captions, or a multicam shoot with dozens of angles, that is hours of careful, repetitive typing, and every keystroke is a chance for a typo that nobody notices until delivery.
+For tidying a fresh import, that works well. For anything else it is basic, and the way it works is not always obvious:
 
-## No Patterns, No Preview, No Recipe
+- Browser clips only. The User Guide describes it for clips selected in the browser, and only those are renamed: a clip already edited into a project keeps its old name on the timeline. Markers, marker notes, captions, projects, and Info fields are not renamed by it either.
+- It builds a name; it does not edit one. Text can go before or after the `Current Name` token, but nothing can find a word inside a name and replace it, remove part of a name, trim it, change its case, or match a pattern.
+- One name for all, or a preset. With several clips selected, typing in the Info inspector's Name field gives every one of them that same name. Anything that differs from clip to clip, even a number, needs a naming preset, and the preset holds its `Custom Name` text and the counter's starting number, so a different word or starting number means opening the Naming Presets window and editing the preset before renaming.
+- One sample, not every clip. The window shows a single example under the Format field. It does not list each selected clip with the name it is about to get, so the result is seen only after the names are changed.
+- A simple counter. The counter has a starting number and a number of digits. It cannot count in steps, start again for each project, or follow the order the clips play in a timeline.
+- Info fields are read, never written. `Reel`, `Scene`, `Shot/Take`, and `Angle` can go into a name, but a preset cannot write a value into those fields.
+- No lists. Names prepared in a spreadsheet, such as a client's shot list, cannot be applied.
 
-Even where Find and Replace does reach, it works on literal text alone. There is no way to:
+## No Patterns, No Preview, No Steps
+
+Between them, Find and Replace Title Text and Apply Custom Name still leave no way to:
 
 - Match a pattern, such as any take number, any version suffix, or a number that should move to the front.
-- Build a name from other information, such as the clip's reel, the project, or where the item sits on the timeline.
-- Number a set of items in the order they play.
+- Build a marker, caption, or project name from other information, such as its clip's reel or scene, or where it sits on the timeline.
+- Number markers, captions, or clips in the order they play.
 - Change letter case, trim a name, or rename from a list prepared in a spreadsheet.
 - See every change side by side before committing to it.
-- Save the steps and run the same clean-up on the next episode.
+- Save a clean-up made of several steps, such as a replace, a case change, and a renumber, and run it again on the next episode.
 
 Each of these is routine in other parts of post-production, where batch renaming tools have long been standard for files on disk. Inside the edit, where the names matter most, they are missing.
 
