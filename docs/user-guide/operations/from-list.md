@@ -60,7 +60,7 @@ Under the list, a status line says how it was read and how many rows it renames 
     Names are used exactly as written. They are never [Metadata Tags](/user-guide/metadata-tags): `[Scene]` in a list is the text `[Scene]`. Spaces around an arrow are dropped. A blank new name leaves its row alone.
 
 !!! info "Info"
-    A caption with several text blocks needs a new name with one line per block. In the list, put that name in double quotes so its line breaks stay inside it. See also [Main Window › Captions](/user-guide/main-window/#captions).
+    A caption with several text blocks needs a new name with one line per block. In the list, put that name in double quotes so its line breaks stay inside it. Only captions and marker notes can take a line break; any other row shows the problem `Name cannot have line breaks`. See also [Main Window › Captions](/user-guide/main-window/#captions).
 
 ### Order
 

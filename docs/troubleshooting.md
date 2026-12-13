@@ -140,6 +140,12 @@ If a preview would leave a name blank, or includes illegal control characters, t
 
 Adjust the stack so names are not empty, or deselect the problem rows.
 
+## Name cannot have line breaks
+
+Only captions and marker notes can have several lines. If the stack would add a line break to any other row, such as a clip, marker, or project, that row is listed as a problem and skipped by Apply. Other selected rows still rename.
+
+This usually comes from a [From List](/user-guide/operations/from-list) entry in double quotes that runs across lines. Remove the line break from the new name, or deselect the problem rows.
+
 ## Invalid regular expression
 
 A [Regular Expression](/user-guide/operations/regular-expression) card with a bad pattern marks affected rows with `Invalid regular expression` and stops for those rows.
