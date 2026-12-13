@@ -18,7 +18,7 @@ The advanced batch renaming application crafted for [Final Cut Pro](https://www.
 
 ## Core Features
 
-- Batch renaming engine for markers, clips, captions, and metadata across Final Cut Pro timelines and libraries
+- Batch rename markers, clips, captions, and metadata across Final Cut Pro timelines and libraries
 - Stack any of 10 rename operations in any order, and switch each one on or off
 - Live preview of every new name, with changes highlighted and problems flagged before you apply
 - Target exact items with Applies to, Only when, and metadata-aware Search short codes
