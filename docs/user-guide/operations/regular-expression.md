@@ -447,20 +447,6 @@ Scene $1 Take $2
 |--------------|----------|
 | `Sc12_T3` | `Scene 12 Take 3` |
 
-#### A date with hyphens
-
-```text title="Pattern"
-(\d{4})(\d{2})(\d{2})
-```
-
-```text title="Replace with"
-$1-$2-$3
-```
-
-| Current Name | New Name |
-|--------------|----------|
-| `Shoot_20261212` | `Shoot_2026-12-12` |
-
 #### Split joined words
 
 Turn `Case sensitive` on.
@@ -479,6 +465,226 @@ $1 $2
 
 !!! warning "Warning"
     This pattern needs `Case sensitive` on. With it off, `[a-z]` also matches capitals, and `wideShotTwo` becomes `w id eS ho tT wo`.
+
+### Dates and times
+
+A date or time in a name is just digits and separators to a pattern, so these rearrange, tidy, or remove dates that are already there.
+
+!!! info "Info"
+    A pattern only moves and rewrites the characters already in the name: it cannot check that a date is real or turn `12` into `December`. To add a date, use the `Current Date` or `Import Date` [Metadata Tags](/user-guide/metadata-tags#date-and-time) in a Prefix, Suffix, or Rename To card.
+
+#### Add hyphens to a date
+
+```text title="Pattern"
+(\d{4})(\d{2})(\d{2})
+```
+
+```text title="Replace with"
+$1-$2-$3
+```
+
+| Current Name | New Name |
+|--------------|----------|
+| `Shoot_20261212` | `Shoot_2026-12-12` |
+
+#### Year first to day first
+
+```text title="Pattern"
+(\d{4})-(\d{2})-(\d{2})
+```
+
+```text title="Replace with"
+$3.$2.$1
+```
+
+| Current Name | New Name |
+|--------------|----------|
+| `Shoot_2026-12-12` | `Shoot_12.12.2026` |
+
+#### Day first to year first
+
+```text title="Pattern"
+(\d{2})-(\d{2})-(\d{4})
+```
+
+```text title="Replace with"
+$3-$2-$1
+```
+
+| Current Name | New Name |
+|--------------|----------|
+| `Shoot_12-12-2026` | `Shoot_2026-12-12` |
+
+#### US date to year first
+
+```text title="Pattern"
+(\d{2})/(\d{2})/(\d{4})
+```
+
+```text title="Replace with"
+$3-$1-$2
+```
+
+| Current Name | New Name |
+|--------------|----------|
+| `Interview 12/25/2026` | `Interview 2026-12-25` |
+
+The month comes first in a US date, so `$1` is the month and `$2` the day.
+
+#### A short year in full
+
+```text title="Pattern"
+_(\d{2})(\d{2})(\d{2})$
+```
+
+```text title="Replace with"
+_20$1-$2-$3
+```
+
+| Current Name | New Name |
+|--------------|----------|
+| `Day1_261212` | `Day1_2026-12-12` |
+
+This reads six digits at the end as year, month, and day, so use it only on names that end with a date.
+
+#### A date and time stamp
+
+```text title="Pattern"
+(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})
+```
+
+```text title="Replace with"
+$1-$2-$3 $4.$5.$6
+```
+
+| Current Name | New Name |
+|--------------|----------|
+| `Clip_20261212T143005` | `Clip_2026-12-12 14.30.05` |
+
+#### A short date and time stamp
+
+```text title="Pattern"
+(\d{2})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})
+```
+
+```text title="Replace with"
+20$1-$2-$3 $4.$5.$6
+```
+
+| Current Name | New Name |
+|--------------|----------|
+| `Export - 261212-143005` | `Export - 2026-12-12 14.30.05` |
+
+#### Remove a date
+
+```text title="Pattern"
+[_\s-]*\d{4}-?\d{2}-?\d{2}
+```
+
+Leave Replace with empty.
+
+| Current Name | New Name |
+|--------------|----------|
+| `Interview_2026-12-12` | `Interview` |
+| `Interview 20261212` | `Interview` |
+
+#### Remove a time at the end
+
+```text title="Pattern"
+[_\s-]*\d{2}[.:-]?\d{2}[.:-]?\d{2}$
+```
+
+Leave Replace with empty.
+
+| Current Name | New Name |
+|--------------|----------|
+| `Wide_14-30-05` | `Wide` |
+| `Wide 143005` | `Wide` |
+
+#### Keep only the date
+
+```text title="Pattern"
+^.*?(\d{4}-\d{2}-\d{2}).*$
+```
+
+```text title="Replace with"
+$1
+```
+
+| Current Name | New Name |
+|--------------|----------|
+| `Wide_2026-12-12_v2` | `2026-12-12` |
+
+#### Keep only the year
+
+```text title="Pattern"
+^.*?(\d{4})-\d{2}-\d{2}.*$
+```
+
+```text title="Replace with"
+$1
+```
+
+| Current Name | New Name |
+|--------------|----------|
+| `Wide_2026-12-12_v2` | `2026` |
+
+#### A date at the end to the front
+
+```text title="Pattern"
+^(.*?)[_\s-]*(\d{4}-\d{2}-\d{2})$
+```
+
+```text title="Replace with"
+$2 $1
+```
+
+| Current Name | New Name |
+|--------------|----------|
+| `Interview_2026-12-12` | `2026-12-12 Interview` |
+
+#### Date before time
+
+```text title="Pattern"
+(\d{2}\.\d{2}\.\d{2}) (\d{4}-\d{2}-\d{2})
+```
+
+```text title="Replace with"
+$2 $1
+```
+
+| Current Name | New Name |
+|--------------|----------|
+| `14.30.05 2026-12-12` | `2026-12-12 14.30.05` |
+
+#### Remove a timecode
+
+```text title="Pattern"
+\s*@?\d{2}:\d{2}:\d{2}[:;]\d{2}
+```
+
+Leave Replace with empty.
+
+| Current Name | New Name |
+|--------------|----------|
+| `Reaction @01:02:15:08` | `Reaction` |
+
+This removes a timecode added earlier with the `Timecode` tag, including a drop-frame timecode such as `01:02:15;08`.
+
+#### A timecode without colons
+
+```text title="Pattern"
+(\d{2}):(\d{2}):(\d{2})[:;](\d{2})
+```
+
+```text title="Replace with"
+$1$2$3$4
+```
+
+| Current Name | New Name |
+|--------------|----------|
+| `Hit 01:02:15:08` | `Hit 01021508` |
+| `Hit 01:02:15;08` | `Hit 01021508` |
 
 ### Captions and notes
 

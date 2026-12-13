@@ -21,7 +21,7 @@ nav = [
   { "Welcome" = "index.md" },
   { "Case Study" = [
     "case-study/final-cut-pro-enigma.md",
-    "case-study/what-is-sound-lock.md",
+    "case-study/find-and-replace-problem.md",
   ] },
   { "Prologue" = "prologue.md" },
   { "User Guide" = [
