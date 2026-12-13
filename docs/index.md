@@ -18,7 +18,7 @@ The advanced batch renaming application crafted for [Final Cut Pro](https://www.
 
 ## Core Features
 
-- A batch renaming engine built for Final Cut Pro: markers, clips, captions, and metadata across timelines and libraries
+- Batch rename markers, clips, captions, and metadata across Final Cut Pro timelines and libraries
 - Stack any of 10 rename operations in any order, and switch each one on or off
 - Live preview of every new name, with changes highlighted and problems flagged before you apply
 - Target exact items with Applies to, Only when, and metadata-aware Search short codes
@@ -29,7 +29,7 @@ The advanced batch renaming application crafted for [Final Cut Pro](https://www.
 - Save and Load reusable operation stacks for repeatable workflows across projects
 - Undo and redo up to 100 renames, and export a report of every applied change
 - Drag and drop `.fcpxml` / `.fcpxmld` files, or drag timelines and libraries directly from Final Cut Pro
-- Lossless saving that never touches your original file, writing every change to a fresh copy for Final Cut Pro
+- Lossless saving that writes every change to a fresh copy, never the original file
 - Written in Apple Swift language and SwiftUI framework
 - No hidden costs, no subscriptions, no in-app purchases
 - Available on the Mac App Store
