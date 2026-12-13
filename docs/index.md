@@ -175,7 +175,7 @@ Runs only on Apple silicon Macs
 - Caption corrections across roles and languages
 - Scene and Take metadata filled in bulk
 - Metadata-driven naming conventions
-- Shot list renaming from spreadsheets
+- Batch renaming from spreadsheets
 - House naming presets reused across episodes and versions
 - Multi-timeline renaming sent back to Final Cut Pro
 
