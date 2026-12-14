@@ -346,6 +346,7 @@ The status line under Names turns orange when part of the list cannot be used. E
 | N lines cannot be used | A Pairs line has no old name or no separator, or an exported line has no ID | Fix those lines, or set List to the type you meant |
 | N repeated (the first is used) | The same old name (or ID) appears more than once | Remove the extra lines; only the first is used |
 | N don't match their rows' current name | Those rows were renamed after the export, or the Current Name column was edited | Edit only New Name; export again if the rows have changed since |
+| N already applied (grey) | Those rows already have their New Name, for example after Apply | Nothing: the list has done its work |
 | `An exported list needs its header row: ID, Current Name, New Name.` | List is set to Exported Current Names, but the header row is missing | Keep the first row of the exported file, or set List to `Automatic` |
 
 !!! info "Info"
