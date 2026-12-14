@@ -4,7 +4,7 @@ icon: octicons/search-24
 ---
 # Search
 
-![](/assets/rp-main-06.png)
+![](/assets/rp-main-03.png)
 /// caption
 Search
 ///
@@ -353,7 +353,7 @@ Status is searched only with `st:`; free words never match it. A value matches t
 | `unchanged` | The preview leaves the name and type as they are |
 | `error` | The row is a problem (an empty name, an invalid pattern, a caption's line count, and so on) |
 | `applied` | Renamed or retyped by an Apply since the file was opened |
-| `duplicate` | The preview would give it the same name as another project, compound clip, multicam clip, or angle of the same multicam clip |
+| `duplicate` | The preview would give it the same name as another project in its event, compound clip, multicam clip, or angle of the same multicam clip. Only rows being renamed; see [Duplicate names](/user-guide/main-window/#duplicate-names) |
 | `hidden` | Markers outside the used part of their clip, listed only when you ask for `st:hidden` |
 | `empty` | A Metadata field with no value, listed only when you ask for `st:empty` |
 

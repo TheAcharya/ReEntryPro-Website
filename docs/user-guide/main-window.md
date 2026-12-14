@@ -66,14 +66,65 @@ Double-click a row (or choose `Rename…` from its context menu) to edit the New
 
 ### Duplicate names
 
-Changing rows show Final Cut's duplicate stripes behind New Name, and a short Same name as N others note, when the preview would give:
+![](/assets/rp-main-02.png)
+/// caption
+Duplicate Names
+///
 
-- a project the same name as another project in its event,
-- a compound or multicam clip the same name as another of its kind in the document, or
-- a [multicam angle](#multicam-angles) the same name as another angle of the same multicam clip.
+**ReEntry Pro** warns you when the preview is about to give something the same name as another item Final Cut Pro users usually find by name. It is a warning only: `Apply` still works, because Final Cut Pro allows duplicate names.
+
+#### What is checked
+
+| Kind | Clashes with |
+|------|--------------|
+| Projects | Another project in the same event |
+| Compound clips | Another compound clip in the same document |
+| Multicam clips | Another multicam clip in the same document |
+| [Multicam angles](#multicam-angles) | Another angle of the same multicam clip |
+
+Markers, marker notes, clips, synchronised clips, captions, and Metadata are never checked. Final Cut Pro is happy with many markers or clips sharing one name, so a warning there would only be noise.
+
+#### When a row is marked
+
+A row is marked only when all of these are true:
+
+1. It is one of the kinds above.
+2. It is selected and shown, so the stack is renaming it.
+3. Its New Name is different from its current name.
+4. That New Name matches another item it is checked against. Letter case and accents are ignored, so `Promo` and `PROMO` clash.
+
+The other item can be one the stack is also renaming, or one keeping its current name. Only the row that is changing is marked; the item it clashes with is not.
 
 !!! info "Info"
-    This is a warning only. Apply still works — Final Cut Pro allows duplicate names. Pre-existing duplicates already in the file are not flagged. Markers, notes, ordinary clips, and captions are not checked.
+    Duplicates already in the file are not flagged. If two projects in an event are both called `Promo` when you open the file, nothing is marked until a card renames one of them.
+
+#### What you see
+
+A marked row shows Final Cut Pro's striped duplicate tile behind its New Name, and an orange note under it, such as `Same name as 1 other` or `Same name as 3 others`. The number counts every other item with that name, changing or not.
+
+#### Finding them with st:duplicate
+
+Type `st:duplicate` in Search to list only the marked rows. The preview does not change while you search: every selected row is still planned, and `st:duplicate` only narrows what the list shows.
+
+!!! warning "Warning"
+    `Apply` renames only the rows the list shows. With `st:duplicate` in Search, `Apply` renames just the marked rows. Clear Search first if you want to apply the whole stack.
+
+#### Example
+
+A library has 11 projects, `Demo_01` to `Demo_11`, in one event, and compound clips `Interview`, `Interview 1`, and `Interview 2`.
+
+| Stack | Marked rows | Note |
+|-------|-------------|------|
+| Find & Replace `_02` → `_01`, with only `Demo_02` selected | `Demo_02` (New Name `Demo_01`) | `Same name as 1 other` |
+| Regular Expression ` \d$` → nothing, on every compound clip | `Interview 1` and `Interview 2` (both become `Interview`) | `Same name as 2 others` |
+| Rename To `Demo`, on every project | All 11 projects | `Same name as 10 others` |
+| Number Sequence on every project | None | Each name is unique |
+
+`Demo_01` and `Interview` are not marked in the first two rows, because their names are not changing.
+
+#### Clearing the warning
+
+Change the preview so each new name is unique: add a [Number Sequence](/user-guide/operations/number-sequence) card after the one that made the clash, change the card's text, or narrow it with Applies to or Only when so it no longer reaches one of the rows. Once you `Apply`, the names are no longer a preview, so the marks go away.
 
 ## Kind filter
 

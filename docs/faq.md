@@ -230,7 +230,7 @@ See also [Number Sequence](/user-guide/operations/number-sequence) and [Troubles
 
 ## Does ReEntry Pro warn me about duplicate names?
 
-Yes, for the names Final Cut Pro users most often look up by name: projects in the same event, compound or multicam clips in the same document, and angles of the same multicam clip. When the preview would create a duplicate, the row shows Final Cut's duplicate stripes and Same name as N others. It is a warning only — Final Cut Pro allows duplicates. Search `st:duplicate` lists them.
+Yes, for the names Final Cut Pro users most often look up by name: projects in the same event, compound or multicam clips in the same document, and angles of the same multicam clip. When the preview would create a duplicate, the row being renamed shows Final Cut's duplicate stripes and `Same name as N others`. Duplicates already in the file, and markers or clips sharing a name, are not marked. It is a warning only — Final Cut Pro allows duplicates. Search `st:duplicate` lists them. See [Main Window › Duplicate names](/user-guide/main-window/#duplicate-names) for the rules and an example.
 
 ## How does Search work?
 

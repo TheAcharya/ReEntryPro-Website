@@ -205,11 +205,11 @@ To get every change into Final Cut Pro, use `File` → `Send to Final Cut Pro as
 
 ## Same name as other projects or clips
 
-When the preview would give a project the same name as another project in its event, a compound or multicam clip the same name as another of its kind, or a multicam angle the same name as another angle of the same multicam clip, changing rows show Final Cut's duplicate stripes and a Same name as N others note. Search `st:duplicate` lists them.
+Rows with Final Cut's duplicate stripes and a `Same name as N others` note would end up with the same name as another project in their event, or another compound clip, multicam clip, or angle of the same multicam clip. Search `st:duplicate` lists them.
 
-This is a warning only. Apply still works — Final Cut Pro allows duplicate names. Change the preview if you want unique names.
+This is a warning only. `Apply` still works, because Final Cut Pro allows duplicate names. Add a Number Sequence card, or change the card that made the clash, if you want unique names.
 
-See also [Main Window › Duplicate names](/user-guide/main-window/#duplicate-names).
+If `st:duplicate` finds nothing when you expect it to, remember that only rows the preview is renaming are marked. Duplicates already in the file, and markers or clips with the same name, are never marked. See [Main Window › Duplicate names](/user-guide/main-window/#duplicate-names) for the full rules and an example.
 
 ## Caption has mixed styling / text could not be matched
 

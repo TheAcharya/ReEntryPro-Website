@@ -4,7 +4,7 @@ icon: octicons/list-unordered-24
 ---
 # Operations
 
-![](/assets/rp-main-07.png)
+![](/assets/rp-main-04.png)
 /// caption
 Operation Stack
 ///
@@ -56,7 +56,7 @@ Each card has a switch in its header (and Turn Off / Turn On in the context menu
 
 ## Applies to
 
-![](/assets/rp-main-02.png)
+![](/assets/rp-main-05.png)
 /// caption
 Applies to
 ///
@@ -79,7 +79,7 @@ A row outside a card's scope passes through that card unchanged. A Number Sequen
 
 ## Only when
 
-![](/assets/rp-main-03.png)
+![](/assets/rp-main-06.png)
 /// caption
 Only when
 ///
@@ -148,7 +148,7 @@ Press the `i` button beside Only when for the same short-code cheat sheet as Sea
 ??? video "Stack editing"
 
     <video class="docs-videojs" controls playsinline preload="auto" width="1920">
-      <source src="/assets/rp-main-08.mp4" type="video/mp4">
+      <source src="/assets/rp-main-07.mp4" type="video/mp4">
     Your browser does not support the video tag.
     </video>
 
