@@ -122,9 +122,9 @@ Press the `i` button beside Only when for the same short-code cheat sheet as Sea
 
 ## Stack editing
 
-- Move Up / Move Down — context menu on the card or shelf.
-- Remove — context menu, or the remove button on the card. The last card cannot be removed.
-- Reset — restores the current mode's default values (and the current Trim subtype's defaults). Applies to and Only when are left as they are.
+- To reorder a card, Control-click (or right-click) the card or its circle on the number shelf, then choose `Move Up` or `Move Down`. Each moves the card one place. Cards cannot be dragged.
+- To remove a card, click the `×` in its header, or choose `Remove this operation` from the same menu. The last card cannot be removed.
+- Reset restores the current mode's default values (and the current Trim subtype's defaults). Applies to and Only when are left as they are.
 - Changing a card's mode keeps the values each mode had, so switching back restores them.
 
 !!! info "Info"
