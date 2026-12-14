@@ -176,7 +176,7 @@ in:
 | `in:multicam` | Only the Info fields of the clips inside multicam angles |
 
 !!! info "Info"
-    The same name can be on a browser clip and its timeline copy; `in:` lets you rename one without the other. `in:multicam` rows are Final Cut Pro's own copies of the browser clips, inside each multicam angle. See also [Main Window › Metadata](/user-guide/main-window/#metadata).
+    The same name can be on a browser clip and its timeline copy; `in:` lets you rename one without the other. Compound and multicam clips are the exception: as in Final Cut Pro, each is one row, listed under `browser`, and renaming it renames every use. `in:multicam` rows are Final Cut Pro's own copies of the browser clips, inside each multicam angle. See also [Main Window › Metadata](/user-guide/main-window/#metadata).
 
 <hr>
 
@@ -509,7 +509,7 @@ See also [Operations › Only when](/user-guide/operations/#only-when).
 | Alexa clips from take 2 | `kd:clip cm:Alexa tk:2` |
 | Day 03, camera angle A | `ev:Day 03 an:A` |
 | Browser clips only | `kd:clip in:browser` |
-| Browser compound clips | `kd:compound in:browser` |
+| Timeline copies of clips | `kd:clip in:timeline` |
 
 ### Multicam
 

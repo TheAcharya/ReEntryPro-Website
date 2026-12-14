@@ -123,7 +123,7 @@ Footer controls:
 
 Apply commits the New Name preview (and any Marker Type changes) into the open document. Nothing is written to disk yet. You can Undo / Redo those batches from the Edit menu.
 
-Save writes a new `.fcpxml` or `.fcpxmld`. The save panel offers a Format menu (Final Cut Pro Bundle or Final Cut Pro XML). If a newer preview is waiting after an earlier Apply, Save asks whether to apply that preview too.
+Save writes a new `.fcpxml` or `.fcpxmld`. The save panel offers a Format menu: Final Cut Pro Bundle (`.fcpxmld`) <span class="md-badge">Default</span> or Final Cut Pro XML (`.fcpxml`). Final Cut XML older than 1.10 cannot be saved as a bundle, so it starts on Final Cut Pro XML. If a newer preview is waiting after an earlier Apply, Save asks whether to apply that preview too.
 
 Send to Final Cut Pro writes a renamed copy and opens it in Final Cut Pro. Only documents that actually have renamed items are sent, so Final Cut Pro does not import an unchanged timeline again.
 
