@@ -56,7 +56,7 @@ To
 !!! warning "Warning"
     A few unusual markers cannot change type, such as one Final Cut Pro did not write as a single self-closing tag. Such a row shows a problem only when this card would change it. Its name can still be changed by the other cards. Final Cut Pro's hidden clip markers are never changed.
 
-!!! info "Info"
+!!! warning "Warning"
     When the only change is Standard to To Do, Final Cut Pro may skip the import of a library or event export into the library it came from, with no Replace or Keep Both prompt. Drag the timeline rather than the library into **ReEntry Pro**, import into a new library, or change a name in the same pass. See also [Troubleshooting › Markers changed to To Do](/troubleshooting/#markers-changed-to-to-do-do-not-come-back-into-final-cut-pro).
 
 ### Only when
