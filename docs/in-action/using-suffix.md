@@ -39,7 +39,7 @@ Your browser does not support the video tag.
 
 1. Bring in a library, so the projects come with their event.
 2. Press ++cmd+3++ to show only Projects.
-3. Choose `Suffix` from the card's menu.
+3. Choose [`Suffix`](/user-guide/operations/suffix/) from the card's menu.
 4. In Suffix, type `-`, then press + and choose Event.
 5. Check the New Name column, then save or send the names, as described in [Save or Send](#save-or-send).
 

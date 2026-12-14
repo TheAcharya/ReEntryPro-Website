@@ -38,7 +38,7 @@ Your browser does not support the video tag.
 ### Cut captions at a character
 
 1. Press ++cmd+8++ to show only Captions.
-2. Choose `Trim` from the card's menu. Trim type starts on `Crop`.
+2. Choose [`Trim`](/user-guide/operations/trim/) from the card's menu. Trim type starts on `Crop`.
 3. In Text, type the character to cut at, such as `#`.
 4. Leave Position on Before, so the `#` and everything after it are removed.
 5. Check the New Name column, then save or send the names, as described in [Save or Send](#save-or-send).

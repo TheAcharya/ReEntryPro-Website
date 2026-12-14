@@ -38,7 +38,7 @@ Your browser does not support the video tag.
 ### Complete every To Do
 
 1. Press ++cmd+1++ to show only Marker Names.
-2. Choose `Marker Type` from the card's menu.
+2. Choose [`Marker Type`](/user-guide/operations/marker-type/) from the card's menu.
 3. Set From to `To Do` and To to `Completed`.
 4. Check the New Name column: each change shows as a green `To Do → Completed` line under the name.
 5. Save or send, as described in [Save or Send](#save-or-send).

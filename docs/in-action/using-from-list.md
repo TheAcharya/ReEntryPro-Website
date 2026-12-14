@@ -38,7 +38,7 @@ Your browser does not support the video tag.
 ### Paste a list of new names
 
 1. Press ++cmd+1++ to show only Marker Names.
-2. Choose `From List` from the card's menu.
+2. Choose [`From List`](/user-guide/operations/from-list/) from the card's menu.
 3. Type or paste the new names in Names, one per line, in the order the rows are listed.
 4. Check the status line under the list: it says how the list was read and how many rows it renames.
 5. Check the New Name column, then save or send the names, as described in [Save or Send](#save-or-send).

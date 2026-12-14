@@ -38,7 +38,7 @@ Your browser does not support the video tag.
 ### Add a scene number to every clip
 
 1. Press ++cmd+4++ to show only Clips.
-2. Choose `Prefix` from the card's menu.
+2. Choose [`Prefix`](/user-guide/operations/prefix/) from the card's menu.
 3. In Prefix, type the text to add, such as `Sc12_`.
 4. Check the New Name column, then save or send the names, as described in [Save or Send](#save-or-send).
 

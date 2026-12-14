@@ -38,7 +38,7 @@ Your browser does not support the video tag.
 ### Move a number to the front
 
 1. Press ++cmd+1++ to show only Marker Names.
-2. Choose `Regular Expression` from the card's menu.
+2. Choose [`Regular Expression`](/user-guide/operations/regular-expression/) from the card's menu.
 3. In Pattern, type `^Marker\s+(\d+)$`. The brackets capture the number.
 4. Look at the list: every row shows the problem Name cannot be empty. The pattern matches the whole name, and Replace with is still empty, so the whole name would be deleted.
 5. In Replace with, type `$1 Marker`. `$1` puts the captured number back.

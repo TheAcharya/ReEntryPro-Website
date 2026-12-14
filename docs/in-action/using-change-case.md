@@ -38,7 +38,7 @@ Your browser does not support the video tag.
 ### Title Case for every clip
 
 1. Press ++cmd+4++ to show only Clips.
-2. Choose `Change Case` from the card's menu.
+2. Choose [`Change Case`](/user-guide/operations/change-case/) from the card's menu.
 3. In Case type, choose Title Case.
 4. Check the New Name column, then save or send the names, as described in [Save or Send](#save-or-send).
 

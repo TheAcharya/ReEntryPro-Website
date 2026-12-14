@@ -38,7 +38,7 @@ Your browser does not support the video tag.
 ### Rebuild marker names from their project and clip
 
 1. Press ++cmd+1++ to show only Marker Names.
-2. Choose `Rename To` from the card's menu. New name starts as the Name tag, so nothing changes yet.
+2. Choose [`Rename To`](/user-guide/operations/rename-to/) from the card's menu. New name starts as the Name tag, so nothing changes yet.
 3. Click before the Name tag. Press + and choose Project, type `_`, press + and choose Clip Name, and type `_`.
 4. Check the New Name column, then save or send the names, as described in [Save or Send](#save-or-send).
 
@@ -48,6 +48,9 @@ Your browser does not support the video tag.
 
 !!! info "Info"
     If any tag has no value for a row, that row keeps its whole name, with a grey note such as No Project.
+
+!!! info "Info"
+    Press + to open the tag picker, then type part of a tag's name, such as `clip` or `frame`, to narrow the list. Press ++return++ to insert the first match. See also [Metadata Tags](/user-guide/metadata-tags).
 
 ## More Examples
 

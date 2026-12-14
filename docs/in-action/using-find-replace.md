@@ -38,7 +38,7 @@ Your browser does not support the video tag.
 ### Rename every marker
 
 1. Press ++cmd+1++ to show only Marker Names.
-2. In the sidebar, choose `Find & Replace` from the card's menu. A new stack starts with this card.
+2. In the sidebar, choose [`Find & Replace`](/user-guide/operations/find-replace/) from the card's menu. A new stack starts with this card.
 3. In Find, type the word to replace, such as `Marker`.
 4. In Replace, type the new word, such as `Shot`.
 5. Check the New Name column. The text being removed shows in red under Current Name, and the new text in green under New Name.

@@ -38,7 +38,7 @@ Your browser does not support the video tag.
 ### Number markers in the order they play
 
 1. Press ++cmd+1++ to show only Marker Names.
-2. Choose `Number Sequence` from the card's menu. `Use original names` is on, so each marker keeps its name and gains a number.
+2. Choose [`Number Sequence`](/user-guide/operations/number-sequence/) from the card's menu. `Use original names` is on, so each marker keeps its name and gains a number.
 3. In Order, choose Timeline Order.
 4. Check the New Name column, then save or send the names, as described in [Save or Send](#save-or-send).
 
