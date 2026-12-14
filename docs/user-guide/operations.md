@@ -140,6 +140,13 @@ Press the `i` button beside Only when for the same short-code cheat sheet as Sea
 - Reset restores the current mode's default values (and the current Trim subtype's defaults). Applies to and Only when are left as they are.
 - Changing a card's mode keeps the values each mode had, so switching back restores them.
 
+??? video "Stack editing"
+
+    <video class="docs-videojs" controls playsinline preload="auto" width="1920">
+      <source src="/assets/rp-main-07.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+    </video>
+
 !!! info "Info"
     A new Trim card starts on Crop. A new Number Sequence card starts with `Use original names` on, numbering each row's own name; Reset puts it back on.
 
