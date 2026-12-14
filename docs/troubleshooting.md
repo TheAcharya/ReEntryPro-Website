@@ -177,25 +177,22 @@ A [Marker Type](/user-guide/operations/marker-type) card can only retarget marke
 
 Skip those markers, or change type only on ordinary Standard / To Do / Completed / Chapter markers.
 
-## Markers changed to To Do do not come back into Final Cut Pro
+## Changes do not come back into Final Cut Pro
 
-You change Standard markers to To Do with a [Marker Type](/user-guide/operations/marker-type) card, then use Send to Final Cut Pro or import the saved file. Final Cut Pro does not ask Replace or Keep Both, and the markers are still Standard.
+You change markers to To Do, or change Info fields such as Scene or Take, then use Send to Final Cut Pro or import the saved file into the library it came from. Final Cut Pro may not ask Replace or Keep Both, Keep Both may bring nothing in, or Replace may update the clips in the browser but not those on the timeline.
 
-This comes from how Final Cut Pro imports a library or event export into the library it came from. It compares the incoming project with the one it already has and imports only when it finds a change, and it does not count Standard to To Do as one. **ReEntry Pro** writes To Do markers exactly as Final Cut Pro does, and the same file shows them as To Do when imported into a new library.
+This comes from how Final Cut Pro imports into a library that already has the items. It matches the incoming event and project to the existing ones by name, and takes only the changes it counts. It counts names, Completed markers, and Chapter markers, but not a change to To Do or a change to an Info field. **ReEntry Pro** writes these changes exactly as Final Cut Pro does, and the same file shows every change when imported into a new library.
 
 | Situation | Final Cut Pro |
 |-----------|---------------|
-| Standard to To Do only, library or event export, same library | Skips the import |
-| Standard to Completed or Chapter | Asks Replace or Keep Both |
-| A name changed as well | Asks Replace or Keep Both, and the To Do markers come in too |
-| A timeline export, not the library | Brings the To Do markers in |
-| A new library | Brings the To Do markers in |
+| Names, Completed, or Chapter changed | Asks Replace or Keep Both, and brings the changes in |
+| Only To Do or Info fields changed, Keep Both | Brings nothing new in |
+| Only To Do or Info fields changed, Replace | Updates the clips in the browser, not those on the timeline |
+| Send to Final Cut Pro as New Copy | Brings every change in, as a new event beside the original |
+| A timeline export, not the library | Brings the changes in as a new project, in a new event named for the date |
+| A new library | Brings every change in |
 
-To get the To Do markers into Final Cut Pro, do one of the following:
-
-1. Drag the timeline itself, not its library, from Final Cut Pro into **ReEntry Pro**, change the markers, and send it back.
-2. Import the saved file into a new library (`File` → `New` → `Library…`, then `File` → `Import` → `XML…`).
-3. Change a name in the same pass, so Final Cut Pro sees a change and asks Replace or Keep Both.
+To get every change into Final Cut Pro, use `File` → `Send to Final Cut Pro as New Copy` (++option+shift+cmd+s++), or hold ++option++ and click `Send as New Copy` in the footer. **ReEntry Pro** adds the date, time, and ReEntry Pro to the name of each event that changed and the projects in it, such as `Demo (2026-12-14-143005-ReEntry Pro)`, so Final Cut Pro imports them as a new event and leaves the original as it was. You can also import the saved file into a new library (`File` → `New` → `Library…`, then `File` → `Import` → `XML…`).
 
 ## Same name as other projects or clips
 

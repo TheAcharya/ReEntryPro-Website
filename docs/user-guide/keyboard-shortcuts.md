@@ -17,6 +17,7 @@ You can use keyboard shortcuts to quickly accomplish common tasks in **ReEntry P
 | [Apply](/user-guide/main-window/#apply-save-and-send) | ++cmd+s++ |
 | [Save](/user-guide/main-window/#apply-save-and-send) | ++shift+cmd+s++ |
 | [Send to Final Cut Pro](/user-guide/main-window/#apply-save-and-send) | ++option+cmd+s++ |
+| [Send to Final Cut Pro as New Copy](/user-guide/main-window/#apply-save-and-send) | ++option+shift+cmd+s++ |
 | [Export Rename Report…](/user-guide/main-window/#export-rename-report) | ++shift+cmd+e++ |
 | [Export Current Names…](/user-guide/main-window/#export-current-names) | ++option+shift+cmd+e++ |
 | [Clean Cache](/user-guide/main-window/#cache) | ++cmd+k++ |

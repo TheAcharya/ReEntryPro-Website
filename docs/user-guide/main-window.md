@@ -117,6 +117,7 @@ Footer controls:
 | Apply (++cmd+s++) | Commits the preview in the open document |
 | Save (++shift+cmd+s++) | Writes a new XML file |
 | Send to Final Cut Pro (++option+cmd+s++) | Writes a renamed copy and opens it in Final Cut Pro |
+| Send to Final Cut Pro as New Copy (++option+shift+cmd+s++, or ++option++-click Send) | The same, as a new event beside the original |
 | ? | Help for Send |
 
 ### Apply, Save, and Send
@@ -126,6 +127,8 @@ Apply commits the New Name preview (and any Marker Type changes) into the open d
 Save writes a new `.fcpxml` or `.fcpxmld`. The save panel offers a Format menu: Final Cut Pro Bundle (`.fcpxmld`) <span class="md-badge">Default</span> or Final Cut Pro XML (`.fcpxml`). Final Cut XML older than 1.10 cannot be saved as a bundle, so it starts on Final Cut Pro XML. If a newer preview is waiting after an earlier Apply, Save asks whether to apply that preview too.
 
 Send to Final Cut Pro writes a renamed copy and opens it in Final Cut Pro. Only documents that actually have renamed items are sent, so Final Cut Pro does not import an unchanged timeline again.
+
+Send to Final Cut Pro as New Copy does the same, and adds the date, time, and ReEntry Pro to the name of each event that changed and the projects in it, such as `Demo (2026-12-14-143005-ReEntry Pro)`. Final Cut Pro then imports them as a new event beside the original, with every change. Use it when changes to To Do markers or Info fields do not come back into the library they came from. Hold ++option++ to change the footer's Send button to `Send as New Copy`. See also [Troubleshooting › Changes do not come back into Final Cut Pro](/troubleshooting/#changes-do-not-come-back-into-final-cut-pro).
 
 !!! info "Info"
     Apply, Save, and Send stay unavailable while a task is running. Send also needs Final Cut Pro installed on your Mac.

@@ -106,4 +106,4 @@ When the New Name column looks right, choose how to keep the names:
     Save and Send include the preview, so you can skip Apply. Final Cut Pro imports the renamed copy beside the original; the original is never changed.
 
 !!! warning "Warning"
-    When the only change is Standard to To Do, Final Cut Pro may skip the import of a library or event export into the library it came from, with no Replace or Keep Both prompt. Drag the timeline rather than the library into **ReEntry Pro**, import into a new library, or change a name in the same pass. See also [Troubleshooting › Markers changed to To Do](/troubleshooting/#markers-changed-to-to-do-do-not-come-back-into-final-cut-pro).
+    When the only change is Standard to To Do, Final Cut Pro may skip it when the copy goes back into the library it came from. Use `Send to Final Cut Pro as New Copy` (++option+shift+cmd+s++, or hold ++option++ and click Send) to bring it in as a new event beside the original. See also [Troubleshooting › Changes do not come back into Final Cut Pro](/troubleshooting/#changes-do-not-come-back-into-final-cut-pro).
