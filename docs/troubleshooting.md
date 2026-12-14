@@ -192,7 +192,7 @@ This comes from how Final Cut Pro imports into a library that already has the it
 | A timeline export, not the library | Brings the changes in as a new project, in a new event named for the date |
 | A new library | Brings every change in |
 
-To get every change into Final Cut Pro, use `File` → `Send to Final Cut Pro as New Copy` (++option+shift+cmd+s++), or hold ++option++ and click `Send as New Copy` in the footer. **ReEntry Pro** adds the date, time, and ReEntry Pro to the name of each event that changed and the projects in it, such as `Demo (2026-12-14-143005-ReEntry Pro)`, so Final Cut Pro imports them as a new event and leaves the original as it was. You can also import the saved file into a new library (`File` → `New` → `Library…`, then `File` → `Import` → `XML…`).
+To get every change into Final Cut Pro, use `File` → `Send to Final Cut Pro as New Copy` (++option+shift+cmd+s++), or hold ++option++ and click `Send as New Copy` in the footer. **ReEntry Pro** adds the date and time (to the second) and ReEntry Pro to the name of each event that changed and the projects in it, such as `Demo (1214-143005-ReEntry Pro)`, so Final Cut Pro imports them as a new event and leaves the original as it was. You can also import the saved file into a new library (`File` → `New` → `Library…`, then `File` → `Import` → `XML…`).
 
 ## Same name as other projects or clips
 

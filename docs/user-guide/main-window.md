@@ -128,7 +128,7 @@ Save writes a new `.fcpxml` or `.fcpxmld`. The save panel offers a Format menu: 
 
 Send to Final Cut Pro writes a renamed copy and opens it in Final Cut Pro. Only documents that actually have renamed items are sent, so Final Cut Pro does not import an unchanged timeline again.
 
-Send to Final Cut Pro as New Copy does the same, and adds the date, time, and ReEntry Pro to the name of each event that changed and the projects in it, such as `Demo (2026-12-14-143005-ReEntry Pro)`. Final Cut Pro then imports them as a new event beside the original, with every change. Use it when changes to To Do markers or Info fields do not come back into the library they came from. Hold ++option++ to change the footer's Send button to `Send as New Copy`. See also [Troubleshooting › Changes do not come back into Final Cut Pro](/troubleshooting/#changes-do-not-come-back-into-final-cut-pro).
+Send to Final Cut Pro as New Copy does the same, and adds the date and time (to the second) and ReEntry Pro to the name of each event that changed and the projects in it, such as `Demo (1214-143005-ReEntry Pro)`. Final Cut Pro then imports them as a new event beside the original, with every change. Use it when changes to To Do markers or Info fields do not come back into the library they came from. Hold ++option++ to change the footer's Send button to `Send as New Copy`. See also [Troubleshooting › Changes do not come back into Final Cut Pro](/troubleshooting/#changes-do-not-come-back-into-final-cut-pro).
 
 !!! info "Info"
     Apply, Save, and Send stay unavailable while a task is running. Send also needs Final Cut Pro installed on your Mac.
