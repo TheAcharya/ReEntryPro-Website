@@ -177,6 +177,26 @@ A [Marker Type](/user-guide/operations/marker-type) card can only retarget marke
 
 Skip those markers, or change type only on ordinary Standard / To Do / Completed / Chapter markers.
 
+## Markers changed to To Do do not come back into Final Cut Pro
+
+You change Standard markers to To Do with a [Marker Type](/user-guide/operations/marker-type) card, then use Send to Final Cut Pro or import the saved file. Final Cut Pro does not ask Replace or Keep Both, and the markers are still Standard.
+
+This comes from how Final Cut Pro imports a library or event export into the library it came from. It compares the incoming project with the one it already has and imports only when it finds a change, and it does not count Standard to To Do as one. **ReEntry Pro** writes To Do markers exactly as Final Cut Pro does, and the same file shows them as To Do when imported into a new library.
+
+| Situation | Final Cut Pro |
+|-----------|---------------|
+| Standard to To Do only, library or event export, same library | Skips the import |
+| Standard to Completed or Chapter | Asks Replace or Keep Both |
+| A name changed as well | Asks Replace or Keep Both, and the To Do markers come in too |
+| A timeline export, not the library | Brings the To Do markers in |
+| A new library | Brings the To Do markers in |
+
+To get the To Do markers into Final Cut Pro, do one of the following:
+
+1. Drag the timeline itself, not its library, from Final Cut Pro into **ReEntry Pro**, change the markers, and send it back.
+2. Import the saved file into a new library (`File` → `New` → `Library…`, then `File` → `Import` → `XML…`).
+3. Change a name in the same pass, so Final Cut Pro sees a change and asks Replace or Keep Both.
+
 ## Same name as other projects or clips
 
 When the preview would give a project the same name as another project in its event, a compound or multicam clip the same name as another of its kind, or a multicam angle the same name as another angle of the same multicam clip, changing rows show Final Cut's duplicate stripes and a Same name as N others note. Search `st:duplicate` lists them.
