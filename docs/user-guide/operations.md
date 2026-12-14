@@ -6,6 +6,9 @@ icon: octicons/list-unordered-24
 
 The left sidebar holds your operation stack — the ordered list of rename cards that build the New Name preview. Cards run top to bottom. Each card sees the name the card above produced.
 
+!!! warning "Back up first"
+    Before you import a renamed copy into Final Cut Pro, back up your library, for example by duplicating it in Finder while Final Cut Pro is closed. **ReEntry Pro** never changes the file you open or your library, but choosing Replace in Final Cut Pro overwrites items in your library. `Send to Final Cut Pro as New Copy` leaves the original untouched. **ReEntry Pro** is provided as is, as the [Licence](/licence) explains, so please keep a backup of work you cannot afford to lose.
+
 ## Anatomy of the sidebar
 
 | Control | Role |

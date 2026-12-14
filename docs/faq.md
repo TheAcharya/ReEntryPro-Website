@@ -290,7 +290,7 @@ See also [Search](/user-guide/search) and the examples under each [operation](/u
 | What it does | Commits the New Name preview (and any Marker Type changes) in the open document | Writes a new `.fcpxml` or `.fcpxmld` | Writes a renamed copy and opens it in Final Cut Pro |
 | Writes a file | No | Yes | Yes, into the app's cache |
 | Documents | Every open document | One open document at a time | Every document that has renamed items |
-| Undo | `Edit` → `Undo Rename`, up to 100 steps | Not needed: the opened file is never changed | Not needed: the original stays in Final Cut Pro |
+| Undo | `Edit` → `Undo Rename`, up to 100 steps | Not needed: the opened file is never changed | Not needed for the opened file. Choosing Replace in Final Cut Pro changes your library, so back it up first |
 
 Save and Send include the New Name preview, so you do not need to press `Apply` first.
 

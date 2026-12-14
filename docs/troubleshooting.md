@@ -482,7 +482,7 @@ See also [Main Window › Cache](/user-guide/main-window/#cache).
 **ReEntry Pro** never changes your Final Cut Pro library. New names reach Final Cut Pro only when you import the renamed copy.
 
 1. Save the XML and import that saved file in Final Cut Pro (`File` → `Import` → `XML…`), or use Send to Final Cut Pro. Save and Send include the New Name preview.
-2. Look at the renamed copy, not the original: Final Cut Pro imports it beside the original project or clip.
+2. If you chose Keep Both, or used Send to Final Cut Pro as New Copy, look at the renamed copy, not the original: Final Cut Pro imports it beside the original project or event.
 3. Check you imported the new file (its suggested name ends in -ReEntry Pro), not the original export.
 4. If Save or Send asked Apply the Preview Too? and you chose Save Applied Only or Send Applied Only, the later preview was not included.
 

@@ -66,6 +66,9 @@ A search that a marker must match for this card to change it, written like the l
 !!! info "Info"
     Marker Type has no Applies to: it only ever changes marker names. Use From to choose by type and Only when for anything else, such as one clip or one project.
 
+!!! warning "Back up first"
+    Before you import a renamed copy into Final Cut Pro, back up your library, for example by duplicating it in Finder while Final Cut Pro is closed. **ReEntry Pro** never changes the file you open or your library, but choosing Replace in Final Cut Pro overwrites items in your library. `Send to Final Cut Pro as New Copy` leaves the original untouched. **ReEntry Pro** is provided as is, as the [Licence](/licence) explains, so please keep a backup of work you cannot afford to lose.
+
 <hr>
 
 ## Examples

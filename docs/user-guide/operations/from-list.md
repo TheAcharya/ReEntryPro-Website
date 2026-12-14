@@ -85,6 +85,9 @@ A search that a row must match for this card to change it, written like the list
 !!! info "Info"
     With In Order, only the rows this card changes take a line: selected, visible, inside Applies to, and matching Only when. A row left out does not use up a line.
 
+!!! warning "Back up first"
+    Before you import a renamed copy into Final Cut Pro, back up your library, for example by duplicating it in Finder while Final Cut Pro is closed. **ReEntry Pro** never changes the file you open or your library, but choosing Replace in Final Cut Pro overwrites items in your library. `Send to Final Cut Pro as New Copy` leaves the original untouched. **ReEntry Pro** is provided as is, as the [Licence](/licence) explains, so please keep a backup of work you cannot afford to lose.
+
 <hr>
 
 ## Examples

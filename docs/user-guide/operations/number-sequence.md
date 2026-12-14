@@ -88,6 +88,9 @@ A search that a row must match for this card to change it, written like the list
 !!! info "Info"
     Only the rows this card changes are counted: selected, visible, inside Applies to, and matching Only when. A row left out takes no number, and neither does a row that cannot be renamed, such as a locked caption. Each Number Sequence card keeps its own count.
 
+!!! warning "Back up first"
+    Before you import a renamed copy into Final Cut Pro, back up your library, for example by duplicating it in Finder while Final Cut Pro is closed. **ReEntry Pro** never changes the file you open or your library, but choosing Replace in Final Cut Pro overwrites items in your library. `Send to Final Cut Pro as New Copy` leaves the original untouched. **ReEntry Pro** is provided as is, as the [Licence](/licence) explains, so please keep a backup of work you cannot afford to lose.
+
 <hr>
 
 ## Examples
