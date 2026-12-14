@@ -89,14 +89,14 @@ The two look alike but work at different levels. Search decides which rows the w
 
 ```mermaid
 flowchart TD
-    Row["A row in the list"] --> Reach{"Selected, and shown by<br/>the kind filter and Search?"}
-    Reach -- "No" --> Untouched["No card changes it"]
-    Reach -- "Yes" --> Kind{"Is its kind in this<br/>card's Applies to?"}
-    Kind -- "No" --> Pass["Passes through this card unchanged"]
-    Kind -- "Yes" --> When{"Does Only when find it?<br/>Empty finds every row"}
+    Row["A row in the list"] --> Reach{"Selected<br/>and shown?"}
+    Reach -- "No" --> Untouched["No card<br/>changes it"]
+    Reach -- "Yes" --> Kind{"Kind in<br/>Applies to?"}
+    Kind -- "No" --> Pass["Passes through<br/>unchanged"]
+    Kind -- "Yes" --> When{"Found by<br/>Only when?"}
     When -- "No" --> Pass
-    When -- "Yes" --> Change["This card changes it"]
-    Pass --> Next["On to the next card"]
+    When -- "Yes" --> Change["This card<br/>changes it"]
+    Pass --> Next["Next card"]
     Change --> Next
 ```
 

@@ -178,11 +178,11 @@ Brackets in a list are ordinary characters, never tags.
 
 ```mermaid
 flowchart LR
-    Export["Export Current Names…<br/>ID · Current Name · New Name"] --> Sheet["Edit New Name only<br/>in Numbers or Excel"]
-    Sheet --> Import["Import… on a From List card"]
-    Import --> Match{"Do the ID and Current Name<br/>still match the row?"}
-    Match -- "Yes" --> Renamed["The row gets the New Name"]
-    Match -- "No" --> Left["The line is left unchanged"]
+    Export["Export<br/>Current Names"] --> Sheet["Edit New Name<br/>in a spreadsheet"]
+    Sheet --> Import["Import on a<br/>From List card"]
+    Import --> Match{"ID and<br/>Current Name<br/>still match?"}
+    Match -- "Yes" --> Renamed["Row gets<br/>the New Name"]
+    Match -- "No" --> Left["Line left<br/>unchanged"]
 ```
 
 1. Choose `File` → `Export Current Names…` and open the CSV in Numbers or Excel.
