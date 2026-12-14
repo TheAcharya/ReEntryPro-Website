@@ -86,11 +86,14 @@ The toolbar filter (and the Filter menu) shows All Items or one kind at a time. 
 | Marker Notes | ++cmd+2++ | The notes of markers | `kd:note` |
 | Projects | ++cmd+3++ | Projects | `kd:project` |
 | Clips | ++cmd+4++ | Clips in the browser and on timelines, of every [media type](#clips-and-media-types) | `kd:clip` |
-| Compound Clips | ++cmd+5++ | Compound clips in the browser, and their uses on timelines | `kd:compound` |
-| Multicam | ++cmd+6++ | Multicam clips and their [angles](#multicam-angles) | `kd:multicam` |
+| Compound Clips | ++cmd+5++ | Compound clips: one row each, covering every use in the browser and on timelines | `kd:compound` |
+| Multicam | ++cmd+6++ | Multicam clips, one row each for every use, and their [angles](#multicam-angles) | `kd:multicam` |
 | Synchronized Clips | ++cmd+7++ | Synchronised clips | `kd:sync` |
 | Captions | ++cmd+8++ | The on-screen text of [captions](#captions) | `kd:caption` |
 | Metadata | ++cmd+9++ | The Info fields of clips and media files ([Metadata](#metadata)) | `kd:metadata` |
+
+!!! info "Info"
+    In Final Cut Pro, a compound or multicam clip has one name wherever it is used: renaming it in the browser or on a timeline renames every use. **ReEntry Pro** does the same, so each is one row, and renaming it renames every use. A clip or synchronised clip on a timeline can have a name of its own, so each of its uses is a row of its own.
 
 Within a kind, Search narrows further: `kd:audio` or `kd:still` within Clips, `kd:angle` within Multicam, `kd:reel` within Metadata. See also [Search › Kind](/user-guide/search/#kind).
 

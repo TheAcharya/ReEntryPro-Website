@@ -75,6 +75,7 @@ No. The file or library you open is never overwritten. Save and Send always writ
 Marker Names, Marker Notes, Projects, Clips, Compound Clips, Multicam, Synchronized Clips, Captions, and Metadata (Notes, Reel, Scene, Take, Camera Angle, Camera Name). Use the [kind filter](/user-guide/main-window/#kind-filter) (++cmd+0++ through ++cmd+9++) to show one kind at a time.
 
 - Clips of every media type: video with audio, video only, audio only, still images, and layered graphics such as Photoshop files. See also [Main Window › Clips and media types](/user-guide/main-window/#clips-and-media-types).
+- Compound and multicam clips once each: renaming one renames every use of it, in the browser and on every timeline, as in Final Cut Pro.
 - The angles of multicam clips, listed under Multicam. See also [Main Window › Multicam angles](/user-guide/main-window/#multicam-angles).
 - The Info fields of the clips inside multicam angles, under Metadata.
 
