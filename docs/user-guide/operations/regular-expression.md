@@ -482,7 +482,7 @@ $1 $2
 A date or time in a name is just digits and separators to a pattern, so these rearrange, tidy, or remove dates that are already there.
 
 !!! info "Info"
-    A pattern only moves and rewrites the characters already in the name: it cannot check that a date is real or turn `12` into `December`. To add a date, use the `Current Date` or `Import Date` [Metadata Tags](/user-guide/metadata-tags#date-and-time) in a Prefix, Suffix, or Rename To card.
+    A pattern only moves and rewrites the characters already in the name: it cannot check that a date is real or turn `12` into `December`. To add a date, use the `Current Date` or `Import Date` [Metadata Tags](/user-guide/metadata-tags#date-and-time) in a Suffix, Prefix, or Rename To card.
 
 #### Add hyphens to a date
 

@@ -39,8 +39,8 @@ The advanced batch renaming application crafted for [Final Cut Pro](https://www.
 - Find & Replace
 - Regular Expression
 - Trim
-- Prefix
 - Suffix
+- Prefix
 - Rename To
 - Change Case
 - Number Sequence

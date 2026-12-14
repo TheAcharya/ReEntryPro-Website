@@ -181,13 +181,13 @@ See also [Main Window › Hidden markers](/user-guide/main-window/#hidden-marker
 
 The left sidebar holds ordered rename cards that run top to bottom. Each card sees the name the card above produced. You can turn cards off, narrow them with Applies to and Only when, and Save / Load named stacks. A stack holds between 1 and 50 cards.
 
-Modes include Find & Replace, Regular Expression, Trim, Prefix, Suffix, Rename To, Change Case, Number Sequence, Marker Type, and From List.
+Modes include Find & Replace, Regular Expression, Trim, Suffix, Prefix, Rename To, Change Case, Number Sequence, Marker Type, and From List.
 
 See also [Operations](/user-guide/operations).
 
 ## What are Metadata Tags?
 
-Metadata Tags let you mix Final Cut Pro metadata with ordinary text in Prefix, Suffix, Find & Replace's replacement, Number Sequence's base name, and Rename To. There are over 30, in groups: names and places (such as `Clip Name`, `Project`, and `Timecode`), Info fields (such as `Scene` and `Reel`), markers, roles, and captions, dates and times (such as `Current Date` and `Import Date`), and media (such as `Resolution` and `Frame Rate`).
+Metadata Tags let you mix Final Cut Pro metadata with ordinary text in Suffix, Prefix, Find & Replace's replacement, Number Sequence's base name, and Rename To. There are over 30, in groups: names and places (such as `Clip Name`, `Project`, and `Timecode`), Info fields (such as `Scene` and `Reel`), markers, roles, and captions, dates and times (such as `Current Date` and `Import Date`), and media (such as `Resolution` and `Frame Rate`).
 
 If a tag has no value for a row, that card leaves the name unchanged rather than writing half a name. The current date and time are read once for the whole preview, so every row gets the same value and Apply writes exactly what the preview showed.
 

@@ -14,8 +14,8 @@ Metadata Tags put a row's own information into a new name, such as its clip, pro
 | Card | Field |
 |------|-------|
 | [Find & Replace](/user-guide/operations/find-replace) | Replace |
-| [Prefix](/user-guide/operations/prefix) | Prefix |
 | [Suffix](/user-guide/operations/suffix) | Suffix |
+| [Prefix](/user-guide/operations/prefix) | Prefix |
 | [Rename To](/user-guide/operations/rename-to) | New name |
 | [Number Sequence](/user-guide/operations/number-sequence) | Base name, when `Use original names` is off |
 
@@ -315,4 +315,4 @@ A row without a project keeps its name but still takes a number. Set Only when t
 
 The marker without a scene is not tried, so it shows no No Scene note. Search `sc:*` would hide that row from every card instead.
 
-See also [Operations](/user-guide/operations), [Rename To](/user-guide/operations/rename-to), [Prefix](/user-guide/operations/prefix), and [Suffix](/user-guide/operations/suffix).
+See also [Operations](/user-guide/operations), [Rename To](/user-guide/operations/rename-to), [Suffix](/user-guide/operations/suffix), and [Prefix](/user-guide/operations/prefix).

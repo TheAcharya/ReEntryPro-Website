@@ -44,7 +44,7 @@ A new card is outlined briefly so you can see where it landed. Clicking a shelf 
 | [Marker Type](/user-guide/operations/marker-type) | Change a marker's type without changing its name |
 | [From List](/user-guide/operations/from-list) | Rename from a pasted or imported list, or from [Export Current Names](/user-guide/main-window/#export-current-names) |
 
-Shared [Metadata Tags](/user-guide/metadata-tags) power Prefix, Suffix, Find & Replace's replacement, Number Sequence's base name, and Rename To.
+Shared [Metadata Tags](/user-guide/metadata-tags) power Suffix, Prefix, Find & Replace's replacement, Number Sequence's base name, and Rename To.
 
 ## On and off
 
