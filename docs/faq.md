@@ -66,6 +66,19 @@ Timeline and library exports from current and recent versions of Final Cut Pro o
 !!! info "Info"
     Without Final Cut Pro, Send stays unavailable. The rest of the app continues to work.
 
+## I have two editions of Final Cut Pro. Which one does Send use?
+
+If you have both Final Cut Pro and Final Cut Pro Creator Studio installed, **ReEntry Pro** sends to the one you are working in, so there is nothing to set.
+
+| When you click `Send to Final Cut Pro` | Send opens |
+|------|------|
+| One edition is open | That edition |
+| Both are open | The one you used last |
+| Neither is open | Your Mac's default app for Final Cut Pro XML files |
+| Neither is open, and the default app is not Final Cut Pro | Final Cut Pro, then Final Cut Pro Creator Studio, then the trial |
+
+To choose which edition opens when neither is running, select any `.fcpxml` file in Finder, choose `File` → `Get Info`, pick the edition under `Open with`, and click `Change All`.
+
 ## Does ReEntry Pro modify the file I opened?
 
 No. The file or library you open is never overwritten. Save and Send always write a new copy. Suggested Save names add `-ReEntry Pro` to the original stem.
