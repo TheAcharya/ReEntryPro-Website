@@ -15,6 +15,12 @@ Change a marker's type in Final Cut Pro (Standard, To Do, Completed, or Chapter)
 
 ## Parameters
 
+| Parameter | What it does | Starts as |
+|-----------|--------------|-----------|
+| [From](#from) | Which markers change, by type: `Any Type`, `Standard`, `To Do`, `Completed`, or `Chapter` | `Any Type` |
+| [To](#to) | The type they become: `Standard`, `To Do`, `Completed`, or `Chapter` | `Completed` |
+| [Only when](#only-when) | A search a marker must match for the card to change it | Empty: every marker |
+
 ### From
 
 Which markers the card changes, by their type.

@@ -15,6 +15,12 @@ Build the whole new name from typed text and [Metadata Tags](/user-guide/metadat
 
 ## Parameters
 
+| Parameter | What it does | Starts as |
+|-----------|--------------|-----------|
+| [New name](#new-name) | The complete new name, from text, tags, or both | The `Name` tag: no change |
+| [Applies to](#applies-to) | Which kinds of row the card changes | `All Items` |
+| [Only when](#only-when) | A search a row must match for the card to change it | Empty: every row |
+
 ### New name
 
 The complete new name. Type text, insert [Metadata Tags](/user-guide/metadata-tags) with the + button, or both.

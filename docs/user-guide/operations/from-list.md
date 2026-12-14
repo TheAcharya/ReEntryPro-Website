@@ -15,6 +15,16 @@ Rename rows from a list of names you type, paste, or import: one new name per li
 
 ## Parameters
 
+| Parameter | What it does | Starts as |
+|-----------|--------------|-----------|
+| [List](#list) | How the names are read: `Automatic`, `In Order`, `Pairs (Old → New)`, or `Exported Current Names` | `Automatic` |
+| [Names](#names) | The list itself: typed, pasted, or imported from a file | Empty |
+| [Order](#order) | In Order only: `File Order` or `Timeline Order` | `File Order` |
+| [Restart for each project](#restart-for-each-project) | In Order only: starts again from the first line in each project | Off |
+| [Case sensitive](#case-sensitive) | Pairs only: whether old names must match letter case | Off |
+| [Applies to](#applies-to) | Which kinds of row the card changes | `All Items` |
+| [Only when](#only-when) | A search a row must match for the card to change it | Empty: every row |
+
 ### List
 
 How the names are read.

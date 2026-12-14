@@ -15,6 +15,12 @@ Add text to the start of the name. The text can mix what you type with [Metadata
 
 ## Parameters
 
+| Parameter | What it does | Starts as |
+|-----------|--------------|-----------|
+| [Prefix](#prefix_1) | Text, tags, or both, added in front of the name | Empty: adds nothing |
+| [Applies to](#applies-to) | Which kinds of row the card changes | `All Items` |
+| [Only when](#only-when) | A search a row must match for the card to change it | Empty: every row |
+
 ### Prefix
 
 The text to add in front of the name. Type text, insert [Metadata Tags](/user-guide/metadata-tags) with the + button, or both. Empty adds nothing.

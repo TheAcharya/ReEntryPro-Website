@@ -15,6 +15,12 @@ Add text to the end of the name. The text can mix what you type with [Metadata T
 
 ## Parameters
 
+| Parameter | What it does | Starts as |
+|-----------|--------------|-----------|
+| [Suffix](#suffix_1) | Text, tags, or both, added after the name | Empty: adds nothing |
+| [Applies to](#applies-to) | Which kinds of row the card changes | `All Items` |
+| [Only when](#only-when) | A search a row must match for the card to change it | Empty: every row |
+
 ### Suffix
 
 The text to add after the name. Type text, insert [Metadata Tags](/user-guide/metadata-tags) with the + button, or both. Empty adds nothing.
