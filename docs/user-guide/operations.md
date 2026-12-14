@@ -4,6 +4,11 @@ icon: octicons/list-unordered-24
 ---
 # Operations
 
+![](/assets/rp-main-07.png)
+/// caption
+Operation Stack
+///
+
 The left sidebar holds your operation stack — the ordered list of rename cards that build the New Name preview. Cards run top to bottom. Each card sees the name the card above produced.
 
 !!! warning "Back up first"
@@ -143,7 +148,7 @@ Press the `i` button beside Only when for the same short-code cheat sheet as Sea
 ??? video "Stack editing"
 
     <video class="docs-videojs" controls playsinline preload="auto" width="1920">
-      <source src="/assets/rp-main-07.mp4" type="video/mp4">
+      <source src="/assets/rp-main-08.mp4" type="video/mp4">
     Your browser does not support the video tag.
     </video>
 
