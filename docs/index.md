@@ -124,6 +124,12 @@ The advanced batch renaming application crafted for [Final Cut Pro](https://www.
     Your browser does not support the video tag.
     </video>
 
+??? video "Using From List"
+
+    <video class="docs-videojs" controls playsinline preload="auto" width="1920">
+      <source src="/assets/rp-in-action-using-from-list.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+    </video>
 
 ## Screenshot
 
