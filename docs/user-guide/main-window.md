@@ -122,6 +122,15 @@ Footer controls:
 
 ### Apply, Save, and Send
 
+```mermaid
+flowchart LR
+    Opened["The file you opened<br/>never changes"] -.->|"Open"| Preview["New Name preview"]
+    Preview -->|"Apply"| Applied["Names applied in the open document<br/>nothing written yet, Undo available"]
+    Applied -->|"Save"| File["A new .fcpxmld or .fcpxml<br/>where you choose"]
+    Applied -->|"Send to Final Cut Pro"| Send["A renamed copy opens in Final Cut Pro<br/>same event and project names"]
+    Applied -->|"Send as New Copy"| Copy["A new event beside the original<br/>Demo (1214-143005-ReEntry Pro)"]
+```
+
 Apply commits the New Name preview (and any Marker Type changes) into the open document. Nothing is written to disk yet. You can Undo / Redo those batches from the Edit menu.
 
 Save writes a new `.fcpxml` or `.fcpxmld`. The save panel offers a Format menu: Final Cut Pro Bundle (`.fcpxmld`) <span class="md-badge">Default</span> or Final Cut Pro XML (`.fcpxml`). Final Cut XML older than 1.10 cannot be saved as a bundle, so it starts on Final Cut Pro XML. If a newer preview is waiting after an earlier Apply, Save asks whether to apply that preview too.

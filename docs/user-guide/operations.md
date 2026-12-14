@@ -87,6 +87,19 @@ Only when only narrows, like Applies to. Rows it does not find pass through that
 
 The two look alike but work at different levels. Search decides which rows the whole stack can touch. Only when decides which of those rows one card touches.
 
+```mermaid
+flowchart TD
+    Row["A row in the list"] --> Reach{"Selected, and shown by<br/>the kind filter and Search?"}
+    Reach -- "No" --> Untouched["No card changes it"]
+    Reach -- "Yes" --> Kind{"Is its kind in this<br/>card's Applies to?"}
+    Kind -- "No" --> Pass["Passes through this card unchanged"]
+    Kind -- "Yes" --> When{"Does Only when find it?<br/>Empty finds every row"}
+    When -- "No" --> Pass
+    When -- "Yes" --> Change["This card changes it"]
+    Pass --> Next["On to the next card"]
+    Change --> Next
+```
+
 | | Search field: `mk:chapter` | Only when: `mk:chapter` |
 |--|--|--|
 | What you see | The list shows only Chapter markers; everything else is hidden | The list still shows every row; nothing is hidden |

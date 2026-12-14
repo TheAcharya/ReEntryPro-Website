@@ -176,6 +176,15 @@ Brackets in a list are ordinary characters, never tags.
 
 #### Round trip through a spreadsheet
 
+```mermaid
+flowchart LR
+    Export["Export Current Names…<br/>ID · Current Name · New Name"] --> Sheet["Edit New Name only<br/>in Numbers or Excel"]
+    Sheet --> Import["Import… on a From List card"]
+    Import --> Match{"Do the ID and Current Name<br/>still match the row?"}
+    Match -- "Yes" --> Renamed["The row gets the New Name"]
+    Match -- "No" --> Left["The line is left unchanged"]
+```
+
 1. Choose `File` → `Export Current Names…` and open the CSV in Numbers or Excel.
 2. Edit only the New Name column.
 3. On a From List card, choose `Import…` and pick the file (List `Automatic` or Exported Current Names).
