@@ -15,15 +15,15 @@ Rename rows from a list of names you type, paste, or import: one new name per li
 
 ## Parameters
 
-| Parameter | What it does | Starts as |
-|-----------|--------------|-----------|
-| [List](#list) | How the names are read: `Automatic`, `In Order`, `Pairs (Old → New)`, or `Exported Current Names` | `Automatic` |
-| [Names](#names) | The list itself: typed, pasted, or imported from a file | Empty |
-| [Order](#order) | In Order only: `File Order` or `Timeline Order` | `File Order` |
-| [Restart for each project](#restart-for-each-project) | In Order only: starts again from the first line in each project | Off |
-| [Case sensitive](#case-sensitive) | Pairs only: whether old names must match letter case | Off |
-| [Applies to](#applies-to) | Which kinds of row the card changes | `All Items` |
-| [Only when](#only-when) | A search a row must match for the card to change it | Empty: every row |
+| Parameter | What it does |
+|-----------|--------------|
+| [List](#list) | How the names are read: `Automatic` <span class="md-badge">Default</span>, `In Order`, `Pairs (Old → New)`, or `Exported Current Names` |
+| [Names](#names) | The list itself: typed, pasted, or imported from a file |
+| [Order](#order) | In Order only: `File Order` <span class="md-badge">Default</span> or `Timeline Order` |
+| [Restart for each project](#restart-for-each-project) | In Order only: starts again from the first line in each project. Off <span class="md-badge">Default</span> |
+| [Case sensitive](#case-sensitive) | Pairs only: whether old names must match letter case. Off <span class="md-badge">Default</span> |
+| [Applies to](#applies-to) | Which kinds of row the card changes. `All Items` <span class="md-badge">Default</span> |
+| [Only when](#only-when) | A search a row must match for the card to change it; empty means every row |
 
 ### List
 

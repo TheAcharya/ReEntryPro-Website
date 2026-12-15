@@ -15,12 +15,12 @@ Change the letter case of the whole name: all capitals, all lower case, capitals
 
 ## Parameters
 
-| Parameter | What it does | Starts as |
-|-----------|--------------|-----------|
-| [Case type](#case-type) | How the letters change: `UPPERCASE`, `lowercase`, `Title Case`, `camelCase`, or `snake_case` | `lowercase` |
-| [Keep capitals](#keep-capitals) | Title Case only: keeps capitals already in a word | Off |
-| [Applies to](#applies-to) | Which kinds of row the card changes | `All Items` |
-| [Only when](#only-when) | A search a row must match for the card to change it | Empty: every row |
+| Parameter | What it does |
+|-----------|--------------|
+| [Case type](#case-type) | How the letters change: `UPPERCASE`, `lowercase` <span class="md-badge">Default</span>, `Title Case`, `camelCase`, or `snake_case` |
+| [Keep capitals](#keep-capitals) | Title Case only: keeps capitals already in a word. Off <span class="md-badge">Default</span> |
+| [Applies to](#applies-to) | Which kinds of row the card changes. `All Items` <span class="md-badge">Default</span> |
+| [Only when](#only-when) | A search a row must match for the card to change it; empty means every row |
 
 ### Case type
 

@@ -15,13 +15,13 @@ Find part of the name with a pattern and rewrite it. Use this when the text you 
 
 ## Parameters
 
-| Parameter | What it does | Starts as |
-|-----------|--------------|-----------|
-| [Pattern](#pattern) | The regular expression to find; every match is replaced | Empty: does nothing |
-| [Replace with](#replace-with) | What goes in place of each match; empty deletes it | Empty |
-| [Case sensitive](#case-sensitive) | Whether letter case must match | Off |
-| [Applies to](#applies-to) | Which kinds of row the card changes | `All Items` |
-| [Only when](#only-when) | A search a row must match for the card to change it | Empty: every row |
+| Parameter | What it does |
+|-----------|--------------|
+| [Pattern](#pattern) | The regular expression to find. Every match is replaced; an empty pattern does nothing |
+| [Replace with](#replace-with) | What goes in place of each match; empty deletes it |
+| [Case sensitive](#case-sensitive) | Whether letter case must match. Off <span class="md-badge">Default</span> |
+| [Applies to](#applies-to) | Which kinds of row the card changes. `All Items` <span class="md-badge">Default</span> |
+| [Only when](#only-when) | A search a row must match for the card to change it; empty means every row |
 
 ### Pattern
 

@@ -15,19 +15,19 @@ Add a running number before or after the name, such as `Wide 01`, `OTS 02`, `CU 
 
 ## Parameters
 
-| Parameter | What it does | Starts as |
-|-----------|--------------|-----------|
-| [Use original names](#use-original-names) | Numbers each row's own name; off numbers the Base name instead | On for a new card; off when you switch a card to Number Sequence |
-| [Base name](#base-name) | Shown when Use original names is off: the name to number, from text, tags, or both | Empty |
-| [Starting number](#starting-number) | The first number, `0` to `999,999` | `1` |
-| [Step](#step) | How much each number goes up by, `1` to `1,000` | `1` |
-| [Number of digits](#number-of-digits) | The least number of digits, padded with zeros, `1` to `12` | `2` |
-| [Separator](#separator) | What goes between the name and the number: `Space`, `Hyphen (-)`, `Underscore (_)`, `Period (.)`, or `None` | `Space` |
-| [Location](#location) | Where the number goes: `Before name` or `After name` | `After name` |
-| [Order](#order) | The order rows are counted in: `File Order` or `Timeline Order` | `File Order` |
-| [Restart for each project](#restart-for-each-project) | Starts counting again in each project | Off |
-| [Applies to](#applies-to) | Which kinds of row the card changes | `All Items` |
-| [Only when](#only-when) | A search a row must match for the card to change it | Empty: every row |
+| Parameter | What it does |
+|-----------|--------------|
+| [Use original names](#use-original-names) | Numbers each row's own name; off numbers the Base name instead. On <span class="md-badge">Default</span> for a new card, off when you switch a card to Number Sequence |
+| [Base name](#base-name) | Shown when Use original names is off: the name to number, from text, tags, or both |
+| [Starting number](#starting-number) | The first number, from `0` to `999,999`. `1` <span class="md-badge">Default</span> |
+| [Step](#step) | How much each number goes up by, from `1` to `1,000`. `1` <span class="md-badge">Default</span> |
+| [Number of digits](#number-of-digits) | The least number of digits, padded with zeros, from `1` to `12`. `2` <span class="md-badge">Default</span> |
+| [Separator](#separator) | What goes between the name and the number: `Space` <span class="md-badge">Default</span>, `Hyphen (-)`, `Underscore (_)`, `Period (.)`, or `None` |
+| [Location](#location) | Where the number goes: `Before name` or `After name` <span class="md-badge">Default</span> |
+| [Order](#order) | The order rows are counted in: `File Order` <span class="md-badge">Default</span> or `Timeline Order` |
+| [Restart for each project](#restart-for-each-project) | Starts counting again in each project. Off <span class="md-badge">Default</span> |
+| [Applies to](#applies-to) | Which kinds of row the card changes. `All Items` <span class="md-badge">Default</span> |
+| [Only when](#only-when) | A search a row must match for the card to change it; empty means every row |
 
 ### Use original names
 

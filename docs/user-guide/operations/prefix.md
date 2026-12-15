@@ -15,11 +15,11 @@ Add text to the start of the name. The text can mix what you type with [Metadata
 
 ## Parameters
 
-| Parameter | What it does | Starts as |
-|-----------|--------------|-----------|
-| [Prefix](#prefix_1) | Text, tags, or both, added in front of the name | Empty: adds nothing |
-| [Applies to](#applies-to) | Which kinds of row the card changes | `All Items` |
-| [Only when](#only-when) | A search a row must match for the card to change it | Empty: every row |
+| Parameter | What it does |
+|-----------|--------------|
+| [Prefix](#prefix_1) | Text, tags, or both, added in front of the name; empty adds nothing |
+| [Applies to](#applies-to) | Which kinds of row the card changes. `All Items` <span class="md-badge">Default</span> |
+| [Only when](#only-when) | A search a row must match for the card to change it; empty means every row |
 
 ### Prefix
 

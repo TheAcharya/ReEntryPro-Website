@@ -15,11 +15,11 @@ Build the whole new name from typed text and [Metadata Tags](/user-guide/metadat
 
 ## Parameters
 
-| Parameter | What it does | Starts as |
-|-----------|--------------|-----------|
-| [New name](#new-name) | The complete new name, from text, tags, or both | The `Name` tag: no change |
-| [Applies to](#applies-to) | Which kinds of row the card changes | `All Items` |
-| [Only when](#only-when) | A search a row must match for the card to change it | Empty: every row |
+| Parameter | What it does |
+|-----------|--------------|
+| [New name](#new-name) | The complete new name, from text, tags, or both. Starts as the `Name` tag <span class="md-badge">Default</span>, which changes nothing |
+| [Applies to](#applies-to) | Which kinds of row the card changes. `All Items` <span class="md-badge">Default</span> |
+| [Only when](#only-when) | A search a row must match for the card to change it; empty means every row |
 
 ### New name
 

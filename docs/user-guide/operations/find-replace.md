@@ -15,15 +15,15 @@ Find a piece of text in the name and replace it with something else. The text yo
 
 ## Parameters
 
-| Parameter | What it does | Starts as |
-|-----------|--------------|-----------|
-| [Find](#find) | The text to look for, exactly as typed | Empty |
-| [Replace](#replace) | What goes in its place: text, tags, or nothing to delete it | Empty |
-| [Occurrence](#occurrence) | Which matches are replaced: `First`, `Last`, or `All` | `All` |
-| [Case sensitive](#case-sensitive) | Whether letter case must match | Off |
-| [Match case](#match-case) | Gives each replacement the letter case of the text it replaces | Off |
-| [Applies to](#applies-to) | Which kinds of row the card changes | `All Items` |
-| [Only when](#only-when) | A search a row must match for the card to change it | Empty: every row |
+| Parameter | What it does |
+|-----------|--------------|
+| [Find](#find) | The text to look for, exactly as typed |
+| [Replace](#replace) | What goes in its place: text, tags, or nothing to delete it |
+| [Occurrence](#occurrence) | Which matches are replaced: `First`, `Last`, or `All` <span class="md-badge">Default</span> |
+| [Case sensitive](#case-sensitive) | Whether letter case must match. Off <span class="md-badge">Default</span> |
+| [Match case](#match-case) | Gives each replacement the letter case of the text it replaces. Off <span class="md-badge">Default</span> |
+| [Applies to](#applies-to) | Which kinds of row the card changes. `All Items` <span class="md-badge">Default</span> |
+| [Only when](#only-when) | A search a row must match for the card to change it; empty means every row |
 
 ### Find
 

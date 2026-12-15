@@ -15,11 +15,11 @@ Remove part of the name: everything from a piece of text onwards, spaces, a rang
 
 ## Parameters
 
-| Parameter | What it does | Starts as |
-|-----------|--------------|-----------|
-| [Trim type](#trim-type) | What is removed: `Crop`, `Spaces`, `Character Range`, `First & Last Character`, or `Custom Characters`, each with its own fields | `Crop` |
-| [Applies to](#applies-to) | Which kinds of row the card changes | `All Items` |
-| [Only when](#only-when) | A search a row must match for the card to change it | Empty: every row |
+| Parameter | What it does |
+|-----------|--------------|
+| [Trim type](#trim-type) | What is removed: `Crop` <span class="md-badge">Default</span>, `Spaces`, `Character Range`, `First & Last Character`, or `Custom Characters`, each with its own fields |
+| [Applies to](#applies-to) | Which kinds of row the card changes. `All Items` <span class="md-badge">Default</span> |
+| [Only when](#only-when) | A search a row must match for the card to change it; empty means every row |
 
 ### Trim type
 
