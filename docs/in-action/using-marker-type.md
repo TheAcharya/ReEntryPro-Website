@@ -12,7 +12,16 @@ social:
 /// caption
 ///
 
-## Basic Setup
+## Final Cut Pro to ReEntry Pro
+
+<video class="docs-videojs" controls playsinline preload="auto" width="1920">
+  <source src="/assets/rp-in-action-using-marker-type.mp4" type="video/mp4">
+Your browser does not support the video tag.
+</video>
+
+<br>
+
+The video shows the whole trip: out of Final Cut Pro, renamed, and back again. To bring your own names in:
 
 1. Open **ReEntry Pro**.
 2. Bring in a timeline or a library, in any of these ways:
@@ -24,15 +33,6 @@ social:
 !!! info "Info"
     The file or library you open is never changed. Apply changes the names inside **ReEntry Pro**, and Save or Send always write a new copy.
 
-## Demo
-
-<video class="docs-videojs" controls playsinline preload="auto" width="1920">
-  <source src="/assets/rp-in-action-using-marker-type.mp4" type="video/mp4">
-Your browser does not support the video tag.
-</video>
-
-<br>
-
 ## Step by Step
 
 ### Complete every To Do
@@ -41,7 +41,7 @@ Your browser does not support the video tag.
 2. Choose [`Marker Type`](/user-guide/operations/marker-type/) from the card's menu.
 3. Set From to `To Do` and To to `Completed`.
 4. Check the New Name column: each change shows as a green `To Do → Completed` line under the name.
-5. Save or send, as described in [Save or Send](#save-or-send).
+5. Save or send, as described in [ReEntry Pro to Final Cut Pro](#reentry-pro-to-final-cut-pro).
 
 | Type | Current Name | New type |
 |------|--------------|----------|
@@ -92,7 +92,7 @@ Your browser does not support the video tag.
 
 The second card sees the type the first card left.
 
-## Save or Send
+## ReEntry Pro to Final Cut Pro
 
 When the New Name column looks right, choose how to keep the names:
 
@@ -100,7 +100,7 @@ When the New Name column looks right, choose how to keep the names:
 |--------|----------|--------------|
 | Apply | ++cmd+s++ | Changes the names inside **ReEntry Pro**. Nothing is written yet, and `Edit` → `Undo Rename` takes it back |
 | Send to Final Cut Pro | ++option+cmd+s++ | Writes a renamed copy and opens it in Final Cut Pro, which asks which library to import it into |
-| Save | ++shift+cmd+s++ | Writes a new `.fcpxmld` or `.fcpxml` file |
+| Save | ++shift+cmd+s++ | Writes a new `.fcpxmld` or `.fcpxml` file. Bring it into Final Cut Pro with `File` → `Import` → `XML…` |
 
 !!! info "Info"
     Save and Send include the preview, so you can skip Apply. The file you opened is never changed.
