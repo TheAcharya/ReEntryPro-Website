@@ -14,16 +14,38 @@ See also [Overview](/user-guide/overview) and [Main Window](/user-guide/main-win
 
 Final Cut Pro offers two ways to rename in bulk, each for one job:
 
-| | Final Cut Pro | **ReEntry Pro** |
-|--|---------------|-----------------|
-| What it renames | Find and Replace Title Text: the words in title clips. Apply Custom Name: clips selected in the browser | Markers, marker notes, projects, clips (in the browser and on every timeline), compound, multicam, and synchronised clips, captions, and Info fields |
-| How names change | Literal find and replace, or a whole new name built from a naming preset | A stack of operations: find and replace, patterns, trimming, case, numbering, tags, and lists |
-| Preview | None for Find and Replace; one sample name in the Naming Presets window | Every row's new name, side by side with the current one, before anything is applied |
-| Reuse | Naming presets, for clips | Saved operations, for every kind of item |
+| | **ReEntry Pro** | Final Cut Pro |
+|--|-----------------|---------------|
+| What it renames | Markers, marker notes, projects, clips (in the browser and on every timeline), compound, multicam, and synchronised clips, captions, and Info fields | Find and Replace Title Text: the words in title clips. Apply Custom Name: clips selected in the browser |
+| How names change | A stack of operations: find and replace, patterns, trimming, case, numbering, tags, and lists | Literal find and replace, or a whole new name built from a naming preset |
+| Preview | Every row's new name, side by side with the current one, before anything is applied | None for Find and Replace; one sample name in the Naming Presets window |
+| Reuse | Saved operations, for every kind of item | Naming presets, for clips |
 
 **ReEntry Pro** works alongside Final Cut Pro rather than replacing these tools: it reads the XML you export, and the renamed copy goes back into Final Cut Pro.
 
 See also [Find and Replace Problem](/case-study/find-and-replace-problem).
+
+## How is ReEntry Pro different from renaming in CommandPost v3?
+
+CommandPost v3's Workflow Extension includes Batch Rename. You add rename steps in order, then choose Read Browser Selection to see each selected clip's current and proposed name. That read requires CommandPost Helper. Changing a marker is not part of this panel. It is a separate Search Console action.
+
+| | **ReEntry Pro** | CommandPost v3 |
+|--|-----------------|----------------|
+| What it renames | Markers, marker notes, projects, clips (in the browser and on every timeline), compound, multicam, and synchronised clips, captions, and Info fields | Batch Rename: clip names selected in the Browser |
+| Markers | Marker names, notes, and types, in the same stack as every other item | A separate Search Console action, one timeline marker at a time. Marker notes are not part of that action |
+| How names change | A stack of operations: find and replace, patterns, trimming, case, numbering, tags, and lists | Ordered steps: prefix, suffix, find and replace, numbering, and case |
+| Search | [Search](/user-guide/search), Applies to, and Only when choose which rows a step changes, including marker type, scene, reel, and role | Batch Rename uses the Browser selection you already made |
+| Metadata Tags | New names can be built from more than 30 [Metadata Tags](/user-guide/metadata-tags), such as Clip Name, Scene, Timecode, and Frame Rate | Steps use the text you type |
+| Preview | Every row's new name, side by side with the current one, before anything is applied | Read Browser Selection shows the current and proposed names. Requires CommandPost Helper |
+| How it applies | A fresh XML copy. The original file is left untouched | One Browser clip at a time, through CommandPost Helper and Accessibility. If the Browser changes, the batch stops, and clips already renamed stay renamed |
+| What it needs | Final Cut Pro XML on your Mac | CommandPost Helper, with Accessibility access, for Batch Rename and for the marker action |
+| Price | USD $18.99 | USD $79.99 |
+
+Batch Rename and the marker action follow Final Cut Pro's on-screen controls through Accessibility. They work smoothly when the Browser, the selection, and the marker editor are in the state CommandPost expects. When a control is not ready, CommandPost stops rather than guessing, and any clips already renamed stay renamed. **ReEntry Pro** reads the XML on your Mac, so the same stack runs without depending on which panel is open.
+
+**ReEntry Pro** does not replace CommandPost. CommandPost does many other jobs. For batch renaming, **ReEntry Pro** covers more kinds of items, in one stack, and can search those items and build names from their metadata before anything is written back to Final Cut Pro.
+
+See also [Search](/user-guide/search), [Metadata Tags](/user-guide/metadata-tags), and [Operations](/user-guide/operations).
 
 ## Can I open a timeline and a library?
 
