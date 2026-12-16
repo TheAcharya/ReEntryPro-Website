@@ -2,26 +2,27 @@
 title: "Prologue"
 icon: octicons/goal-24
 ---
+
 # Prologue
 
-## You're not shooting the bullet. You're catching it.
+## Proceeding to override.
 
-![](assets/tenet_01.gif)
+![](assets/gravity_01.gif)
 /// caption
-In Tenet, the bullet is caught because the event has already happened. Likewise, a Shot List Database presents the scene as already decided, and Shot Data turns a locked stills timeline in Final Cut Pro into that ordered list.
+In Gravity, Ryan Stone rides a burning capsule back through the atmosphere to Earth. Similarly, ReEntry Pro takes items out of Final Cut Pro, reshapes their names, and brings them safely back in.
 ///
 
-Some directors follow a distinctive workflow: they pre-cut the movie or project in Final Cut Pro as a stills timeline, locking the shooting sequence before a single frame is captured on set. It is a practice close to what we call Sound Lock: the sequence is edited and locked in pre-production, often against a locked track, long before principal photography begins. From that timeline, each still can become a PNG so a Shot List Database visualises the scene even before cameras roll, reviewed, shared, and optionally uploaded into Notion with clarity, without wrestling with the Terminal or the intricacies of raw FCPXML.
+A rename in a timeline is a small thing until there are hundreds of them. Final Cut Pro can change a name, but clips, projects, captions, and other metadata are still edited one by one. My aspiration is to conceive an application that solves this one problem well: lift those names out, reshape them in bulk, and bring them safely back in. The name carries a double meaning: a re-entry is a return from orbit, and it is also an entry made again, a name, a note, or a label written afresh.
 
-What if turning a pre-cut stills timeline into a professional Shot List Database could be executed effortlessly with a mere drag and drop? That question underpins the core objectives below.
+What if renaming an entire library were as simple as one pass and a click? That question underpins the core objectives below.
 
 ## Application Objectives
 
-- Deliver a nearly seamless experience, from a locked stills timeline in FCPXML to PNG stills and a Shot List Database, with a single drag and drop.
-- Facilitate a native, graphical macOS interface, sparing users from having to touch the Terminal.
-- Support optional in-app Notion upload and Notion Queue for extract-first, upload-later workflows.
-- Build upon an open-source Shot Extraction framework, ensuring the logic behind every extract remains transparent.
-- Remain affordable, with no subscription and no recurring cost attached to continued use.
-- Prioritise time efficiency, sparing directors and cinematographers from manually assembling a shot list from a pre-cut sequence by hand.
+- Deliver a nearly seamless experience, from selecting items to sending them back to Final Cut Pro, with a near-single-click.
+- Facilitate a native, graphical macOS interface for advanced batch renaming.
+- Provide ten renaming operations: Find & Replace, Regular Expression, Trim, Suffix, Prefix, Rename To, Change Case, Number Sequence, Marker Type, and From List.
+- Support a broad range of items: marker names, marker notes, projects, clips, compound clips, multicam clips, synchronised clips, and captions, along with limited metadata.
+- Send renamed items straight back to Final Cut Pro, with no manual re-entry.
+- Prioritise time efficiency, sparing users from renaming items one by one.
 
-Enter **Shot Data**!
+Enter **ReEntry Pro**!

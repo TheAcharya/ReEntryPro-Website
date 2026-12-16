@@ -5,17 +5,19 @@ icon: octicons/rocket-24
 
 # Epilogue
 
-## What's happened, happened.
+## I hate space!
 
-![](assets/tenet_02.gif)
+![](assets/gravity_02.gif)
 /// caption
-Neil goes back to the beginning.
+Ryan’s shuttle re-enters Earth’s atmosphere.
 ///
 
-A film begins long before the first take. For some of us, it begins as a stills timeline: storyboard stills created in various applications, assembled and locked in Final Cut Pro as a pre-cut of the scene while the set is still empty and the schedule is still only intention. That sequence is not a rough sketch of post-production; it is the shoot, decided early, held in order, waiting for the day the cameras finally match what was already pictured.
+A name in a timeline is a small thing until there are hundreds of them: markers, clips, captions, notes, each one waiting to be typed again by hand. **ReEntry Pro** can even batch remove spaces, and a great deal more besides, then send every name back into Final Cut Pro intact.
 
-That is my distinctive workflow as a storyteller. I built **Shot Data** to turn that intention into a Shot List Database: reviewed, shared, and carried into Notion by design. **Shot Data** emerges as a catalyst poised to democratise that shot-list workflow, rendering a clear visualisation of the scene, before it is shot, without hand-built catalogues.
+I built it for that return. A re-entry is a passage home, and an entry written again: a name, a note, or a label set down afresh, without touching the original file.
 
-I trust that **Shot Data** may serve as an invaluable companion throughout that pre-shoot journey. I'll see you at the beginning, friend.
+**ReEntry Pro** emerges as a catalyst poised to democratise advanced batch renaming that was once a long night of find-and-replace, rendering a clear, repeatable pass available before you commit a single change.
+
+I trust that **ReEntry Pro** may serve as an invaluable companion throughout that pass. Let's go home.
 
 Vigneswaran Rajkumar
