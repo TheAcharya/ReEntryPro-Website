@@ -16,3 +16,4 @@ Feel free to reach out directly [here](https://tech.theacharya.co).
 ## Trivia
 
 - **ReEntry Pro** is the fifth macOS application developed by The Acharya.
+- Batch renaming functionality was originally intended to be a separate module in [Marker Data](https://github.com/TheAcharya/MarkerData/issues/80).
