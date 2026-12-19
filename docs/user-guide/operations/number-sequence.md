@@ -4,7 +4,7 @@ icon: octicons/number-24
 ---
 # Number Sequence
 
-![](/assets/rp-operations-08.png)
+![Number Sequence](/assets/rp-operations-08.png)
 /// caption
 Number Sequence
 ///
@@ -56,7 +56,7 @@ The least number of digits, from `1` to `12`; shorter numbers are padded with ze
 
 What goes between the number and the name.
 
-![](/assets/rp-operations-08-1.png)
+![Separator](/assets/rp-operations-08-1.png)
 /// caption
 Separator
 ///
@@ -77,7 +77,7 @@ Where the number goes: Before name or After name <span class="md-badge">Default<
 
 The order the rows are counted in.
 
-![](/assets/rp-operations-08-2.png)
+![Order](/assets/rp-operations-08-2.png)
 /// caption
 Order
 ///

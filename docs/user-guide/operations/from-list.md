@@ -4,7 +4,7 @@ icon: octicons/file-code-24
 ---
 # From List
 
-![](/assets/rp-operations-10.png)
+![From List](/assets/rp-operations-10.png)
 /// caption
 From List
 ///
@@ -29,7 +29,7 @@ Rename rows from a list of names you type, paste, or import: one new name per li
 
 How the names are read.
 
-![](/assets/rp-operations-10-1.png)
+![List](/assets/rp-operations-10-1.png)
 /// caption
 List
 ///

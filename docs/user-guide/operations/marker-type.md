@@ -4,7 +4,7 @@ icon: octicons/bookmark-24
 ---
 # Marker Type
 
-![](/assets/rp-operations-09.png)
+![Marker Type](/assets/rp-operations-09.png)
 /// caption
 Marker Type
 ///
@@ -25,7 +25,7 @@ Change a marker's type in Final Cut Pro (Standard, To Do, Completed, or Chapter)
 
 Which markers the card changes, by their type.
 
-![](/assets/rp-operations-09-1.png)
+![From](/assets/rp-operations-09-1.png)
 /// caption
 From
 ///
@@ -44,7 +44,7 @@ A marker that is already the To type needs no change and is left as it is.
 
 The type those markers become.
 
-![](/assets/rp-operations-09-2.png)
+![To](/assets/rp-operations-09-2.png)
 /// caption
 To
 ///

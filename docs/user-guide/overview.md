@@ -12,7 +12,7 @@ That said, this website is ready when you need it: answers to common questions, 
 
 ## Install
 
-![](/assets/rp-install.png)
+![ReEntry Pro's Mac App Store Page](/assets/rp-install.png)
 /// caption
 ReEntry Pro's Mac App Store Page
 ///

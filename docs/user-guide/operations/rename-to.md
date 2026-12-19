@@ -4,7 +4,7 @@ icon: octicons/pencil-24
 ---
 # Rename To
 
-![](/assets/rp-operations-06.png)
+![Rename To](/assets/rp-operations-06.png)
 /// caption
 Rename To
 ///

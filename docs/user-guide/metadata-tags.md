@@ -4,7 +4,7 @@ icon: octicons/tag-24
 ---
 # Metadata Tags
 
-![](/assets/rp-main-08.png)
+![Metadata Tags](/assets/rp-main-08.png)
 /// caption
 Metadata Tags
 ///
@@ -24,7 +24,7 @@ Metadata Tags put a row's own information into a new name, such as its clip, pro
 
 ## The tag field
 
-![](/assets/rp-main-09.gif)
+![Metadata Tags](/assets/rp-main-09.gif)
 /// caption
 Metadata Tags
 ///
@@ -36,7 +36,7 @@ Each tag is a chip in the field.
 - ++return++ ends editing; ++tab++ moves on.
 - Pasted line breaks become spaces.
 
-![](/assets/rp-main-10.png)
+![Tag field](/assets/rp-main-10.png)
 /// caption
 Tag field
 ///

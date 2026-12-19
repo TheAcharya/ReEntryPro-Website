@@ -4,7 +4,7 @@ icon: octicons/browser-24
 ---
 # Main Window
 
-![](/assets/rp-main.png)
+![Main Window](/assets/rp-main.png)
 /// caption
 Main Window
 ///
@@ -66,7 +66,7 @@ Double-click a row (or choose `Rename…` from its context menu) to edit the New
 
 ### Duplicate names
 
-![](/assets/rp-main-02.png)
+![Duplicate Names](/assets/rp-main-02.png)
 /// caption
 Duplicate Names
 ///

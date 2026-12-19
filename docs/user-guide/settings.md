@@ -4,7 +4,7 @@ icon: octicons/gear-24
 ---
 # Settings
 
-![](/assets/rp-operations-settings.png)
+![Operations Settings](/assets/rp-operations-settings.png)
 /// caption
 Operations Settings
 ///
@@ -35,7 +35,7 @@ Opens **ReEntry Pro**'s support folder in Finder, where saved operations and log
 
 ## Notifications
 
-![](/assets/rp-notifications-settings.png)
+![Notifications Settings](/assets/rp-notifications-settings.png)
 /// caption
 Notifications Settings
 ///
@@ -48,7 +48,7 @@ When enabled, a macOS banner appears after a successful [Send to Final Cut Pro](
 
 ### Open macOS Notification Settings
 
-![](/assets/rp-general-settings-notifications_macOS.png)
+![macOS Notification Settings](/assets/rp-general-settings-notifications_macOS.png)
 /// caption
 macOS Notification Settings
 ///

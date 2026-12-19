@@ -4,7 +4,7 @@ icon: octicons/file-24
 ---
 # Find and Replace Problem
 
-![](/assets/fcp_find_replace.png)
+![Final Cut Pro's Find and Replace Title Text](/assets/fcp_find_replace.png)
 /// caption
 Final Cut Pro's Find and Replace Title Text
 ///
@@ -44,7 +44,7 @@ On a feature with hundreds of markers, a series with thousands of captions, or a
 
 Final Cut Pro does have one batch rename, and it is for clips. The [Final Cut Pro User Guide](https://support.apple.com/guide/final-cut-pro/ver16e105/mac) presents it as a way to replace the names a camera gives clips, once the media is imported: select the clips in the browser, open the Info inspector, and choose a naming preset from the `Apply Custom Name` pop-up menu.
 
-![](/assets/fcp_naming_presets.png)
+![Final Cut Pro's Naming Presets](/assets/fcp_naming_presets.png)
 /// caption
 Final Cut Pro's Naming Presets
 ///

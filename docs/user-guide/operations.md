@@ -4,7 +4,7 @@ icon: octicons/list-unordered-24
 ---
 # Operations
 
-![](/assets/rp-main-04.png)
+![Operation Stack](/assets/rp-main-04.png)
 /// caption
 Operation Stack
 ///
@@ -56,7 +56,7 @@ Each card has a switch in its header (and Turn Off / Turn On in the context menu
 
 ## Applies to
 
-![](/assets/rp-main-05.png)
+![Applies to](/assets/rp-main-05.png)
 /// caption
 Applies to
 ///
@@ -79,7 +79,7 @@ A row outside a card's scope passes through that card unchanged. A Number Sequen
 
 ## Only when
 
-![](/assets/rp-main-06.png)
+![Only when](/assets/rp-main-06.png)
 /// caption
 Only when
 ///

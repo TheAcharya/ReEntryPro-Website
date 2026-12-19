@@ -7,7 +7,7 @@ icon: octicons/rocket-24
 
 ## I hate space!
 
-![](assets/gravity_02.gif)
+![Ryan’s shuttle re-enters Earth’s atmosphere.](assets/gravity_02.gif)
 /// caption
 Ryan’s shuttle re-enters Earth’s atmosphere.
 ///

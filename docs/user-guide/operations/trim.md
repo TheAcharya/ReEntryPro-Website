@@ -4,7 +4,7 @@ icon: octicons/mirror-24
 ---
 # Trim
 
-![](/assets/rp-operations-03.png)
+![Trim](/assets/rp-operations-03.png)
 /// caption
 Trim
 ///
@@ -25,7 +25,7 @@ Remove part of the name: everything from a piece of text onwards, spaces, a rang
 
 What Trim removes. The fields below it change to match the type you choose.
 
-![](/assets/rp-operations-03-1.png)
+![Trim type](/assets/rp-operations-03-1.png)
 /// caption
 Trim type
 ///

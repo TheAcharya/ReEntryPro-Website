@@ -4,7 +4,7 @@ icon: octicons/search-24
 ---
 # Search
 
-![](/assets/rp-main-03.png)
+![Search](/assets/rp-main-03.png)
 /// caption
 Search
 ///

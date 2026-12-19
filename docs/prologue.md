@@ -7,7 +7,7 @@ icon: octicons/goal-24
 
 ## Proceeding to override.
 
-![](assets/gravity_01.gif)
+![In Gravity, Ryan Stone rides a burning capsule back through the atmosphere to Earth. Similarly, ReEntry Pro takes items out of Final Cut Pro, reshapes their names, and brings them safely back in.](assets/gravity_01.gif)
 /// caption
 In Gravity, Ryan Stone rides a burning capsule back through the atmosphere to Earth. Similarly, ReEntry Pro takes items out of Final Cut Pro, reshapes their names, and brings them safely back in.
 ///

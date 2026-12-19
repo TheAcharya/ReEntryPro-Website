@@ -4,7 +4,7 @@ icon: octicons/codescan-24
 ---
 # Regular Expression
 
-![](/assets/rp-operations-02.png)
+![Regular Expression](/assets/rp-operations-02.png)
 /// caption
 Regular Expression
 ///

@@ -4,7 +4,7 @@ icon: octicons/move-to-end-24
 ---
 # Suffix
 
-![](/assets/rp-operations-04.png)
+![Suffix](/assets/rp-operations-04.png)
 /// caption
 Suffix
 ///

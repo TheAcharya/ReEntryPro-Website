@@ -133,57 +133,57 @@ The advanced batch renaming application crafted for [Final Cut Pro](https://www.
 
 ## Screenshot
 
-![](/assets/rp-main.png)
+![Main Window](/assets/rp-main.png)
 /// caption
 Main Window
 ///
 
-![](/assets/rp-operations-01.png)
+![Find & Replace](/assets/rp-operations-01.png)
 /// caption
 Find & Replace
 ///
 
-![](/assets/rp-operations-02.png)
+![Regular Expression](/assets/rp-operations-02.png)
 /// caption
 Regular Expression
 ///
 
-![](/assets/rp-operations-03.png)
+![Trim](/assets/rp-operations-03.png)
 /// caption
 Trim
 ///
 
-![](/assets/rp-operations-04.png)
+![Suffix](/assets/rp-operations-04.png)
 /// caption
 Suffix
 ///
 
-![](/assets/rp-operations-05.png)
+![Prefix](/assets/rp-operations-05.png)
 /// caption
 Prefix
 ///
 
-![](/assets/rp-operations-06.png)
+![Rename To](/assets/rp-operations-06.png)
 /// caption
 Rename To
 ///
 
-![](/assets/rp-operations-07.png)
+![Change Case](/assets/rp-operations-07.png)
 /// caption
 Change Case
 ///
 
-![](/assets/rp-operations-08.png)
+![Number Sequence](/assets/rp-operations-08.png)
 /// caption
 Number Sequence
 ///
 
-![](/assets/rp-operations-09.png)
+![Marker Type](/assets/rp-operations-09.png)
 /// caption
 Marker Type
 ///
 
-![](/assets/rp-operations-10.png)
+![From List](/assets/rp-operations-10.png)
 /// caption
 From List
 ///
