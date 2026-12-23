@@ -1,6 +1,6 @@
 /* The Acharya Technology — app hero page animation.
    Space starfield with soft nebula and light tech sparkles.
-   Runs only when #zensical-hero-canvas exists; respects prefers-reduced-motion.
+   Runs only when #zensical-hero-canvas exists; always animates, ignoring prefers-reduced-motion.
    Follows the site colour scheme (slate / default). */
 (function () {
   var ACCENT = "255, 78, 0"; /* #FF4E00 */
@@ -41,7 +41,7 @@
 
   function start(canvas, visual) {
     var ctx = canvas.getContext("2d");
-    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var reduce = false; /* always animate; set to true for a still starfield */
     var w = 0;
     var h = 0;
     var dpr = 1;
