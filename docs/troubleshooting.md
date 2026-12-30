@@ -201,7 +201,7 @@ flowchart TD
     Kind -- "Yes" --> NewCopy["Send as<br/>New Copy"]
 ```
 
-To get every change into Final Cut Pro, use `File` → `Send to Final Cut Pro as New Copy` (++option+shift+cmd+s++), or hold ++option++ and click `Send as New Copy` in the footer. **ReEntry Pro** adds the date and time (to the second) and ReEntry Pro to the name of each event that changed and the projects in it, such as `Demo (1214-143005-ReEntry Pro)`, so Final Cut Pro imports them as a new event and leaves the original as it was. You can also import the saved file into a new library (`File` → `New` → `Library…`, then `File` → `Import` → `XML…`).
+To get every change into Final Cut Pro, use `File` → `Send to Final Cut Pro as New Copy` (++option+shift+cmd+s++), or hold ++option++ and click `Send as New Copy` in the footer. **ReEntry Pro** adds the date and time (to the second) and ReEntry Pro to the name of each event that changed, such as `Shoot Day (1214-143005-ReEntry Pro)`, so Final Cut Pro imports it as a new event and leaves the original as it was. The projects in the event keep the names you gave them. A timeline exported on its own has no event, so its project gets the date and time instead. You can also import the saved file into a new library (`File` → `New` → `Library…`, then `File` → `Import` → `XML…`).
 
 ## Same name as other projects or clips
 
@@ -492,7 +492,7 @@ See also [Main Window › Cache](/user-guide/main-window/#cache).
 **ReEntry Pro** never changes your Final Cut Pro library. New names reach Final Cut Pro only when you import the renamed copy.
 
 1. Save the XML and import that saved file in Final Cut Pro (`File` → `Import` → `XML…`), or use Send to Final Cut Pro. Save and Send include the New Name preview.
-2. If you chose Keep Both, or used Send to Final Cut Pro as New Copy, look at the renamed copy, not the original: Final Cut Pro imports it beside the original project or event.
+2. If you chose Keep Both, or used Send to Final Cut Pro as New Copy, look at the renamed copy, not the original: Final Cut Pro imports it beside the original project or event. A new copy is in the event whose name ends in the date, the time, and ReEntry Pro.
 3. Check you imported the new file (its suggested name ends in -ReEntry Pro), not the original export.
 4. If Save or Send asked Apply the Preview Too? and you chose Save Applied Only or Send Applied Only, the later preview was not included.
 

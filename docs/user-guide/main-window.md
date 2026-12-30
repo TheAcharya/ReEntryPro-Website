@@ -128,11 +128,11 @@ Change the preview so each new name is unique: add a [Number Sequence](/user-gui
 
 ## Kind filter
 
-The toolbar filter (and the Filter menu) shows All Items or one kind at a time. Each row in the filter popover shows a count. Every launch starts on All Items.
+The toolbar filter (and the Filter menu) shows All Items or one kind at a time. Each row in the filter popover shows a count. The All Items count is the total of the kinds below it, so [hidden markers](#hidden-markers) and empty Metadata fields are left out. The counts do not change when you search. Every launch starts on All Items.
 
 | Kind | Shortcut | Lists | Search |
 |------|----------|-------|--------|
-| All Items | ++cmd+0++ | Every row | |
+| All Items | ++cmd+0++ | Every kind | |
 | Marker Names | ++cmd+1++ | The names of markers, with their type (Standard, To Do, Completed, Chapter) | `kd:marker name` |
 | Marker Notes | ++cmd+2++ | The notes of markers | `kd:note` |
 | Projects | ++cmd+3++ | Projects | `kd:project` |
@@ -188,7 +188,10 @@ Save writes a new `.fcpxml` or `.fcpxmld`. The save panel offers a Format menu: 
 
 Send to Final Cut Pro writes a renamed copy and opens it in Final Cut Pro. Only documents that actually have renamed items are sent, so Final Cut Pro does not import an unchanged timeline again.
 
-Send to Final Cut Pro as New Copy does the same, and adds the date and time (to the second) and ReEntry Pro to the name of each event that changed and the projects in it, such as `Demo (1214-143005-ReEntry Pro)`. Final Cut Pro then imports them as a new event beside the original, with every change. Use it when changes to To Do markers or Info fields do not come back into the library they came from. Hold ++option++ to change the footer's Send button to `Send as New Copy`. See also [Troubleshooting › Changes do not come back into Final Cut Pro](/troubleshooting/#changes-do-not-come-back-into-final-cut-pro).
+Send to Final Cut Pro as New Copy does the same, and adds the date and time (to the second) and ReEntry Pro to the name of each event that changed, such as `Shoot Day (1214-143005-ReEntry Pro)`. Final Cut Pro then imports it as a new event beside the original, with every change. The projects in the event keep the names you gave them. Use it when changes to To Do markers or Info fields do not come back into the library they came from. To change only names, use Send to Final Cut Pro, which adds nothing to any name. Hold ++option++ to change the footer's Send button to `Send as New Copy`. See also [Troubleshooting › Changes do not come back into Final Cut Pro](/troubleshooting/#changes-do-not-come-back-into-final-cut-pro).
+
+!!! info "Info"
+    A timeline exported on its own has no event, so when something inside it changed, Send to Final Cut Pro as New Copy adds the date and time to the project's name instead.
 
 !!! info "Info"
     Apply, Save, and Send stay unavailable while a task is running. Send also needs Final Cut Pro installed on your Mac.

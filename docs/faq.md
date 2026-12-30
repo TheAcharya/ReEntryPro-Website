@@ -331,6 +331,12 @@ Save and Send include the New Name preview, so you do not need to press `Apply` 
 
 See also [Main Window › Apply, Save, and Send](/user-guide/main-window/#apply-save-and-send).
 
+## When should I use Send to Final Cut Pro as New Copy?
+
+Use it when you changed markers to To Do, or changed Info fields such as Scene or Take, and those changes do not come back into the library they came from. It arrives as a new event beside the original, with the date and time added to the event's name. The projects in the event keep the names you gave them.
+
+See also [Troubleshooting › Changes do not come back into Final Cut Pro](/troubleshooting/#changes-do-not-come-back-into-final-cut-pro).
+
 ## Will Final Cut Pro accept the renamed file?
 
 Yes. **ReEntry Pro** does not rebuild the XML. It writes a copy of the original file with only the renamed values changed — every other character, from metadata to effects and retiming, stays exactly as Final Cut Pro wrote it. When a Metadata value is added where there was none, it goes where Final Cut Pro's own format expects it.
